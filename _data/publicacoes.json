@@ -1,0 +1,199 @@
+[
+  {
+    "id": "ventilador-pulmonar-vi-c19",
+    "titulo": "Ventilador pulmonar VI-C19: da teoria à prática com equipamento hospitalar",
+    "data": "2026-09-04",
+    "categoria": "Aula prática",
+    "descricao": "Mais uma experiência prática no Laboratório de Instrumentação Biomédica do CEFET-MG, dessa vez com o ventilador pulmonar VI-C19, da Inspirar Health Tech. O equipamento, doado pelo Hospital Risoleta Tolentino Neves, nos permitiu estudar de perto um dispositivo usado em ambiente hospitalar. Realizamos a montagem do circuito respiratório, acompanhamos autoteste e autocalibração e configuramos modos VCV e PCV, analisando parâmetros como volume corrente, pressão, PEEP e FiO₂. Foi uma aula que trouxe a teoria para a prática de forma muito clara.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-ao-lado-do-ventilador-pulmonar-inspirar.jpg",
+    "alt": "Kelvin Saldanha Mateus ao lado do ventilador pulmonar VI-C19, da Inspirar Health Tech",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_mais-uma-experi%C3%AAncia-pr%C3%A1tica-no-laborat%C3%B3rio-activity-7501228788081385473-HQlg?utm_source=share&utm_medium=member_desktop&rcm=ACoAACkj9q4BoZTWEqnHqIZYHaIH81IEpIYtq54"
+  },
+  {
+    "id": "ultrassonografia-claris-1200",
+    "titulo": "Estudei ultrassonografia com o Claris 1200, da Alfamed",
+    "data": "2026-08-28",
+    "categoria": "Aula prática",
+    "descricao": "Estudei o Claris 1200, equipamento de ultrassonografia da Alfamed Brasil. O professor demonstrou os modos A, B e M, diferentes transdutores e um fantoma de Ágar para observar a interação das ondas ultrassônicas com diferentes materiais. Também realizamos medições e cálculos de volume. Por fim, visualizei meu próprio batimento cardíaco em tempo real, utilizando o modo B/M.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-ao-lado-do-aparelho-de-ultrassom-claris-1200.jpg",
+    "alt": "Kelvin Saldanha Mateus ao lado do aparelho de ultrassom Claris 1200, da Alfamed",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_durante-uma-aula-pr%C3%A1tica-da-disciplina-de-ugcPost-7499447468816826370-rLR6/?utm_source=share&utm_medium=member_desktop&rcm=ACoAACkj9q4BoZTWEqnHqIZYHaIH81IEpIYtq54"
+  },
+  {
+    "id": "visita-tecnica-hospital-risoleta-neves",
+    "titulo": "Visita técnica ao Hospital Risoleta Tolentino Neves: equipamentos, setores e atuação profissional",
+    "data": "2026-08-27",
+    "categoria": "Visita técnica",
+    "descricao": "No dia 27 de agosto, visitei o Hospital Risoleta Tolentino Neves, em Belo Horizonte, acompanhado pela instrutora Ana Clara Armanelli, ex-aluna do CEFET-MG. A visita permitiu conhecer de perto a rotina dos técnicos em equipamentos biomédicos e observar equipamentos como monitores multiparamétricos, bombas de infusão, hemodiálise, incubadoras, berços aquecidos, raio-X, tomógrafos, ventiladores, cardioversores, bisturis, focos cirúrgicos e aparelhos de anestesia, além de setores como bloco cirúrgico, UTI neonatal, imagenologia e CME. Ver esses equipamentos onde realmente são utilizados trouxe uma visão muito mais concreta da profissão.",
+    "imagem": "/images/posts/Risoleta_Neves/kelvin-saldanha-mateus-na-visita-ao-hospital-risoleta-neves.jpg",
+    "alt": "Kelvin Saldanha na entrada do Hospital Risoleta Tolentino Neves",
+    "link": "",
+    "imagens": [
+      {
+        "src": "/images/posts/Risoleta_Neves/kelvin-saldanha-mateus-na-visita-ao-hospital-risoleta-neves.jpg",
+        "alt": "Kelvin Saldanha na entrada do Hospital Risoleta Tolentino Neves",
+        "legenda": "Eu e minhas e colegas durante a visita ao Hospital Risoleta Neves"
+      },
+      {
+        "src": "/images/posts/Risoleta_Neves/sala-com-equipamentos.jpg",
+        "alt": "Sala com equipamentos hospitalares",
+        "legenda": "Sala com equipamentos hospitalares durante a visita"
+      },
+      {
+        "src": "/images/posts/Risoleta_Neves/kelvin-saldanha-mateus-na-visita-ao-hospital-risoleta-neves-2.jpg",
+        "alt": "Kelvin Saldanha em outro momento",
+        "legenda": "Em outro momento da visita técnica"
+      },
+      {
+        "src": "/images/posts/Risoleta_Neves/incubadora.jpg",
+        "alt": "Incubadora neonatal",
+        "legenda": "Incubadora neonatal no setor de UTI"
+      },
+      {
+        "src": "/images/posts/Risoleta_Neves/kelvin-saldanha-mateus-ao-lado-de-suas-colegas-durante-a-visita-ao-hospital-risoleta-neves.jpg",
+        "alt": "Kelvin com colegas",
+        "legenda": "Eu e minhas colegas durante a visita ao hospital"
+      },
+      {
+        "src": "/images/posts/Risoleta_Neves/autoclaves.jpg",
+        "alt": "Autoclaves na CME",
+        "legenda": "Autoclaves na Central de Material e Esterilização (CME)"
+      },
+      {
+        "src": "/images/posts/Risoleta_Neves/kelvin-saldanha-mateus-ao-lado-de-suas-colegas-durante-a-visita-ao-hospital-risoleta-neves-2.jpg",
+        "alt": "Kelvin e colegas",
+        "legenda": "Foto tirada ao lado do aparelho de tomografia computadorizada"
+      },
+      {
+        "src": "/images/posts/Risoleta_Neves/aparelho-de-tomografia-computadorizada.jpg",
+        "alt": "Tomógrafo",
+        "legenda": "Aparelho de tomografia computadorizada no setor de imagenologia"
+      },
+      {
+        "src": "/images/posts/Risoleta_Neves/aparelho-de-raio-x.jpg",
+        "alt": "Raio-X",
+        "legenda": "Aparelho de raio-X visto durante a visita técnica"
+      }
+    ]
+  },
+  {
+    "id": "expo-hospital-2026",
+    "titulo": "O que eu vi na Expo Hospital 2026",
+    "data": "2026-08-12",
+    "categoria": "Evento",
+    "descricao": "Fui à Expo Hospital no Expominas nos dias 12 e 13 de agosto. Pela primeira vez vi de perto equipamentos que só conhecia das aulas e dos seminários. Reconheci a incubadora Fanem IT-158 TS e o esterilizador por plasma da Santalmas. Também fiz uma simulação de RCP no estande da CMOS Drake. Voltei com uma noção bem mais concreta do mercado em que pretendo atuar.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-na-expo-hospital-2026.jpg",
+    "alt": "Kelvin Saldanha Mateus na Expo Hospital 2026",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_nos-dias-12-e-13-de-agosto-tive-a-oportunidade-activity-7495064532336394240-Vpw3"
+  },
+  {
+    "id": "desfibriladores-e-cardioversores",
+    "titulo": "Desfibriladores e cardioversores: a engenharia por trás do choque",
+    "data": "2026-07-28",
+    "categoria": "Artigo",
+    "descricao": "Escrevi um artigo técnico sobre desfibriladores e cardioversores. Abordei a eletricidade do coração, formas de onda monofásica e bifásica, impedância do paciente, funcionamento do DEA, arquitetura interna e normas de segurança. Foi um estudo que me ajudou a enxergar o equipamento como um sistema completo de engenharia clínica.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-desfibriladores-e-cardioversores.png",
+    "alt": "Artigo sobre Desfibriladores e Cardioversores - Kelvin Saldanha Mateus",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_artigo-sobre-desfibriladores-e-cardioversores-activity-7493256221571960832-ApOq"
+  },
+  {
+    "id": "incubadora-neonatal-fanem-vision-2186",
+    "titulo": "Estudei e testei a incubadora Fanem Vision 2186",
+    "data": "2026-07-15",
+    "categoria": "Aula prática",
+    "descricao": "Na aula prática de Instrumentação Biomédica, com o professor Alexandre Farias, estudei a incubadora neonatal Fanem Vision 2186. Vi o sistema de controle de temperatura e umidade, os sensores, o PID e os alarmes. Também fizemos ensaios de desempenho e segurança segundo a norma ABNT NBR IEC 60601-2-19. Ver o equipamento responder aos testes reforçou o peso da engenharia biomédica na vida de um recém-nascido.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-incubadora-neonatal-fanem.jpg",
+    "alt": "Kelvin Saldanha Mateus estudando a incubadora Fanem Vision 2186",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_recentemente-durante-uma-aula-pr%C3%A1tica-da-activity-7478443633692733440-Al17"
+  },
+  {
+    "id": "mamografo-graph-mammo-af",
+    "titulo": "Testes de compressão e alinhamento no mamógrafo Graph-Mammo AF",
+    "data": "2026-07-02",
+    "categoria": "Aula prática",
+    "descricao": "Na disciplina de Equipamentos de Diagnóstico e Terapia por Imagem, com o professor Márcio Melquíades, trabalhei com o mamógrafo Graph-Mammo AF da VMI Médica. Realizei testes de força de compressão, paralelismo da placa compressora e alinhamento do campo de radiação. Percebi quantas verificações técnicas existem por trás de um exame que parece simples, e como elas protegem a paciente e a equipe.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-mamografo-vmi.jpg",
+    "alt": "Kelvin Saldanha Mateus em aula prática com mamógrafo Graph-Mammo AF",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_ontem-tive-a-oportunidade-de-participar-de-activity-7475204787295232000-ir18"
+  },
+  {
+    "id": "bomba-infusao-mdk-med-mi22",
+    "titulo": "Como funciona a bomba de infusão MDK Med MI22",
+    "data": "2026-06-20",
+    "categoria": "Aula prática",
+    "descricao": "Nas aulas de Instrumentação Biomédica estudei a bomba de infusão MDK Med MI22. Vi como ela controla volume e vazão, os sensores de pressão e ar na linha, os motores de passo e os alarmes de segurança. Também falamos sobre manutenção preventiva e a norma ABNT NBR IEC 60601-2-24. Entender o equipamento na prática mostrou o quanto a precisão pesa na administração de medicamentos.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-bomba-infusao-mdk.jpg",
+    "alt": "Kelvin Saldanha Mateus estudando a bomba de infusão MDK Med MI22",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_durante-as-aulas-te%C3%B3ricas-e-pr%C3%A1ticas-da-disciplina-activity-7475155835283959808-TjzT"
+  },
+  {
+    "id": "fgv-selecao-talentos-2026",
+    "titulo": "Quatro dias no Encontro Seleção de Talentos da FGV",
+    "data": "2026-06-10",
+    "categoria": "Evento acadêmico",
+    "descricao": "Representei o CEFET-MG na 18ª edição do Encontro Seleção de Talentos da FGV CDMC, em Igarapé. Foram quase quatro dias de aulas sobre matemática, ciência de dados, inteligência artificial e até a relação entre direito e matemática. O contato com estudantes de outras escolas federais e as conversas nos intervalos valeram tanto quanto as palestras. Voltei com uma visão mais ampla das possibilidades acadêmicas.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-fgv-selecao-talentos-2026.jpg",
+    "alt": "Kelvin Saldanha Mateus no Encontro Seleção de Talentos da FGV",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_entre-os-dias-10-e-13-de-junho-tive-a-oportunidade-activity-7473549934961561600--D-U"
+  },
+  {
+    "id": "marcapassos-cardiacos",
+    "titulo": "Marcapassos cardíacos: da eletrofisiologia à IA embarcada",
+    "data": "2026-05-28",
+    "categoria": "Artigo",
+    "descricao": "Escrevi uma revisão sobre marcapassos modernos, desde os princípios de eletrofisiologia até dispositivos leadless, estimulação do sistema de condução, processamento digital de sinais e aplicações de inteligência artificial. O trabalho foi desenvolvido na disciplina de Instrumentação Biomédica, com o professor Alexandre Farias.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-marcapassos-cardiacos.png",
+    "alt": "Artigo sobre Marcapassos Cardíacos - Kelvin Saldanha Mateus",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_medtronic-abbott-bostonscientific-activity-7469502271261687808-kpRS"
+  },
+  {
+    "id": "oximetria-monitor-dx-2022",
+    "titulo": "Oximetria de pulso na prática com o monitor DX 2022",
+    "data": "2026-05-15",
+    "categoria": "Aula prática",
+    "descricao": "Na aula de Instrumentação Biomédica usei o monitor de sinais vitais DX 2022 (Dixtal/Philips) e o sensor de oximetria no dedo. Configurei alarmes de SpO₂ e frequência cardíaca, observei as variações em tempo real e entendi o princípio dos LEDs vermelho e infravermelho. Também consultei o registro do equipamento na ANVISA. Foi uma aula que mostrou como um monitor carrega muita responsabilidade clínica.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-oximetria-monitor-dx-2022.jpg",
+    "alt": "Kelvin Saldanha Mateus utilizando oximetria com monitor DX 2022",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_na-semana-passada-utilizei-um-sensor-de-activity-7467145494583042048-8dGi"
+  },
+  {
+    "id": "monitoracao-cardiaca-ecafix-miniscope",
+    "titulo": "Configurando monitores cardíacos: Ecafix e Miniscope II",
+    "data": "2026-05-05",
+    "categoria": "Aula prática",
+    "descricao": "Na aula prática de Instrumentação Biomédica trabalhei com dois monitores cardíacos conectados a um simulador de ECG: o Ecafix Active e o Miniscope II. Configurei derivações, ganho, velocidade do traçado, filtros e alarmes de bradicardia e taquicardia. Ver a resposta dos equipamentos às variações de frequência reforçou a importância da instrumentação na segurança do paciente.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-monitoracao-cardiaca.jpg",
+    "alt": "Kelvin Saldanha Mateus configurando monitores cardíacos",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_na-%C3%BAltima-semana-tive-a-oportunidade-de-activity-7464993820636733440-1Zr5"
+  },
+  {
+    "id": "aparelho-raios-x-decada-90",
+    "titulo": "Por dentro de um aparelho de raios X da década de 90",
+    "data": "2026-04-20",
+    "categoria": "Aula prática",
+    "descricao": "Na disciplina de Equipamentos de Diagnóstico e Terapia por Imagem estudei um aparelho de raios X antigo. Vi o tubo radiológico, o colimador, os parâmetros kV e mA e a importância da estabilidade da rede elétrica. Também falamos de proteção radiológica. Poder olhar os componentes internos de um equipamento mais antigo fez muita diferença no aprendizado.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-aparelho-raios-x.jpg",
+    "alt": "Kelvin Saldanha Mateus em aula prática com aparelho de raios X",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_na-semana-passada-durante-a-aula-pr%C3%A1tica-activity-7462298054101061632-iO50"
+  },
+  {
+    "id": "treinamento-hemodialise",
+    "titulo": "Treinamento de hemodiálise: do rim artificial à qualidade da água",
+    "data": "2026-03-25",
+    "categoria": "Treinamento",
+    "descricao": "Participei de um treinamento sobre hemodiálise no CEFET-MG, com o engenheiro clínico Alessandro Souza e a enfermeira Renata, da Nipro. Aprendemos sobre insuficiência renal, diferença entre hemodiálise e diálise peritoneal, difusão, ultrafiltração e a importância da água ultrapura. O caso da Tragédia de Caruaru também foi lembrado. Foi uma manhã que mostrou o peso da engenharia clínica nesse tratamento.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-treinamento-hemodialise.jpg",
+    "alt": "Kelvin Saldanha Mateus no treinamento de hemodiálise",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_na-%C3%BAltima-semana-tive-a-oportunidade-de-participar-activity-7447606689811595264-28Xb"
+  },
+  {
+    "id": "ordem-servico-arkmeds",
+    "titulo": "Emitindo Ordem de Serviço na plataforma Arkmeds",
+    "data": "2026-03-10",
+    "categoria": "Aula prática",
+    "descricao": "Na aula de Prática de Instrumentação Biomédica simulei a abertura de uma Ordem de Serviço na plataforma Arkmeds. Registrei o equipamento, a descrição do problema, o solicitante e o responsável. Também assinei o documento digitalmente pelo gov.br. A atividade mostrou como a documentação e o histórico de manutenções são fundamentais para a segurança hospitalar.",
+    "imagem": "/images/posts/kelvin-saldanha-mateus-ordem-servico-arkmeds.jpg",
+    "alt": "Kelvin Saldanha Mateus emitindo Ordem de Serviço na plataforma Arkmeds",
+    "link": "https://www.linkedin.com/posts/kelvin-saldanha-mateus_os-kelvin-saldanha-mateus-activity-7439291886382694400-ANPm"
+  }
+]
