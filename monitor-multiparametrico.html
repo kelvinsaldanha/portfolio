@@ -1,686 +1,1504 @@
 ---
 layout: default
 title: "Monitor Multiparamétrico Simplificado | Kelvin Saldanha Mateus"
-description: "Monitor Multiparamétrico Simplificado baseado no PIC24FJ256GB106, capaz de medir BPM, SpO₂ e temperatura corporal, com display LCD e alarmes."
+description: "Projeto acadêmico de monitor multiparamétrico com PIC24FJ256GB106, aquisição digital por MAX30102 e DS18B20, processamento embarcado e interface LCD."
 permalink: /monitor-multiparametrico/
 ---
 
-<!-- ============================================================
-     JSON-LD
-     ============================================================ -->
+<!--
+  MONITOR MULTIPARAMÉTRICO SIMPLIFICADO
+  Página de projeto para GitHub Pages / Jekyll.
+  Imagem principal esperada: /images/projects/monitor-multiparametrico.jpg
+  Sugestão: adicione outras imagens em /images/projects/monitor-multiparametrico/
+-->
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "{{ site.url }}{{ site.baseurl }}{{ page.url }}#webpage",
-      "url": "{{ site.url }}{{ site.baseurl }}{{ page.url }}",
-      "name": "{{ page.title }}",
-      "description": "{{ page.description }}",
-      "inLanguage": "pt-BR",
-      "isPartOf": {
-        "@type": "WebSite",
-        "url": "{{ site.url }}{{ site.baseurl }}/",
-        "name": "Kelvin Saldanha Mateus"
-      },
-      "about": {
-        "@id": "{{ site.url }}{{ site.baseurl }}/#person"
-      },
-      "creator": {
-        "@id": "{{ site.url }}{{ site.baseurl }}/#person"
-      },
-      "datePublished": "2026"
-    },
-    {
-      "@type": "Person",
-      "@id": "{{ site.url }}{{ site.baseurl }}/#person",
-      "name": "Kelvin Saldanha Mateus",
-      "url": "{{ site.url }}{{ site.baseurl }}/",
-      "sameAs": [
-        "https://www.linkedin.com/in/kelvin-saldanha-mateus/",
-        "https://github.com/kelvinsaldanha"
-      ],
-      "email": "mailto:kelvinsaldanhaa@gmail.com"
-    }
-  ]
+  "@type": "TechArticle",
+  "headline": "Monitor Multiparamétrico Simplificado",
+  "description": "{{ page.description | escape }}",
+  "inLanguage": "pt-BR",
+  "author": {
+    "@type": "Person",
+    "name": "Kelvin Saldanha Mateus",
+    "url": "{{ site.url }}{{ site.baseurl }}/"
+  },
+  "about": [
+    "Instrumentação biomédica",
+    "Sistemas embarcados",
+    "PIC24FJ256GB106",
+    "MAX30102",
+    "DS18B20"
+  ],
+  "datePublished": "2026"
 }
 </script>
 
 <style>
+/* ==========================================================
+   MONITOR MULTIPARAMÉTRICO — estilos isolados da página
+   ========================================================== */
 
-/* ============================================================
-   PÁGINA DE PROJETO DETALHADO
-   ============================================================ */
-
-.projeto-detalhe {
-    max-width: 860px;
-    margin: 0 auto;
+.monitor-page {
+    --mp-accent: var(--color-primary, #4f8cff);
+    --mp-text: var(--color-text, #e8edf5);
+    --mp-muted: var(--color-text-muted, #9aa7b8);
+    --mp-surface: var(--color-surface, #111827);
+    --mp-surface-2: var(--color-surface-light, #182235);
+    --mp-border: var(--color-border, rgba(148, 163, 184, .2));
+    --mp-radius: var(--border-radius-lg, 18px);
+    --mp-radius-sm: var(--border-radius, 12px);
+    color: var(--mp-text);
+    overflow: hidden;
 }
 
-.projeto-detalhe__voltar {
+.monitor-page *,
+.monitor-page *::before,
+.monitor-page *::after {
+    box-sizing: border-box;
+}
+
+.monitor-page a {
+    text-underline-offset: 3px;
+}
+
+.monitor-page .mp-container {
+    width: min(1120px, calc(100% - 2.5rem));
+    margin-inline: auto;
+}
+
+.monitor-page .mp-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    transition: color var(--transition);
+    gap: .55rem;
+    color: var(--mp-accent);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    line-height: 1.5;
+    text-transform: uppercase;
 }
 
-.projeto-detalhe__voltar:hover {
-    color: var(--color-primary);
+.monitor-page .mp-kicker::before {
+    width: 1.6rem;
+    height: 2px;
+    background: currentColor;
+    content: "";
 }
 
-.projeto-detalhe__meta {
+.monitor-page .mp-hero {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(4.5rem, 9vw, 7.5rem) 0 4rem;
+    border-bottom: 1px solid var(--mp-border);
+    background:
+        radial-gradient(ellipse at 82% 12%, color-mix(in srgb, var(--mp-accent) 18%, transparent), transparent 36%),
+        radial-gradient(ellipse at 8% 100%, color-mix(in srgb, var(--mp-accent) 10%, transparent), transparent 34%),
+        var(--mp-surface);
+}
+
+.monitor-page .mp-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-image: linear-gradient(var(--mp-border) 1px, transparent 1px), linear-gradient(90deg, var(--mp-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: .18;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+    content: "";
+    pointer-events: none;
+}
+
+.monitor-page .mp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(250px, .75fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.monitor-page .mp-hero h1 {
+    max-width: 800px;
+    margin: 1rem 0 1.15rem;
+    color: var(--mp-text);
+    font-size: clamp(2.35rem, 5.8vw, 4.7rem);
+    font-weight: 850;
+    letter-spacing: -.055em;
+    line-height: 1.02;
+}
+
+.monitor-page .mp-hero h1 span {
+    color: var(--mp-accent);
+}
+
+.monitor-page .mp-lead {
+    max-width: 720px;
+    margin: 0;
+    color: var(--mp-muted);
+    font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+    line-height: 1.8;
+}
+
+.monitor-page .mp-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
+    gap: .55rem;
+    margin-top: 1.6rem;
 }
 
-.projeto-detalhe__badge {
-    display: inline-block;
-    padding: 0.3rem 0.85rem;
+.monitor-page .mp-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: .42rem .72rem;
+    border: 1px solid var(--mp-border);
     border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    border: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    background: var(--color-surface);
+    background: color-mix(in srgb, var(--mp-surface-2) 78%, transparent);
+    color: var(--mp-muted);
+    font-size: .78rem;
+    font-weight: 700;
 }
 
-.projeto-detalhe__badge--status {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+.monitor-page .mp-hero-panel {
+    padding: 1.25rem;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius);
+    background: color-mix(in srgb, var(--mp-surface-2) 78%, transparent);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .16);
+    backdrop-filter: blur(12px);
 }
 
-.projeto-detalhe__hero-imagem {
+.monitor-page .mp-panel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: .9rem;
+    border-bottom: 1px solid var(--mp-border);
+    color: var(--mp-muted);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.monitor-page .mp-live-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: #45c98b;
+    letter-spacing: .04em;
+}
+
+.monitor-page .mp-live-dot::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+    box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.monitor-page .mp-readings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .7rem;
+    padding-top: 1rem;
+}
+
+.monitor-page .mp-reading {
+    min-height: 104px;
+    padding: .9rem;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius-sm);
+    background: var(--mp-surface);
+}
+
+.monitor-page .mp-reading-label {
+    display: block;
+    margin-bottom: .55rem;
+    color: var(--mp-muted);
+    font-size: .72rem;
+    font-weight: 750;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.monitor-page .mp-reading-value {
+    color: var(--mp-text);
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    font-weight: 850;
+    letter-spacing: -.05em;
+    line-height: 1;
+}
+
+.monitor-page .mp-reading-value small {
+    color: var(--mp-muted);
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.monitor-page .mp-reading--wide {
+    grid-column: 1 / -1;
+    min-height: auto;
+}
+
+.monitor-page .mp-reading--wide .mp-reading-value {
+    font-size: 1.65rem;
+}
+
+.monitor-page .mp-hero-note {
+    margin: .9rem 0 0;
+    color: var(--mp-muted);
+    font-size: .72rem;
+    line-height: 1.55;
+}
+
+.monitor-page .mp-content {
+    padding: 2.25rem 0 5rem;
+}
+
+.monitor-page .mp-back {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    margin: 0 0 1.8rem;
+    color: var(--mp-muted);
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease, transform .2s ease;
+}
+
+.monitor-page .mp-back:hover {
+    color: var(--mp-accent);
+    transform: translateX(-3px);
+}
+
+.monitor-page .mp-project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1.3rem;
+    margin: 0 0 1.8rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--mp-border);
+    border-bottom: 1px solid var(--mp-border);
+    color: var(--mp-muted);
+    font-size: .86rem;
+}
+
+.monitor-page .mp-project-meta strong {
+    color: var(--mp-text);
+}
+
+.monitor-page .mp-section {
+    margin: 4rem 0;
+    scroll-margin-top: 6rem;
+}
+
+.monitor-page .mp-section-head {
+    max-width: 760px;
+    margin-bottom: 1.6rem;
+}
+
+.monitor-page .mp-section h2 {
+    margin: .55rem 0 .75rem;
+    color: var(--mp-text);
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    font-weight: 850;
+    letter-spacing: -.04em;
+    line-height: 1.15;
+}
+
+.monitor-page .mp-section h3 {
+    margin: 2rem 0 .7rem;
+    color: var(--mp-text);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.monitor-page .mp-section p {
+    color: var(--mp-muted);
+    font-size: .98rem;
+    line-height: 1.85;
+}
+
+.monitor-page .mp-section p strong,
+.monitor-page .mp-section li strong {
+    color: var(--mp-text);
+}
+
+.monitor-page .mp-section ul {
+    padding-left: 1.2rem;
+    color: var(--mp-muted);
+    line-height: 1.85;
+}
+
+.monitor-page .mp-section li {
+    margin: .35rem 0;
+}
+
+.monitor-page .mp-image-frame {
+    position: relative;
+    overflow: hidden;
+    margin: 1.8rem 0 2.5rem;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius);
+    background: var(--mp-surface-2);
+}
+
+.monitor-page .mp-image-frame img {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
-    border-radius: var(--border-radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    margin: 1.5rem 0 2.5rem;
-    background: var(--color-surface-light);
-}
-
-.projeto-detalhe__hero-imagem img {
-    width: 100%;
-    height: 100%;
     object-fit: cover;
 }
 
-.projeto-detalhe__integrantes {
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-    margin-bottom: 2.5rem;
-    line-height: 1.7;
-}
-
-.projeto-detalhe__integrantes strong {
-    color: var(--color-text);
-}
-
-.projeto-secao {
-    margin-bottom: 3rem;
-}
-
-.projeto-secao__titulo {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--color-text);
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--color-border);
-}
-
-.projeto-secao__subtitulo {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin: 1.75rem 0 0.75rem;
-}
-
-.projeto-secao p {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: var(--color-text-muted);
-    margin-bottom: 1rem;
-}
-
-.projeto-secao ul {
-    margin: 0 0 1rem 1.25rem;
-    color: var(--color-text-muted);
-    line-height: 1.8;
-}
-
-.projeto-secao ul li {
-    margin-bottom: 0.35rem;
-}
-
-.projeto-secao ul li strong {
-    color: var(--color-text);
-}
-
-.tabela-alarmes, .tabela-componentes {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem 0;
-    background: var(--color-surface);
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-}
-
-.tabela-alarmes th, .tabela-componentes th {
-    background: var(--color-primary);
-    color: #fff;
-    font-weight: 700;
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.8rem 1rem;
-    text-align: left;
-}
-
-.tabela-alarmes td, .tabela-componentes td {
-    padding: 0.8rem 1rem;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-}
-
-.tabela-alarmes tr:last-child td,
-.tabela-componentes tr:last-child td {
-    border-bottom: none;
-}
-
-.tabela-alarmes td:first-child,
-.tabela-componentes td:first-child {
-    font-weight: 600;
-    color: var(--color-text);
-}
-
-.tabela-componentes td:last-child {
-    font-weight: 500;
-    color: var(--color-text);
-}
-
-.nota-box {
-    background: var(--color-surface-light);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    padding: 1rem 1.25rem;
-    margin: 1rem 0 1.5rem;
-    font-size: 0.92rem;
-    color: var(--color-text-muted);
-}
-
-.nota-box strong {
-    color: var(--color-text);
-}
-
-.referencias-lista {
-    list-style: none;
+.monitor-page .mp-image-caption {
     margin: 0;
-    padding: 0;
+    padding: .8rem 1rem;
+    border-top: 1px solid var(--mp-border);
+    color: var(--mp-muted);
+    font-size: .8rem;
+    line-height: 1.5;
 }
 
-.referencias-lista li {
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--color-border);
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
+.monitor-page .mp-image-placeholder {
+    display: grid;
+    min-height: 260px;
+    place-items: center;
+    padding: 2rem;
+    color: var(--mp-muted);
+    text-align: center;
+}
+
+.monitor-page .mp-image-placeholder svg {
+    width: 42px;
+    height: 42px;
+    margin-bottom: .8rem;
+    color: var(--mp-accent);
+}
+
+.monitor-page .mp-image-placeholder strong {
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--mp-text);
+}
+
+.monitor-page .mp-image-placeholder code {
+    color: var(--mp-accent);
+    font-size: .78rem;
+}
+
+.monitor-page .mp-image-frame.is-empty img {
+    display: none;
+}
+
+.monitor-page .mp-image-frame:not(.is-empty) .mp-image-placeholder {
+    display: none;
+}
+
+.monitor-page .mp-callout {
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--mp-border);
+    border-left: 3px solid var(--mp-accent);
+    border-radius: 0 var(--mp-radius-sm) var(--mp-radius-sm) 0;
+    background: var(--mp-surface-2);
+    color: var(--mp-muted);
+    font-size: .92rem;
+    line-height: 1.75;
+}
+
+.monitor-page .mp-callout strong {
+    color: var(--mp-text);
+}
+
+.monitor-page .mp-callout--warning {
+    border-left-color: #e3a64b;
+}
+
+.monitor-page .mp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.monitor-page .mp-card {
+    padding: 1.25rem;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius);
+    background: var(--mp-surface);
+}
+
+.monitor-page .mp-card .mp-card-eyebrow {
+    display: block;
+    margin-bottom: .65rem;
+    color: var(--mp-accent);
+    font-size: .72rem;
+    font-weight: 850;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.monitor-page .mp-card h3 {
+    margin: 0 0 .55rem;
+    font-size: 1.1rem;
+}
+
+.monitor-page .mp-card p {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.75;
+}
+
+.monitor-page .mp-card ul {
+    margin: .7rem 0 0;
+    font-size: .9rem;
+}
+
+.monitor-page .mp-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 1.6rem 0;
+}
+
+.monitor-page .mp-flow-step {
+    position: relative;
+    padding: 1rem .8rem;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius-sm);
+    background: var(--mp-surface);
+    text-align: center;
+}
+
+.monitor-page .mp-flow-step:not(:last-child)::after {
+    position: absolute;
+    top: 50%;
+    right: -.58rem;
+    z-index: 1;
+    width: .5rem;
+    height: .5rem;
+    border-top: 2px solid var(--mp-accent);
+    border-right: 2px solid var(--mp-accent);
+    content: "";
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.monitor-page .mp-flow-step b {
+    display: block;
+    margin-bottom: .35rem;
+    color: var(--mp-text);
+    font-size: .9rem;
+}
+
+.monitor-page .mp-flow-step span {
+    color: var(--mp-muted);
+    font-size: .76rem;
+    line-height: 1.5;
+}
+
+.monitor-page .mp-table-wrap {
+    overflow-x: auto;
+    margin: 1.4rem 0;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius-sm);
+}
+
+.monitor-page .mp-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    background: var(--mp-surface);
+    font-size: .88rem;
+}
+
+.monitor-page .mp-table th {
+    padding: .85rem 1rem;
+    background: var(--mp-surface-2);
+    color: var(--mp-text);
+    font-size: .75rem;
+    font-weight: 850;
+    letter-spacing: .07em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.monitor-page .mp-table td {
+    padding: .85rem 1rem;
+    border-top: 1px solid var(--mp-border);
+    color: var(--mp-muted);
     line-height: 1.6;
+    vertical-align: top;
 }
 
-.referencias-lista li:last-child {
-    border-bottom: none;
+.monitor-page .mp-table td:first-child {
+    color: var(--mp-text);
+    font-weight: 750;
 }
 
-.referencias-lista a {
-    color: var(--color-primary);
+.monitor-page .mp-code {
+    overflow-x: auto;
+    margin: 1rem 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius-sm);
+    background: #0b1220;
+    color: #dbeafe;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: .82rem;
+    line-height: 1.7;
+    white-space: pre;
+}
+
+.monitor-page .mp-driver-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.monitor-page .mp-driver-card .mp-driver-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: auto;
+    padding-top: 1.2rem;
+}
+
+.monitor-page .mp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 42px;
+    padding: .7rem 1rem;
+    border: 1px solid var(--mp-border);
+    border-radius: 999px;
+    color: var(--mp-text);
+    font-size: .84rem;
+    font-weight: 800;
     text-decoration: none;
-    word-break: break-word;
+    transition: border-color .2s ease, background .2s ease, transform .2s ease;
 }
 
-.referencias-lista a:hover {
+.monitor-page .mp-button:hover {
+    border-color: var(--mp-accent);
+    background: color-mix(in srgb, var(--mp-accent) 10%, var(--mp-surface));
+    transform: translateY(-2px);
+}
+
+.monitor-page .mp-button--primary {
+    border-color: var(--mp-accent);
+    background: var(--mp-accent);
+    color: #fff;
+}
+
+.monitor-page .mp-button--primary:hover {
+    background: color-mix(in srgb, var(--mp-accent) 82%, #000);
+    color: #fff;
+}
+
+.monitor-page .mp-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+.monitor-page .mp-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .3rem .58rem;
+    border: 1px solid var(--mp-border);
+    border-radius: 999px;
+    color: var(--mp-muted);
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.monitor-page .mp-status--done::before,
+.monitor-page .mp-status--partial::before,
+.monitor-page .mp-status--planned::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+}
+
+.monitor-page .mp-status--done {
+    color: #45c98b;
+}
+
+.monitor-page .mp-status--partial {
+    color: #e3a64b;
+}
+
+.monitor-page .mp-status--planned {
+    color: var(--mp-muted);
+}
+
+.monitor-page .mp-timeline {
+    position: relative;
+    display: grid;
+    gap: 0;
+    margin-top: 1.4rem;
+}
+
+.monitor-page .mp-timeline-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 1.2rem;
+    padding: 0 0 1.6rem;
+}
+
+.monitor-page .mp-timeline-item::before {
+    position: absolute;
+    top: 8px;
+    bottom: -2px;
+    left: 96px;
+    width: 1px;
+    background: var(--mp-border);
+    content: "";
+}
+
+.monitor-page .mp-timeline-item:last-child::before {
+    display: none;
+}
+
+.monitor-page .mp-timeline-date {
+    position: relative;
+    color: var(--mp-accent);
+    font-size: .82rem;
+    font-weight: 850;
+    text-align: right;
+}
+
+.monitor-page .mp-timeline-date::after {
+    position: absolute;
+    top: 4px;
+    right: -20px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--mp-accent);
+    border-radius: 50%;
+    background: var(--mp-surface);
+    content: "";
+}
+
+.monitor-page .mp-timeline-content {
+    padding-left: .25rem;
+}
+
+.monitor-page .mp-timeline-content h3 {
+    margin: 0 0 .35rem;
+    font-size: .98rem;
+}
+
+.monitor-page .mp-timeline-content p {
+    margin: 0;
+    font-size: .88rem;
+}
+
+.monitor-page .mp-people {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .8rem;
+}
+
+.monitor-page .mp-person {
+    padding: 1rem;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius-sm);
+    background: var(--mp-surface);
+}
+
+.monitor-page .mp-person strong {
+    display: block;
+    margin-bottom: .3rem;
+    color: var(--mp-text);
+    font-size: .9rem;
+}
+
+.monitor-page .mp-person span {
+    color: var(--mp-muted);
+    font-size: .8rem;
+    line-height: 1.55;
+}
+
+.monitor-page .mp-reference-list {
+    display: grid;
+    gap: .7rem;
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.monitor-page .mp-reference-list li {
+    margin: 0;
+    padding: .85rem 1rem;
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius-sm);
+    background: var(--mp-surface);
+    color: var(--mp-muted);
+    font-size: .86rem;
+    line-height: 1.65;
+}
+
+.monitor-page .mp-reference-list a {
+    color: var(--mp-accent);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.monitor-page .mp-reference-list a:hover {
     text-decoration: underline;
 }
 
-.projeto-detalhe__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1rem;
+.monitor-page .mp-end {
+    margin-top: 4rem;
+    padding: clamp(1.4rem, 4vw, 2.2rem);
+    border: 1px solid var(--mp-border);
+    border-radius: var(--mp-radius);
+    background:
+        radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--mp-accent) 14%, transparent), transparent 55%),
+        var(--mp-surface-2);
 }
 
+.monitor-page .mp-end h2 {
+    margin: .55rem 0 .7rem;
+    color: var(--mp-text);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    letter-spacing: -.04em;
+}
+
+.monitor-page .mp-end p {
+    max-width: 680px;
+    color: var(--mp-muted);
+    line-height: 1.75;
+}
+
+.monitor-page .mp-end-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin-top: 1.2rem;
+}
+
+.monitor-page .mp-footnote {
+    margin-top: 1.4rem;
+    color: var(--mp-muted);
+    font-size: .78rem;
+    line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+    .monitor-page .mp-container {
+        width: min(100% - 1.5rem, 680px);
+    }
+
+    .monitor-page .mp-hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .monitor-page .mp-hero-panel {
+        max-width: 480px;
+    }
+
+    .monitor-page .mp-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .monitor-page .mp-flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .monitor-page .mp-flow-step:nth-child(2)::after {
+        display: none;
+    }
+
+    .monitor-page .mp-people {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .monitor-page .mp-hero {
+        padding-top: 3.5rem;
+    }
+
+    .monitor-page .mp-project-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: .6rem;
+    }
+
+    .monitor-page .mp-flow {
+        grid-template-columns: 1fr;
+    }
+
+    .monitor-page .mp-flow-step::after {
+        display: none !important;
+    }
+
+    .monitor-page .mp-timeline-item {
+        grid-template-columns: 78px minmax(0, 1fr);
+        gap: .9rem;
+    }
+
+    .monitor-page .mp-timeline-item::before {
+        left: 66px;
+    }
+
+    .monitor-page .mp-timeline-date::after {
+        right: -16px;
+    }
+
+    .monitor-page .mp-reading {
+        min-height: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .monitor-page *,
+    .monitor-page *::before,
+    .monitor-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
 </style>
 
-<!-- ============================================================
-     HERO
-     ============================================================ -->
+<main class="monitor-page">
 
-<section class="hero" aria-labelledby="projeto-titulo">
+    <!-- HERO -->
+    <header class="mp-hero">
+        <div class="mp-container mp-hero-grid">
+            <div>
+                <span class="mp-kicker">Projeto final · Equipamentos Biomédicos</span>
+                <h1>Monitor <span>Multiparamétrico</span> Simplificado</h1>
+                <p class="mp-lead">
+                    Desenvolvimento de um sistema embarcado para aquisição, processamento e apresentação de parâmetros fisiológicos,
+                    utilizando o PIC24FJ256GB106 como unidade central de controle.
+                </p>
+                <div class="mp-tags" aria-label="Tecnologias utilizadas">
+                    <span class="mp-tag">PIC24FJ256GB106</span>
+                    <span class="mp-tag">C · XC16</span>
+                    <span class="mp-tag">MPLAB X</span>
+                    <span class="mp-tag">I²C</span>
+                    <span class="mp-tag">1-Wire</span>
+                    <span class="mp-tag">Instrumentação biomédica</span>
+                </div>
+            </div>
 
-<div class="container">
+            <aside class="mp-hero-panel" aria-label="Parâmetros monitorados pelo projeto">
+                <div class="mp-panel-top">
+                    <span>Visão geral do sistema</span>
+                    <span class="mp-live-dot">3 parâmetros</span>
+                </div>
+                <div class="mp-readings">
+                    <div class="mp-reading">
+                        <span class="mp-reading-label">Frequência cardíaca</span>
+                        <div class="mp-reading-value">BPM <small>min⁻¹</small></div>
+                    </div>
+                    <div class="mp-reading">
+                        <span class="mp-reading-label">Saturação estimada</span>
+                        <div class="mp-reading-value">SpO₂ <small>%</small></div>
+                    </div>
+                    <div class="mp-reading mp-reading--wide">
+                        <span class="mp-reading-label">Temperatura de contato</span>
+                        <div class="mp-reading-value">°C <small>DS18B20</small></div>
+                    </div>
+                </div>
+                <p class="mp-hero-note">
+                    Representação dos parâmetros previstos na interface do protótipo. Não são valores de uma medição em tempo real.
+                </p>
+            </aside>
+        </div>
+    </header>
 
-    <p class="hero__overline">
-        Projeto · Instrumentação Biomédica & Sistemas Embarcados
-    </p>
+    <div class="mp-content">
+        <div class="mp-container">
 
-    <h1 class="hero__title" id="projeto-titulo">
-        Monitor Multiparamétrico Simplificado
-    </h1>
+            <a href="{{ '/projetos/' | relative_url }}" class="mp-back">← Voltar para Projetos</a>
 
-    <p class="hero__subtitle">
-        Monitor de sinais vitais baseado no PIC24FJ256GB106, capaz de medir frequência cardíaca (BPM), saturação de oxigênio (SpO₂) e temperatura corporal.
-    </p>
+            <div class="mp-project-meta">
+                <span><strong>Natureza:</strong> Projeto final de curso</span>
+                <span><strong>Instituição:</strong> CEFET-MG</span>
+                <span><strong>Período:</strong> 2026</span>
+                <span><strong>Equipe:</strong> 3 integrantes</span>
+            </div>
 
-</div>
+            <!-- FOTO PRINCIPAL -->
+            <figure class="mp-image-frame is-empty" id="monitor-main-image">
+                <img
+                    src="{{ '/images/projects/monitor-multiparametrico.jpg' | relative_url }}"
+                    alt="Fotografia do protótipo físico do Monitor Multiparamétrico Simplificado"
+                    loading="eager"
+                    onload="this.closest('.mp-image-frame').classList.remove('is-empty')"
+                    onerror="this.closest('.mp-image-frame').classList.add('is-empty')"
+                >
+                <div class="mp-image-placeholder">
+                    <div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                            <circle cx="8.5" cy="9" r="1.5"></circle>
+                            <path d="m21 15-5-5L5 20"></path>
+                        </svg>
+                        <strong>Fotografia principal do protótipo</strong>
+                        <span>Adicione sua imagem em:</span><br>
+                        <code>images/projects/monitor-multiparametrico.jpg</code>
+                    </div>
+                </div>
+                <figcaption class="mp-image-caption">
+                    Registro do protótipo físico — substitua este espaço pela fotografia final do projeto.
+                </figcaption>
+            </figure>
 
-</section>
+            <!-- SOBRE -->
+            <section class="mp-section" id="visao-geral">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">01 · Visão geral</span>
+                    <h2>Da aquisição do sinal à apresentação dos dados</h2>
+                </div>
+                <p>
+                    O Monitor Multiparamétrico Simplificado é um projeto acadêmico desenvolvido como trabalho final do curso técnico
+                    em Equipamentos Biomédicos. A proposta é construir uma plataforma embarcada de baixo custo capaz de adquirir
+                    sinais de sensores digitais, processar as informações no microcontrolador e apresentar os resultados em um
+                    display LCD.
+                </p>
+                <p>
+                    A arquitetura utiliza o <strong>PIC24FJ256GB106</strong> como núcleo de aquisição e processamento. O sensor
+                    óptico <strong>MAX30102</strong> fornece amostras dos canais vermelho e infravermelho por I²C, enquanto o
+                    termômetro digital <strong>DS18B20</strong> fornece a leitura de temperatura por 1-Wire. O firmware integra
+                    essas fontes, realiza o processamento do sinal fotopletismográfico e atualiza a interface local.
+                </p>
+                <div class="mp-callout">
+                    <strong>Escopo do protótipo:</strong> os parâmetros apresentados são BPM, estimativa de SpO₂ e temperatura
+                    de contato. O projeto tem finalidade acadêmica e experimental; não é um equipamento médico certificado
+                    nem deve ser utilizado para diagnóstico, monitorização clínica ou tomada de decisão assistencial.
+                </div>
+            </section>
 
-<!-- ============================================================
-     CONTEÚDO
-     ============================================================ -->
+            <!-- ARQUITETURA -->
+            <section class="mp-section" id="arquitetura">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">02 · Arquitetura</span>
+                    <h2>Como os módulos se comunicam</h2>
+                    <p>
+                        O fluxo principal concentra no PIC a leitura dos sensores, o processamento e o controle da interface.
+                        Os dois sensores realizam a conversão para dados digitais internamente, dispensando um ADC externo
+                        para essas entradas.
+                    </p>
+                </div>
 
-<section class="section">
+                <div class="mp-flow" aria-label="Fluxo funcional do sistema">
+                    <div class="mp-flow-step">
+                        <b>Aquisição</b>
+                        <span>MAX30102 · I²C<br>DS18B20 · 1-Wire</span>
+                    </div>
+                    <div class="mp-flow-step">
+                        <b>Processamento</b>
+                        <span>PIC24FJ256GB106<br>Firmware em C</span>
+                    </div>
+                    <div class="mp-flow-step">
+                        <b>Apresentação</b>
+                        <span>LCD 16×2<br>BPM · SpO₂ · °C</span>
+                    </div>
+                    <div class="mp-flow-step">
+                        <b>Sinalização</b>
+                        <span>LEDs de estado<br>Amarelo · Verde · Vermelho</span>
+                    </div>
+                </div>
 
-<div class="container projeto-detalhe">
+                <div class="mp-grid">
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">Unidade central</span>
+                        <h3>PIC24FJ256GB106</h3>
+                        <p>
+                            Responsável por coordenar a aquisição dos sensores, executar o processamento das amostras do MAX30102,
+                            gerenciar a leitura de temperatura, atualizar o LCD e controlar os indicadores visuais.
+                        </p>
+                    </article>
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">Interface local</span>
+                        <h3>LCD 16×2 em modo paralelo</h3>
+                        <p>
+                            A decisão inicial considerou um módulo I²C para economizar pinos. Durante a montagem, a escolha foi
+                            revista e a configuração registrada passou a utilizar interface paralela de quatro bits, com dois
+                            sinais de controle e quatro linhas de dados.
+                        </p>
+                    </article>
+                </div>
+            </section>
 
-<a href="{{ '/projetos/' | relative_url }}" class="projeto-detalhe__voltar">
-    &larr; Voltar para Projetos
-</a>
+            <!-- SENSORES -->
+            <section class="mp-section" id="sensores">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">03 · Sensores</span>
+                    <h2>Dois sensores digitais, duas interfaces</h2>
+                </div>
 
-<div class="projeto-detalhe__meta">
+                <div class="mp-grid">
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">Fotopletismografia · I²C</span>
+                        <h3>MAX30102 — BPM e SpO₂</h3>
+                        <p>
+                            O MAX30102 integra LEDs vermelho e infravermelho, fotodetector e conversor analógico-digital.
+                            A luz refletida pelo tecido é convertida em amostras digitais dos canais RED e IR, que são
+                            transmitidas ao PIC pelo barramento I²C.
+                        </p>
+                        <ul>
+                            <li>Endereço I²C de 7 bits: <strong>0x57</strong>.</li>
+                            <li>Identificador PART_ID esperado: <strong>0x15</strong>.</li>
+                            <li>FIFO para armazenamento temporário das amostras.</li>
+                            <li>O firmware processa os canais para estimar BPM e SpO₂.</li>
+                        </ul>
+                    </article>
 
-    <span class="projeto-detalhe__badge projeto-detalhe__badge--status">
-        Em desenvolvimento — 2026
-    </span>
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">Temperatura digital · 1-Wire</span>
+                        <h3>DS18B20 — temperatura</h3>
+                        <p>
+                            O DS18B20 realiza a conversão de temperatura internamente e disponibiliza o resultado digital
+                            por uma única linha de dados. A comunicação foi implementada por GPIO, utilizando temporizações
+                            do protocolo 1-Wire.
+                        </p>
+                        <ul>
+                            <li>Resolução configurável de <strong>9 a 12 bits</strong>.</li>
+                            <li>Resolução de 12 bits: incremento de <strong>0,0625 °C</strong>.</li>
+                            <li>Leitura do scratchpad com validação CRC-8.</li>
+                            <li>Configuração documentada com alimentação externa e pull-up de 4,7 kΩ.</li>
+                        </ul>
+                    </article>
+                </div>
 
-    <span class="projeto-detalhe__badge">
-        PIC24FJ256GB106
-    </span>
+                <div class="mp-callout mp-callout--warning">
+                    <strong>Interpretação da temperatura:</strong> o DS18B20 mede a temperatura no ponto em que a sonda está
+                    em contato. A leitura não deve ser automaticamente interpretada como temperatura corporal central.
+                    A resolução digital também não equivale à exatidão da medição.
+                </div>
+            </section>
 
-    <span class="projeto-detalhe__badge">
-        C
-    </span>
+            <!-- DRIVERS -->
+            <section class="mp-section" id="bibliotecas">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">04 · Desenvolvimento de software</span>
+                    <h2>Bibliotecas C desenvolvidas para os sensores</h2>
+                    <p>
+                        Além do firmware de integração, foram desenvolvidos drivers em C para organizar a comunicação
+                        com os sensores, separar as rotinas de baixo nível e facilitar a reutilização do código.
+                        Os dois repositórios possuem documentação, arquivos de interface e implementação, exemplos
+                        direcionados ao PIC24FJ256GB106 e licença MIT.
+                    </p>
+                </div>
 
-    <span class="projeto-detalhe__badge">
-        MPLAB X
-    </span>
+                <div class="mp-grid">
+                    <article class="mp-card mp-driver-card">
+                        <span class="mp-card-eyebrow">Driver 01 · Comunicação I²C</span>
+                        <h3>MAX30102 C Driver — PIC24</h3>
+                        <p>
+                            Biblioteca portátil e orientada a callbacks para comunicação com o sensor MAX30102.
+                            A aplicação fornece as funções de leitura e escrita I²C e temporização; o driver organiza
+                            a inicialização, identificação, configuração e aquisição pela FIFO.
+                        </p>
+                        <ul>
+                            <li>Verificação de PART_ID e revisão do dispositivo.</li>
+                            <li>Reset por software e aplicação de configuração.</li>
+                            <li>Modos Heart Rate, SpO₂ e Multi-LED.</li>
+                            <li>Configuração de corrente dos LEDs, taxa de amostragem, largura de pulso e média.</li>
+                            <li>Leitura de amostras RED/IR e controle da FIFO.</li>
+                            <li>Estados de erro explícitos e rotinas de diagnóstico.</li>
+                        </ul>
+                        <div class="mp-driver-bottom">
+                            <a class="mp-button mp-button--primary" href="https://github.com/kelvinsaldanha/MAX30102-C-Driver-PIC24" target="_blank" rel="noopener noreferrer">
+                                Ver repositório ↗
+                            </a>
+                            <a class="mp-button" href="https://github.com/kelvinsaldanha/MAX30102-C-Driver-PIC24#readme" target="_blank" rel="noopener noreferrer">
+                                Documentação
+                            </a>
+                        </div>
+                    </article>
 
-    <span class="projeto-detalhe__badge">
-        I2C / 1-Wire
-    </span>
+                    <article class="mp-card mp-driver-card">
+                        <span class="mp-card-eyebrow">Driver 02 · Comunicação 1-Wire</span>
+                        <h3>DS18B20 C Driver — PIC24</h3>
+                        <p>
+                            Driver bare-metal que implementa o protocolo 1-Wire por GPIO, sem dependência de middleware.
+                            Reúne inicialização, detecção de presença, comandos, conversão, leitura do scratchpad e
+                            validação de integridade.
+                        </p>
+                        <ul>
+                            <li>Temporização 1-Wire por bit-banging.</li>
+                            <li>Conversão bloqueante e não bloqueante.</li>
+                            <li>Resolução configurável de 9, 10, 11 ou 12 bits.</li>
+                            <li>Validação CRC-8 Dallas/Maxim do ROM e scratchpad.</li>
+                            <li>Leitura de temperatura em °C e valor bruto.</li>
+                            <li>Tratamento explícito de timeout, ausência e falha no barramento.</li>
+                        </ul>
+                        <div class="mp-driver-bottom">
+                            <a class="mp-button mp-button--primary" href="https://github.com/kelvinsaldanha/DS18B20-C-Driver-PIC24" target="_blank" rel="noopener noreferrer">
+                                Ver repositório ↗
+                            </a>
+                            <a class="mp-button" href="https://github.com/kelvinsaldanha/DS18B20-C-Driver-PIC24#readme" target="_blank" rel="noopener noreferrer">
+                                Documentação
+                            </a>
+                        </div>
+                    </article>
+                </div>
 
-    <span class="projeto-detalhe__badge">
-        Instrumentação
-    </span>
+                <div class="mp-callout">
+                    <strong>Separação de responsabilidades:</strong> o driver MAX30102 entrega amostras ADC brutas dos canais
+                    RED e IR. Ele não calcula BPM, SpO₂ ou qualquer resultado clínico. Esses algoritmos pertencem à camada
+                    de aplicação, implementada no firmware principal do monitor.
+                </div>
+            </section>
 
-</div>
+            <!-- IMPLEMENTAÇÃO -->
+            <section class="mp-section" id="implementacao">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">05 · Implementação</span>
+                    <h2>Integração no PIC24FJ256GB106</h2>
+                    <p>
+                        A configuração documentada associa cada periférico a pinos específicos do microcontrolador.
+                        A tabela resume a ligação registrada durante a integração do protótipo.
+                    </p>
+                </div>
 
-<div class="projeto-detalhe__hero-imagem">
+                <div class="mp-table-wrap">
+                    <table class="mp-table">
+                        <thead>
+                            <tr>
+                                <th>Módulo</th>
+                                <th>Sinal</th>
+                                <th>Pino do PIC</th>
+                                <th>Função</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>MAX30102</td><td>SDA</td><td>RD9</td><td>Dados I²C</td></tr>
+                            <tr><td>MAX30102</td><td>SCL</td><td>RD10</td><td>Clock I²C</td></tr>
+                            <tr><td>MAX30102</td><td>INT</td><td>RE6</td><td>Interrupção do sensor</td></tr>
+                            <tr><td>DS18B20</td><td>DQ</td><td>RD5</td><td>Dados 1-Wire</td></tr>
+                            <tr><td>LCD 16×2</td><td>RS / E</td><td>RF1 / RF0</td><td>Controle do display</td></tr>
+                            <tr><td>LCD 16×2</td><td>D4–D7</td><td>RG6–RG9</td><td>Dados em modo de 4 bits</td></tr>
+                            <tr><td>LED amarelo</td><td>Saída digital</td><td>RD1</td><td>Ausência de sinal adequado</td></tr>
+                            <tr><td>LED verde</td><td>Saída digital</td><td>RD2</td><td>BPM confirmado entre 60 e 100</td></tr>
+                            <tr><td>LED vermelho</td><td>Saída digital</td><td>RC13</td><td>BPM confirmado fora da faixa</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-    <img
-        src="{{ '/images/projects/monitor-multiparametrico.jpg' | relative_url }}"
-        alt="Monitor Multiparamétrico Simplificado — protótipo com PIC"
-        onerror="this.parentElement.style.display='none'"
-    >
+                <h3>Parâmetros de aquisição registrados</h3>
+                <div class="mp-grid">
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">MAX30102</span>
+                        <h3>Janela de processamento</h3>
+                        <p>
+                            Configuração registrada de 100 amostras por segundo, com média de quatro amostras no sensor,
+                            resultando em aproximadamente 25 pares RED/IR por segundo. O firmware utiliza uma janela de
+                            seis segundos (cerca de 150 pares) e realiza novas tentativas de cálculo aproximadamente
+                            a cada segundo.
+                        </p>
+                    </article>
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">DS18B20 e LCD</span>
+                        <h3>Atualização da interface</h3>
+                        <p>
+                            O DS18B20 foi configurado em 12 bits, com sequência de conversão não bloqueante para que
+                            o microcontrolador possa continuar executando outras tarefas. A atualização da tela foi
+                            organizada em intervalos de aproximadamente 500 ms.
+                        </p>
+                    </article>
+                </div>
 
-</div>
+                <h3>Apresentação e retenção das estimativas</h3>
+                <p>
+                    A interface LCD 16×2 foi organizada para apresentar BPM e SpO₂ na primeira linha e temperatura
+                    na segunda. Durante os testes, foi adotada retenção da última estimativa óptica aceita por até
+                    15 segundos. Assim, um valor que permanece visível pode representar uma estimativa anterior,
+                    e não necessariamente uma aquisição instantânea.
+                </p>
+            </section>
 
-<p class="projeto-detalhe__integrantes">
+            <!-- SINALIZAÇÃO -->
+            <section class="mp-section" id="sinalizacao">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">06 · Interface e sinalização</span>
+                    <h2>Indicadores visuais de estado</h2>
+                    <p>
+                        A sinalização por LEDs foi adicionada para tornar o estado da aquisição mais perceptível
+                        durante os testes, evitando que a interpretação dependa exclusivamente dos números exibidos
+                        no LCD.
+                    </p>
+                </div>
 
-    <strong>Projeto Final</strong> — Trabalho de conclusão do curso técnico em Equipamentos Biomédicos<br>
+                <div class="mp-grid">
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">RD1</span>
+                        <h3>Amarelo — sinal não adequado</h3>
+                        <p>Indica ausência de detecção adequada do dedo ou de sinal óptico recente.</p>
+                    </article>
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">RD2</span>
+                        <h3>Verde — BPM confirmado</h3>
+                        <p>Indica uma estimativa de BPM confirmada dentro da faixa de 60 a 100 BPM utilizada nos testes.</p>
+                    </article>
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">RC13</span>
+                        <h3>Vermelho — BPM fora da faixa</h3>
+                        <p>Indica uma estimativa de BPM confirmada abaixo de 60 ou acima de 100 BPM, conforme os limites provisórios do protótipo.</p>
+                    </article>
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">Inicialização</span>
+                        <h3>Confirmação antes da indicação</h3>
+                        <p>Os LEDs verde e vermelho permanecem apagados enquanto não houver BPM confirmado, inclusive durante a janela inicial de aquisição.</p>
+                    </article>
+                </div>
 
-    <strong>Instituição:</strong>
-    CEFET-MG, Belo Horizonte<br>
+                <div class="mp-callout mp-callout--warning">
+                    <strong>Limites experimentais:</strong> as faixas de 60–100 BPM foram adotadas como critérios de
+                    sinalização nos testes do protótipo. Não representam limites universais de normalidade nem
+                    substituem avaliação profissional. O planejamento também cita alertas para SpO₂ e temperatura,
+                    mas a implementação e a validação desses alarmes não estão demonstradas nos registros consultados.
+                    O buzzer aparece no planejamento de componentes, sem comprovação suficiente de funcionamento
+                    integrado nos testes descritos.
+                </div>
+            </section>
 
-    <strong>Integrantes:</strong>
-    Carlos Eduardo Ferreira da Silva,
-    Kauan Kerlon Costa de Jesus,
-    Kelvin Saldanha Mateus<br>
+            <!-- TESTES -->
+            <section class="mp-section" id="testes">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">07 · Testes e evolução</span>
+                    <h2>Depuração orientada por observação</h2>
+                    <p>
+                        O desenvolvimento do firmware envolveu ciclos de teste, observação de variáveis internas e
+                        ajustes graduais no processamento do sinal óptico. A investigação foi importante para
+                        identificar como a qualidade do sinal, a deriva da linha de base e a detecção de picos
+                        influenciavam a confirmação das estimativas.
+                    </p>
+                </div>
 
-    <strong>Orientador:</strong>
-    Prof. Alexandre Rodrigues Farias<br>
+                <div class="mp-grid">
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">MAX30102 · Diagnóstico</span>
+                        <h3>Variáveis internas e rejeição de sinal</h3>
+                        <p>
+                            Foram criadas versões de teste para exibir no LCD quantidade de picos, intervalos entre
+                            picos, amplitude AC/DC, deriva, códigos de erro e número de confirmações. Essa abordagem
+                            ajudou a localizar etapas em que as amostras eram rejeitadas.
+                        </p>
+                    </article>
+                    <article class="mp-card">
+                        <span class="mp-card-eyebrow">Firmware · Ajustes</span>
+                        <h3>Filtragem e confirmação</h3>
+                        <p>
+                            Os ajustes registrados incluíram filtro digital no canal IR, detecção adaptativa de picos,
+                            tratamento da deriva, separação da validação de BPM e SpO₂ e lógica de confirmação com
+                            tolerância a rejeições intermediárias.
+                        </p>
+                    </article>
+                </div>
 
-    <strong>Co-orientadora:</strong>
-    Prof.ª Tálita Saemi Payossim Sono<br>
+                <h3>Resultados observados nos registros</h3>
+                <ul>
+                    <li>A leitura de temperatura apresentou atualizações regulares nos testes, sem comparação quantitativa documentada com instrumento de referência.</li>
+                    <li>Foram observadas estimativas de BPM e SpO₂ aproximadamente seis segundos após posicionar o dedo, em determinadas tentativas.</li>
+                    <li>A posição e o contato do dedo sobre o MAX30102 influenciaram a qualidade e a estabilidade do sinal.</li>
+                    <li>A retenção de estimativas por até 15 segundos melhorou a continuidade visual do LCD, mas exige cuidado na interpretação de dados antigos.</li>
+                    <li>Os registros não apresentam estudo de repetibilidade, análise estatística ou validação clínica da exatidão das estimativas.</li>
+                </ul>
 
-    <strong>Ano:</strong> 2026
+                <div class="mp-callout">
+                    <strong>O que os testes permitem afirmar:</strong> houve funcionamento integrado de aquisição,
+                    processamento e apresentação de leituras no protótipo, com melhorias progressivas no firmware.
+                    Isso demonstra avanço de engenharia e depuração, mas não comprova a exatidão clínica de BPM,
+                    SpO₂ ou temperatura.
+                </div>
+            </section>
 
-</p>
+            <!-- CRONOLOGIA -->
+            <section class="mp-section" id="cronologia">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">08 · Processo de desenvolvimento</span>
+                    <h2>Etapas do projeto</h2>
+                    <p>Uma síntese dos principais marcos registrados no diário de bordo.</p>
+                </div>
 
-<!-- ========================================================
-     INTRODUÇÃO
-     ======================================================== -->
+                <div class="mp-timeline">
+                    <div class="mp-timeline-item">
+                        <div class="mp-timeline-date">05 ago.</div>
+                        <div class="mp-timeline-content">
+                            <h3>Definição do escopo e arquitetura</h3>
+                            <p>Separação do Projeto Final em relação ao Eye Tracker CK² e definição do monitor como sistema centrado no PIC24FJ256GB106.</p>
+                        </div>
+                    </div>
+                    <div class="mp-timeline-item">
+                        <div class="mp-timeline-date">ago.</div>
+                        <div class="mp-timeline-content">
+                            <h3>Pesquisa, componentes e ambiente de desenvolvimento</h3>
+                            <p>Levantamento de sensores e materiais, aquisição dos componentes e preparação do MPLAB X v6.35 para o desenvolvimento.</p>
+                        </div>
+                    </div>
+                    <div class="mp-timeline-item">
+                        <div class="mp-timeline-date">23 set.</div>
+                        <div class="mp-timeline-content">
+                            <h3>Desenvolvimento dos drivers</h3>
+                            <p>Implementação das bibliotecas C para MAX30102 e DS18B20, com organização em arquivos de interface e implementação.</p>
+                        </div>
+                    </div>
+                    <div class="mp-timeline-item">
+                        <div class="mp-timeline-date">07 out.</div>
+                        <div class="mp-timeline-content">
+                            <h3>Integração do firmware principal</h3>
+                            <p>Integração dos sensores, processamento inicial, leitura de temperatura e apresentação dos parâmetros no LCD 16×2.</p>
+                        </div>
+                    </div>
+                    <div class="mp-timeline-item">
+                        <div class="mp-timeline-date">14 out.</div>
+                        <div class="mp-timeline-content">
+                            <h3>Depuração do processamento óptico</h3>
+                            <p>Investigação de amplitude, deriva, detecção de picos e lógica de confirmação das estimativas de BPM e SpO₂.</p>
+                        </div>
+                    </div>
+                    <div class="mp-timeline-item">
+                        <div class="mp-timeline-date">11 nov.</div>
+                        <div class="mp-timeline-content">
+                            <h3>Interface e sinalização visual</h3>
+                            <p>Retorno à exibição dos três parâmetros e implementação da lógica dos LEDs amarelo, verde e vermelho conforme o estado do sinal e do BPM confirmado.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-<div class="projeto-secao">
+            <!-- LIMITAÇÕES -->
+            <section class="mp-section" id="limitacoes">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">09 · Estado atual e limitações</span>
+                    <h2>Transparência sobre o estágio do protótipo</h2>
+                </div>
+                <div class="mp-grid">
+                    <article class="mp-card">
+                        <span class="mp-status mp-status--done">Implementado / documentado</span>
+                        <h3>Base técnica</h3>
+                        <ul>
+                            <li>Drivers C para MAX30102 e DS18B20.</li>
+                            <li>Integração dos sensores com o PIC24FJ256GB106.</li>
+                            <li>Leitura de temperatura e apresentação no LCD.</li>
+                            <li>Processamento de amostras ópticas para estimativas.</li>
+                            <li>Sinalização visual por três LEDs.</li>
+                        </ul>
+                    </article>
+                    <article class="mp-card">
+                        <span class="mp-status mp-status--partial">Validação ainda necessária</span>
+                        <h3>Próximas evoluções</h3>
+                        <ul>
+                            <li>Comparar BPM e SpO₂ com equipamento de referência.</li>
+                            <li>Caracterizar repetibilidade e estabilidade das leituras.</li>
+                            <li>Comparar a temperatura com instrumento de referência e método de contato definido.</li>
+                            <li>Documentar e testar os alarmes de SpO₂ e temperatura.</li>
+                            <li>Confirmar a integração e o comportamento do buzzer.</li>
+                            <li>Consolidar documentação dos ensaios e limitações.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
 
-    <h2 class="projeto-secao__titulo">
-        Introdução
-    </h2>
+            <!-- EQUIPE -->
+            <section class="mp-section" id="equipe">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">10 · Equipe acadêmica</span>
+                    <h2>Desenvolvimento em equipe</h2>
+                    <p>Projeto realizado no curso técnico em Equipamentos Biomédicos do CEFET-MG.</p>
+                </div>
+                <div class="mp-people">
+                    <div class="mp-person">
+                        <strong>Carlos Eduardo Ferreira da Silva</strong>
+                        <span>Integrante e desenvolvedor</span>
+                    </div>
+                    <div class="mp-person">
+                        <strong>Kauan Kerlon Costa de Jesus</strong>
+                        <span>Integrante e desenvolvedor</span>
+                    </div>
+                    <div class="mp-person">
+                        <strong>Kelvin Saldanha Mateus</strong>
+                        <span>Integrante · desenvolvimento de software e integração do sistema</span>
+                    </div>
+                </div>
+                <div class="mp-grid" style="margin-top: .8rem;">
+                    <div class="mp-person">
+                        <strong>Orientador</strong>
+                        <span>Prof. Alexandre Rodrigues Farias</span>
+                    </div>
+                    <div class="mp-person">
+                        <strong>Co-orientadora</strong>
+                        <span>Prof.ª Tálita Saemi Payossim Sono</span>
+                    </div>
+                </div>
+            </section>
 
-    <p>
-        A monitorização contínua de sinais vitais é fundamental para a avaliação do estado clínico de pacientes em ambientes hospitalares, ambulatoriais e domiciliares. Equipamentos multiparamétricos comerciais são amplamente utilizados para acompanhar parâmetros como frequência cardíaca, saturação de oxigênio (SpO₂) e temperatura corporal. Entretanto, esses equipamentos geralmente apresentam elevado custo de aquisição e manutenção, o que dificulta seu acesso em instituições de ensino e em projetos acadêmicos voltados à formação técnica.
-    </p>
+            <!-- REFERÊNCIAS -->
+            <section class="mp-section" id="referencias">
+                <div class="mp-section-head">
+                    <span class="mp-kicker">11 · Referências técnicas</span>
+                    <h2>Documentação e materiais de consulta</h2>
+                </div>
+                <ul class="mp-reference-list">
+                    <li>
+                        <strong>MAXIM INTEGRATED.</strong> <em>MAX30102 High-Sensitivity Pulse Oximeter and Heart-Rate Sensor for Wearable Health.</em>
+                        Datasheet do sensor.
+                    </li>
+                    <li>
+                        <strong>MAXIM INTEGRATED.</strong> <em>DS18B20 Programmable Resolution 1-Wire Digital Thermometer.</em>
+                        Datasheet do sensor.
+                    </li>
+                    <li>
+                        <strong>MICROCHIP TECHNOLOGY.</strong> <em>PIC24FJ256GB106 Family Data Sheet.</em>
+                        Documentação do microcontrolador.
+                    </li>
+                    <li>
+                        <strong>Repositório do driver MAX30102:</strong>
+                        <a href="https://github.com/kelvinsaldanha/MAX30102-C-Driver-PIC24" target="_blank" rel="noopener noreferrer">github.com/kelvinsaldanha/MAX30102-C-Driver-PIC24</a>.
+                    </li>
+                    <li>
+                        <strong>Repositório do driver DS18B20:</strong>
+                        <a href="https://github.com/kelvinsaldanha/DS18B20-C-Driver-PIC24" target="_blank" rel="noopener noreferrer">github.com/kelvinsaldanha/DS18B20-C-Driver-PIC24</a>.
+                    </li>
+                </ul>
+            </section>
 
-    <p>
-        Diante desse cenário, surgiu a proposta de desenvolver um <strong>Monitor Multiparamétrico Simplificado</strong> baseado no microcontrolador <strong>PIC24FJ256GB106</strong>, capaz de adquirir, processar e exibir parâmetros fisiológicos essenciais utilizando componentes eletrônicos de baixo custo. O projeto permite aplicar, de forma prática, conceitos de instrumentação biomédica, processamento digital de sinais, sistemas embarcados e monitorização clínica.
-    </p>
+            <!-- CTA FINAL -->
+            <section class="mp-end">
+                <span class="mp-kicker">Código-fonte · Bibliotecas</span>
+                <h2>Explore os drivers desenvolvidos</h2>
+                <p>
+                    Os repositórios reúnem o código-fonte, os arquivos de cabeçalho, as implementações e exemplos
+                    de utilização dos sensores com o PIC24FJ256GB106.
+                </p>
+                <div class="mp-end-actions">
+                    <a class="mp-button mp-button--primary" href="https://github.com/kelvinsaldanha/MAX30102-C-Driver-PIC24" target="_blank" rel="noopener noreferrer">
+                        MAX30102 C Driver ↗
+                    </a>
+                    <a class="mp-button" href="https://github.com/kelvinsaldanha/DS18B20-C-Driver-PIC24" target="_blank" rel="noopener noreferrer">
+                        DS18B20 C Driver ↗
+                    </a>
+                    <a class="mp-button" href="{{ '/projetos/' | relative_url }}">
+                        ← Todos os projetos
+                    </a>
+                </div>
+            </section>
 
-    <p>
-        Este projeto foi definido como <strong>Projeto Final do Curso Técnico em Equipamentos Biomédicos</strong> de forma paralela ao projeto <strong>Eye Tracker CK²</strong>, desenvolvido pela mesma equipe no contexto da META. O Projeto Final exige que o microcontrolador PIC atue como elemento central de aquisição, processamento e controle — condição que o Eye Tracker CK² não atende, já que seu processamento principal ocorre via visão computacional em um computador. Por esse motivo, os dois projetos seguem caminhos técnicos distintos, cada um atendendo aos requisitos de seu próprio contexto.
-    </p>
+            <p class="mp-footnote">
+                Projeto acadêmico desenvolvido em 2026 no CEFET-MG. As informações desta página descrevem o estágio
+                documentado do protótipo e não constituem alegação de certificação, validação clínica ou equivalência
+                a equipamentos médicos comerciais.
+            </p>
 
-</div>
-
-<!-- ========================================================
-     OBJETIVOS
-     ======================================================== -->
-
-<div class="projeto-secao">
-
-    <h2 class="projeto-secao__titulo">
-        Objetivos
-    </h2>
-
-    <h3 class="projeto-secao__subtitulo">
-        Objetivo Geral
-    </h3>
-
-    <p>
-        Desenvolver um monitor multiparamétrico simplificado baseado no microcontrolador PIC24FJ256GB106, capaz de monitorar parâmetros fisiológicos básicos e apresentar as informações em tempo real ao usuário.
-    </p>
-
-    <h3 class="projeto-secao__subtitulo">
-        Objetivos Específicos
-    </h3>
-
-    <ul>
-        <li>Medir a saturação periférica de oxigênio (SpO₂);</li>
-        <li>Medir a frequência cardíaca (BPM);</li>
-        <li>Medir a temperatura corporal;</li>
-        <li>Processar os sinais biomédicos utilizando o PIC24FJ256GB106;</li>
-        <li>Exibir os parâmetros fisiológicos em um display LCD;</li>
-        <li>Implementar alarmes visuais e sonoros para condições críticas;</li>
-        <li>Validar o funcionamento do sistema por meio de testes experimentais.</li>
-    </ul>
-
-</div>
-
-<!-- ========================================================
-     METODOLOGIA E DECISÕES TÉCNICAS
-     ======================================================== -->
-
-<div class="projeto-secao">
-
-    <h2 class="projeto-secao__titulo">
-        Metodologia e Decisões Técnicas
-    </h2>
-
-    <h3 class="projeto-secao__subtitulo">
-        Funcionamento do Sistema — Fluxo do Sinal
-    </h3>
-
-    <p>
-        De forma resumida, o sistema funciona em quatro etapas: <strong>aquisição</strong>, <strong>processamento</strong>, <strong>exibição</strong> e <strong>alarme</strong>. Os sensores <strong>MAX30102</strong> (SpO₂/BPM) e <strong>DS18B20</strong> (temperatura) capturam grandezas físicas do paciente e as convertem em sinais digitais, transmitidos ao PIC24FJ256GB106 pelos barramentos I2C e 1-Wire, respectivamente.
-    </p>
-
-    <p>
-        O microcontrolador então processa esses sinais — calcula o BPM a partir dos picos do sinal PPG, estima a SpO₂ pela razão de absorção entre os LEDs vermelho e infravermelho, e lê a temperatura já convertida digitalmente pelo DS18B20. Em seguida, o PIC compara os valores calculados com os limiares clínicos definidos e decide se deve ou não acionar os alarmes. Os resultados são enviados simultaneamente ao display LCD (via I2C) para visualização local.
-    </p>
-
-    <h3 class="projeto-secao__subtitulo">
-        Escolha do Display: LCD Paralelo x LCD com Módulo I2C
-    </h3>
-
-    <p>
-        Uma das primeiras decisões técnicas do grupo foi a forma de conexão do display LCD 16x2 ao microcontrolador. Optou-se pelo <strong>módulo I2C</strong>, priorizando a economia de pinos do PIC24FJ256GB106 (apenas 2 pinos SDA/SCL) e a simplificação da montagem em protoboard, em vez da conexão paralela que ocuparia de 6 a 8 pinos.
-    </p>
-
-    <h3 class="projeto-secao__subtitulo">
-        Princípio de Funcionamento dos Sensores
-    </h3>
-
-    <p>
-        <strong>MAX30102 (SpO₂ e frequência cardíaca)</strong> — opera com base na técnica de fotopletismografia (PPG): dois LEDs internos (vermelho, ~660 nm, e infravermelho, ~880 nm) emitem luz que é parcialmente absorvida pelo sangue arterial pulsátil. Um fotodetector mede a luz refletida, e as variações periódicas correspondem aos batimentos cardíacos. A razão entre a absorção do vermelho e do infravermelho é utilizada para estimar a saturação de oxigênio (SpO₂).
-    </p>
-
-    <p>
-        <strong>DS18B20 (temperatura)</strong> — termômetro digital que converte a temperatura diretamente em sinal digital, dispensando conversores analógico-digitais externos. Sua comunicação com o microcontrolador ocorre pelo protocolo 1-Wire, utilizando uma única linha de dados. A versão escolhida é a <strong>sonda à prova d'água</strong>, adequada para contato direto e prolongado com a pele do paciente.
-    </p>
-
-    <h3 class="projeto-secao__subtitulo">
-        Condições de Alarme Definidas
-    </h3>
-
-    <table class="tabela-alarmes">
-        <thead>
-            <tr>
-                <th>Parâmetro</th>
-                <th>Condição de risco</th>
-                <th>Ação</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Frequência cardíaca (BPM)</td>
-                <td>Acima de 100 BPM (taquicardia)</td>
-                <td>LED vermelho + buzzer</td>
-            </tr>
-            <tr>
-                <td>Frequência cardíaca (BPM)</td>
-                <td>Abaixo de 60 BPM (bradicardia)</td>
-                <td>LED vermelho + buzzer</td>
-            </tr>
-            <tr>
-                <td>Saturação de O₂ (SpO₂)</td>
-                <td>Abaixo de 90%</td>
-                <td>LED vermelho + buzzer</td>
-            </tr>
-            <tr>
-                <td>Temperatura corporal</td>
-                <td>Acima de 38 °C</td>
-                <td>LED vermelho + buzzer</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3 class="projeto-secao__subtitulo">
-        Levantamento de Componentes e Custos
-    </h3>
-
-    <table class="tabela-componentes">
-        <thead>
-            <tr>
-                <th>Componente</th>
-                <th>Fornecedor</th>
-                <th>Preço unit.</th>
-                <th>Total (com frete)</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>MAX30102 (módulo sensor)</td>
-                <td>Mercado Livre</td>
-                <td>R$ 26,00</td>
-                <td>R$ 36,00</td>
-            </tr>
-            <tr>
-                <td>DS18B20 (sonda à prova d'água)</td>
-                <td>Eletrogate</td>
-                <td>R$ 10,90</td>
-                <td>R$ 13,78 (frete)</td>
-            </tr>
-            <tr>
-                <td>Display LCD 16x2 + módulo I2C</td>
-                <td>Eletrogate</td>
-                <td>R$ 24,90</td>
-                <td>—</td>
-            </tr>
-            <tr>
-                <td>Buzzer ativo 5V (2 unid.)</td>
-                <td>Eletrogate</td>
-                <td>R$ 2,90</td>
-                <td>—</td>
-            </tr>
-            <tr>
-                <td>LEDs difusos (amarelo, verde, vermelho)</td>
-                <td>Eletrogate</td>
-                <td>R$ 0,45</td>
-                <td>—</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="nota-box">
-        <strong>Custo total estimado:</strong> aproximadamente <strong>R$ 92,73</strong> (sem contar o PIC24FJ256GB106, que já está disponível no laboratório do curso). Este valor é consideravelmente inferior ao de monitores multiparamétricos comerciais, validando o requisito de baixo custo.
+        </div>
     </div>
-
-</div>
-
-<!-- ========================================================
-     DIÁRIO DE BORDO — REGISTRO DAS ATIVIDADES
-     ======================================================== -->
-
-<div class="projeto-secao">
-
-    <h2 class="projeto-secao__titulo">
-        Diário de Bordo — Registro Cronológico
-    </h2>
-
-    <p>
-        Esta seção documenta, de forma cronológica, as atividades, decisões técnicas e etapas de desenvolvimento do projeto.
-    </p>
-
-    <p>
-        <strong>05/08 — Definição do escopo do Projeto Final</strong><br>
-        Foi identificado que o Projeto Final do Curso Técnico exige que o microcontrolador PIC atue como elemento central do sistema. Como o Eye Tracker CK² (proposto para a META) realiza seu processamento principal em um computador, o PIC teria apenas função secundária. Ficou definido que os dois projetos seguiriam caminhos distintos, dando origem ao <strong>Monitor Multiparamétrico Simplificado</strong>.
-    </p>
-
-    <p>
-        <strong>05/08 — Definição da arquitetura geral</strong><br>
-        Foi definida a composição do sistema: aquisição de SpO₂ (MAX30102), medição de temperatura (DS18B20), processamento pelo PIC24FJ256GB106, cálculo de BPM, exibição em display LCD, sistema de alarmes e comunicação serial (futura).
-    </p>
-
-    <p>
-        <strong>05/08 — Pesquisa bibliográfica e levantamento de componentes</strong><br>
-        Foi realizada pesquisa sobre os sensores MAX30102 (I2C) e DS18B20 (1-Wire), além do levantamento de preços em diferentes fornecedores (Mercado Livre e Eletrogate), resultando no orçamento apresentado na seção anterior.
-    </p>
-
-    <p>
-        <strong>05/08 — Decisão sobre a conexão do display LCD</strong><br>
-        Optou-se pelo módulo I2C para o display LCD 16x2, priorizando a economia de pinos do microcontrolador e a simplicidade da montagem.
-    </p>
-
-    <p>
-        <strong>19/08 — Compra dos componentes</strong><br>
-        Os componentes foram adquiridos nos fornecedores Mercado Livre e Eletrogate, conforme planejado.
-    </p>
-
-    <p>
-        <strong>20/08 — Chegada dos componentes</strong><br>
-        Os componentes comprados no Mercado Livre e na Eletrogate chegaram, permitindo o início da montagem física.
-    </p>
-
-    <p>
-        <strong>22/08 — Início do desenvolvimento do código</strong><br>
-        Começamos a mexer no código, especificamente na parte referente às bibliotecas. Para não criar uma biblioteca do zero, utilizamos um recurso do MPLAB X. Como a versão v5.3 não tinha suporte para o recurso, instalamos a versão <strong>MPLAB X v6.35</strong>. O computador de um dos integrantes não suportou o MCC (configurador de periféricos), então outro integrante ficará responsável pela programação do I2C.
-    </p>
-
-    <p>
-        <strong>23/08 — Planejamento para obtenção do protoboard</strong><br>
-        Ficou definido que, na segunda-feira (24/08), o grupo irá atrás de um protoboard emprestado, inicialmente no almoxarifado de EBM e, se necessário, em outros almoxarifados do CEFET.
-    </p>
-
-</div>
-
-<!-- ========================================================
-     PRÓXIMOS PASSOS
-     ======================================================== -->
-
-<div class="projeto-secao">
-
-    <h2 class="projeto-secao__titulo">
-        Próximos Passos
-    </h2>
-
-    <ul>
-        <li><strong>Montagem do circuito</strong> — montar a primeira versão do circuito em protoboard, conectando o PIC24FJ256GB106 aos sensores, display e alarmes;</li>
-        <li><strong>Desenvolvimento do código</strong> — implementar a comunicação I2C com o MAX30102 e 1-Wire com o DS18B20;</li>
-        <li><strong>Testes individuais</strong> — validar a leitura de cada sensor separadamente;</li>
-        <li><strong>Integração e calibração</strong> — integrar os módulos e calibrar a medição de SpO₂ e BPM;</li>
-        <li><strong>Implementação dos alarmes</strong> — configurar os limiares e testar os alertas visuais e sonoros;</li>
-        <li><strong>Simulação em Proteus</strong> — elaborar o esquemático completo e validar o funcionamento em ambiente de simulação;</li>
-        <li><strong>Documentação</strong> — finalizar o relatório técnico com os resultados experimentais.</li>
-    </ul>
-
-</div>
-
-<!-- ========================================================
-     REFERÊNCIAS
-     ======================================================== -->
-
-<div class="projeto-secao">
-
-    <h2 class="projeto-secao__titulo">
-        Referências
-    </h2>
-
-    <ul class="referencias-lista">
-
-        <li>
-            MAXIM INTEGRATED.
-            <em>DS18B20 Programmable Resolution 1-Wire Digital Thermometer — Datasheet.</em>
-        </li>
-
-        <li>
-            MAXIM INTEGRATED.
-            <em>MAX30102 High-Sensitivity Pulse Oximeter and Heart-Rate Sensor for Wearable Health — Datasheet.</em>
-        </li>
-
-        <li>
-            MICROCHIP TECHNOLOGY.
-            <em>PIC24FJ256GB106 Family Data Sheet.</em>
-        </li>
-
-        <li>
-            ELETROGATE.
-            <em>Guia completo do sensor DS18B20 à prova d'água.</em>
-            Disponível em:
-            <a href="https://blog.eletrogate.com" target="_blank" rel="noopener noreferrer">
-                blog.eletrogate.com
-            </a>
-        </li>
-
-        <li>
-            LIBDRIVER.
-            <em>Biblioteca em C para o sensor MAX30102.</em>
-            Disponível em:
-            <a href="https://github.com/libdriver/max30102" target="_blank" rel="noopener noreferrer">
-                github.com/libdriver/max30102
-            </a>
-        </li>
-
-    </ul>
-
-</div>
-
-<div class="projeto-detalhe__cta">
-
-    <a href="{{ '/projetos/' | relative_url }}" class="projeto-detalhe__voltar">
-        &larr; Voltar para Projetos
-    </a>
-
-</div>
-
-</div>
-
-</section>
+</main>
