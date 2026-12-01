@@ -1,0 +1,775 @@
+---
+layout: default
+title: "Painel de publicações | Kelvin Saldanha"
+description: "Painel local para gerenciar as publicações do portfólio."
+permalink: /admin-publicacoes/
+---
+
+{% assign dados_publicacoes = site.data.publicacoes | jsonify %}
+
+<style>
+/* =========================================================
+   PAINEL DE PUBLICAÇÕES — estilos isolados da página
+   ========================================================= */
+.admin-page {
+    --adm-bg: #0b1020;
+    --adm-panel: #111a2e;
+    --adm-panel-2: #162139;
+    --adm-line: rgba(148, 163, 184, .17);
+    --adm-text: #e8eef8;
+    --adm-muted: #93a4bd;
+    --adm-accent: #7c9cff;
+    --adm-accent-2: #9c8cff;
+    --adm-danger: #ff7185;
+    --adm-success: #55d6a2;
+    color: var(--adm-text);
+    padding: 42px 0 80px;
+}
+.admin-page * { box-sizing: border-box; }
+.admin-shell { width: min(1180px, calc(100% - 36px)); margin: 0 auto; }
+.admin-topline {
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; margin-bottom:28px; flex-wrap:wrap;
+}
+.admin-kicker {
+    display:inline-flex; align-items:center; gap:8px;
+    color:#a9bcff; font-size:.76rem; font-weight:800;
+    letter-spacing:.13em; text-transform:uppercase;
+}
+.admin-kicker::before {
+    content:""; width:8px; height:8px; border-radius:50%;
+    background:#8aa6ff; box-shadow:0 0 16px #8aa6ff;
+}
+.admin-hero {
+    position:relative; overflow:hidden; border:1px solid var(--adm-line);
+    border-radius:24px; padding:clamp(24px,5vw,48px);
+    background:
+      radial-gradient(ellipse at 90% 0%, rgba(124,156,255,.22), transparent 42%),
+      radial-gradient(ellipse at 0% 100%, rgba(156,140,255,.13), transparent 38%),
+      linear-gradient(135deg,#121d34,#0e1628 70%);
+    box-shadow:0 22px 60px rgba(0,0,0,.18);
+}
+.admin-hero h1 { color:#f5f7ff; font-size:clamp(2rem,5vw,3.25rem); line-height:1.06; margin:12px 0; letter-spacing:-.045em; }
+.admin-hero p { color:#aab8cf; max-width:650px; margin:0; line-height:1.7; }
+.admin-hero-row { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+.admin-hero-mark {
+    flex:0 0 auto; width:76px; height:76px; border-radius:22px;
+    display:grid; place-items:center; font-size:2rem;
+    color:#dce5ff; border:1px solid rgba(174,192,255,.25);
+    background:rgba(124,156,255,.12);
+}
+.admin-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:18px 0 28px; }
+.admin-stat {
+    padding:18px 20px; border-radius:17px; border:1px solid var(--adm-line);
+    background:linear-gradient(145deg,rgba(22,33,57,.96),rgba(15,24,42,.96));
+}
+.admin-stat span { display:block; color:var(--adm-muted); font-size:.78rem; margin-bottom:7px; }
+.admin-stat strong { display:block; color:#f4f7ff; font-size:1.7rem; letter-spacing:-.04em; }
+.admin-workspace { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr); gap:18px; align-items:start; }
+.admin-panel {
+    border:1px solid var(--adm-line); border-radius:20px;
+    background:linear-gradient(160deg,rgba(18,28,48,.98),rgba(13,21,37,.98));
+    box-shadow:0 14px 38px rgba(0,0,0,.12); overflow:hidden;
+}
+.admin-panel-head {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:20px 22px; border-bottom:1px solid var(--adm-line);
+}
+.admin-panel-head h2 { color:#f1f5ff; font-size:1.05rem; margin:0; }
+.admin-panel-head p { color:var(--adm-muted); font-size:.78rem; margin:5px 0 0; }
+.admin-panel-body { padding:20px 22px 24px; }
+.admin-toolbar { display:flex; gap:10px; margin-bottom:16px; }
+.admin-input, .admin-select, .admin-textarea {
+    display:block; width:100%; border:1px solid rgba(148,163,184,.22);
+    border-radius:11px; padding:11px 13px; color:#edf2ff;
+    background:#0c1527; font:inherit; font-size:.9rem; outline:none;
+    transition:border-color .18s, box-shadow .18s;
+}
+.admin-input:focus, .admin-select:focus, .admin-textarea:focus {
+    border-color:#829dff; box-shadow:0 0 0 3px rgba(124,156,255,.13);
+}
+.admin-input::placeholder, .admin-textarea::placeholder { color:#687b98; }
+.admin-textarea { min-height:112px; resize:vertical; line-height:1.6; }
+.admin-label { display:block; color:#c5d0e2; font-size:.78rem; font-weight:700; margin:0 0 7px; }
+.admin-field { margin-bottom:15px; min-width:0; }
+.admin-field small { display:block; color:#8293ad; font-size:.72rem; margin-top:6px; line-height:1.5; }
+.admin-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 13px; }
+.admin-span-2 { grid-column:1/-1; }
+.admin-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    border:1px solid transparent; border-radius:11px; padding:10px 14px;
+    color:#edf2ff; background:#1b2943; font:inherit; font-size:.82rem;
+    font-weight:750; cursor:pointer; text-decoration:none;
+    transition:transform .16s, background .16s, border-color .16s;
+}
+.admin-btn:hover { transform:translateY(-1px); background:#263858; }
+.admin-btn:focus-visible { outline:3px solid rgba(130,157,255,.45); outline-offset:2px; }
+.admin-btn-primary { color:#0a1224; background:linear-gradient(135deg,#a9bbff,#8d9cff); }
+.admin-btn-primary:hover { background:linear-gradient(135deg,#c0cdff,#a3afff); }
+.admin-btn-quiet { border-color:var(--adm-line); background:rgba(255,255,255,.025); }
+.admin-btn-danger { color:#ffb5c0; border-color:rgba(255,113,133,.25); background:rgba(255,113,133,.08); }
+.admin-btn-small { padding:7px 10px; font-size:.75rem; }
+.admin-btn:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+.admin-list { display:grid; gap:9px; max-height:760px; overflow:auto; padding-right:3px; }
+.admin-post-item {
+    display:flex; gap:12px; align-items:center; width:100%; text-align:left;
+    padding:11px; border-radius:13px; border:1px solid var(--adm-line);
+    color:inherit; background:rgba(255,255,255,.018); cursor:pointer;
+}
+.admin-post-item:hover, .admin-post-item.is-active { border-color:rgba(130,157,255,.55); background:rgba(124,156,255,.09); }
+.admin-thumb {
+    flex:0 0 58px; width:58px; height:58px; border-radius:10px;
+    object-fit:cover; background:#202d45;
+}
+.admin-thumb-placeholder {
+    flex:0 0 58px; width:58px; height:58px; border-radius:10px;
+    display:grid; place-items:center; color:#a8baff; background:#202d45; font-size:1.2rem;
+}
+.admin-post-info { min-width:0; flex:1; }
+.admin-post-info strong { display:block; color:#eaf0ff; font-size:.83rem; line-height:1.35; margin-bottom:5px; }
+.admin-post-info span { display:block; color:#8fa1bc; font-size:.72rem; }
+.admin-post-arrow { color:#8fa1bc; font-size:1.1rem; }
+.admin-empty { color:var(--adm-muted); text-align:center; padding:34px 16px; font-size:.86rem; }
+.admin-form-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+.admin-section-label {
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    color:#e6edfc; font-size:.85rem; font-weight:800;
+    margin:20px 0 12px; padding-top:17px; border-top:1px solid var(--adm-line);
+}
+.admin-image-row {
+    display:grid; grid-template-columns:minmax(0,1fr) 100px 38px;
+    gap:8px; align-items:start; margin-bottom:9px;
+}
+.admin-image-preview {
+    width:100px; height:70px; border-radius:9px; object-fit:cover;
+    background:#202d45; border:1px solid var(--adm-line);
+}
+.admin-image-empty {
+    width:100px; height:70px; display:grid; place-items:center;
+    border-radius:9px; color:#8798b3; background:#202d45; font-size:.7rem;
+}
+.admin-image-fields { min-width:0; display:grid; gap:7px; }
+.admin-image-fields .admin-input { padding:8px 9px; font-size:.76rem; }
+.admin-icon-btn {
+    width:36px; height:36px; border-radius:9px; border:1px solid rgba(255,113,133,.2);
+    color:#ff9bab; background:rgba(255,113,133,.07); cursor:pointer;
+}
+.admin-notice {
+    display:flex; gap:11px; align-items:flex-start; padding:14px 15px;
+    margin-top:18px; border-radius:13px; border:1px solid rgba(124,156,255,.2);
+    background:rgba(124,156,255,.07); color:#b7c6e3; font-size:.78rem; line-height:1.6;
+}
+.admin-notice strong { color:#e5ecff; }
+.admin-status { min-height:20px; color:var(--adm-success); font-size:.78rem; margin-top:10px; }
+.admin-export-row { display:flex; flex-wrap:wrap; gap:9px; }
+.admin-file-label { position:relative; overflow:hidden; }
+.admin-file-label input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+.admin-preview-card {
+    border:1px solid var(--adm-line); border-radius:14px; overflow:hidden;
+    background:#0b1425; margin-top:18px;
+}
+.admin-preview-image { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; background:#202d45; }
+.admin-preview-content { padding:15px; }
+.admin-preview-meta { color:#9eafff; font-size:.72rem; margin-bottom:8px; }
+.admin-preview-content h3 { color:#f0f4ff; font-size:1rem; line-height:1.35; margin:0 0 8px; }
+.admin-preview-content p { color:#9babc3; font-size:.8rem; line-height:1.55; margin:0; }
+.admin-footer-note { color:#788aa5; font-size:.72rem; text-align:center; margin-top:24px; line-height:1.6; }
+@media (max-width:900px) {
+    .admin-workspace { grid-template-columns:1fr; }
+    .admin-list { max-height:420px; }
+}
+@media (max-width:600px) {
+    .admin-page { padding-top:24px; }
+    .admin-shell { width:min(100% - 24px,1180px); }
+    .admin-hero-row { align-items:flex-start; }
+    .admin-hero-mark { width:54px; height:54px; border-radius:16px; font-size:1.45rem; }
+    .admin-stats { gap:8px; }
+    .admin-stat { padding:13px 12px; }
+    .admin-stat strong { font-size:1.35rem; }
+    .admin-stat span { font-size:.68rem; }
+    .admin-panel-head, .admin-panel-body { padding-left:15px; padding-right:15px; }
+    .admin-form-grid { grid-template-columns:1fr; }
+    .admin-span-2 { grid-column:auto; }
+    .admin-image-row { grid-template-columns:minmax(0,1fr) 76px 34px; gap:6px; }
+    .admin-image-preview, .admin-image-empty { width:76px; height:62px; }
+    .admin-toolbar { flex-direction:column; }
+}
+</style>
+
+<section class="admin-page">
+    <div class="admin-shell">
+
+        <div class="admin-topline">
+            <span class="admin-kicker">Ferramenta de administração</span>
+            <a class="admin-btn admin-btn-quiet" href="{{ '/publicacoes/' | relative_url }}">← Voltar ao portfólio</a>
+        </div>
+
+        <header class="admin-hero">
+            <div class="admin-hero-row">
+                <div>
+                    <span class="admin-kicker">Kelvin Saldanha · Portfólio</span>
+                    <h1>Gerenciar publicações<span style="color:#9cafff">.</span></h1>
+                    <p>Organize seus registros, atualize os textos e prepare o arquivo de dados do portfólio em um só lugar.</p>
+                </div>
+                <div class="admin-hero-mark" aria-hidden="true">✳</div>
+            </div>
+        </header>
+
+        <div class="admin-stats" aria-live="polite">
+            <div class="admin-stat"><span>Publicações cadastradas</span><strong id="stat-total">0</strong></div>
+            <div class="admin-stat"><span>Com link do LinkedIn</span><strong id="stat-links">0</strong></div>
+            <div class="admin-stat"><span>Com galeria de imagens</span><strong id="stat-galerias">0</strong></div>
+        </div>
+
+        <div class="admin-workspace">
+
+            <!-- LISTA -->
+            <section class="admin-panel" aria-labelledby="lista-heading">
+                <div class="admin-panel-head">
+                    <div>
+                        <h2 id="lista-heading">Suas publicações</h2>
+                        <p>Selecione um registro para editar.</p>
+                    </div>
+                    <button type="button" class="admin-btn admin-btn-primary" id="btn-nova">＋ Nova</button>
+                </div>
+                <div class="admin-panel-body">
+                    <div class="admin-toolbar">
+                        <input class="admin-input" type="search" id="busca-post" placeholder="Buscar por título ou categoria..." aria-label="Buscar publicações">
+                        <select class="admin-select" id="filtro-categoria" aria-label="Filtrar por categoria" style="max-width:190px">
+                            <option value="">Todas as categorias</option>
+                        </select>
+                    </div>
+                    <div class="admin-list" id="lista-posts"></div>
+                    <div class="admin-notice">
+                        <span aria-hidden="true">ⓘ</span>
+                        <div><strong>Importante:</strong> as alterações ficam neste navegador até você exportar o JSON. Depois, substitua o arquivo <code>_data/publicacoes.json</code> no GitHub.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDITOR -->
+            <section class="admin-panel" aria-labelledby="editor-heading">
+                <div class="admin-panel-head">
+                    <div>
+                        <h2 id="editor-heading">Editor de publicação</h2>
+                        <p id="editor-subtitle">Preencha os campos para criar um registro.</p>
+                    </div>
+                    <span class="admin-kicker" style="letter-spacing:.06em">Editor</span>
+                </div>
+                <div class="admin-panel-body">
+                    <form id="form-post">
+                        <input type="hidden" id="campo-id-original">
+
+                        <div class="admin-form-grid">
+                            <div class="admin-field admin-span-2">
+                                <label class="admin-label" for="campo-titulo">Título *</label>
+                                <input class="admin-input" id="campo-titulo" required maxlength="180" placeholder="Ex.: Visita técnica ao hospital">
+                            </div>
+                            <div class="admin-field">
+                                <label class="admin-label" for="campo-data">Data *</label>
+                                <input class="admin-input" id="campo-data" type="date" required>
+                            </div>
+                            <div class="admin-field">
+                                <label class="admin-label" for="campo-categoria">Categoria *</label>
+                                <input class="admin-input" id="campo-categoria" required list="categorias-sugeridas" placeholder="Ex.: Aula prática">
+                                <datalist id="categorias-sugeridas">
+                                    <option value="Aula prática"><option value="Visita técnica"><option value="Evento">
+                                    <option value="Evento acadêmico"><option value="Artigo"><option value="Treinamento">
+                                    <option value="Projeto"><option value="Conquista">
+                                </datalist>
+                            </div>
+                            <div class="admin-field admin-span-2">
+                                <label class="admin-label" for="campo-descricao">Descrição *</label>
+                                <textarea class="admin-textarea" id="campo-descricao" required maxlength="1200" placeholder="Descreva a experiência, atividade ou conteúdo da publicação..."></textarea>
+                                <small><span id="contador-descricao">0</span>/1200 caracteres</small>
+                            </div>
+                            <div class="admin-field admin-span-2">
+                                <label class="admin-label" for="campo-link">Link da publicação no LinkedIn</label>
+                                <input class="admin-input" id="campo-link" type="url" placeholder="https://www.linkedin.com/posts/...">
+                            </div>
+                            <div class="admin-field admin-span-2">
+                                <label class="admin-label" for="campo-imagem">Imagem de capa (caminho no repositório)</label>
+                                <input class="admin-input" id="campo-imagem" placeholder="images/posts/minha-foto.jpg">
+                                <small>Informe o caminho relativo à raiz do site. Não use o caminho do computador.</small>
+                            </div>
+                            <div class="admin-field admin-span-2">
+                                <label class="admin-label" for="campo-alt">Texto alternativo da capa</label>
+                                <input class="admin-input" id="campo-alt" placeholder="Descrição objetiva do que aparece na imagem">
+                            </div>
+                        </div>
+
+                        <div class="admin-section-label">
+                            <span>Galeria / carrossel</span>
+                            <button type="button" class="admin-btn admin-btn-quiet admin-btn-small" id="btn-add-imagem">＋ Adicionar imagem</button>
+                        </div>
+                        <p style="color:#8799b4;font-size:.76rem;line-height:1.5;margin:0 0 12px">
+                            Opcional. Se houver duas ou mais imagens, a página de publicações exibirá um carrossel. Se houver apenas uma, será usada como imagem principal.
+                        </p>
+                        <div id="lista-imagens"></div>
+
+                        <div class="admin-form-actions">
+                            <button type="submit" class="admin-btn admin-btn-primary" id="btn-salvar">Salvar publicação</button>
+                            <button type="button" class="admin-btn admin-btn-quiet" id="btn-limpar">Limpar formulário</button>
+                            <button type="button" class="admin-btn admin-btn-danger" id="btn-excluir" style="display:none">Excluir</button>
+                        </div>
+                        <div class="admin-status" id="status-editor" role="status" aria-live="polite"></div>
+                    </form>
+
+                    <div class="admin-preview-card" id="preview-card">
+                        <img class="admin-preview-image" id="preview-imagem" alt="" src="" style="display:none">
+                        <div class="admin-preview-content">
+                            <div class="admin-preview-meta" id="preview-meta">PRÉ-VISUALIZAÇÃO</div>
+                            <h3 id="preview-titulo">Título da publicação</h3>
+                            <p id="preview-descricao">A descrição aparecerá aqui enquanto você preenche o formulário.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- IMPORTAR / EXPORTAR -->
+        <section class="admin-panel" style="margin-top:18px">
+            <div class="admin-panel-head">
+                <div>
+                    <h2>Dados e publicação no GitHub</h2>
+                    <p>Importe uma cópia ou exporte a versão atualizada.</p>
+                </div>
+            </div>
+            <div class="admin-panel-body">
+                <div class="admin-export-row">
+                    <button type="button" class="admin-btn admin-btn-primary" id="btn-exportar">↓ Exportar publicacoes.json</button>
+                    <label class="admin-btn admin-btn-quiet admin-file-label">
+                        ↑ Importar JSON
+                        <input type="file" id="input-importar" accept=".json,application/json" aria-label="Importar arquivo JSON">
+                    </label>
+                    <button type="button" class="admin-btn admin-btn-quiet" id="btn-ordenar">Ordenar por data</button>
+                </div>
+                <div class="admin-status" id="status-dados" role="status" aria-live="polite"></div>
+                <div class="admin-notice">
+                    <span aria-hidden="true">↗</span>
+                    <div>
+                        <strong>Fluxo para atualizar o site:</strong><br>
+                        1. Salve as alterações no painel.<br>
+                        2. Clique em <strong>Exportar publicacoes.json</strong>.<br>
+                        3. No GitHub, substitua <code>_data/publicacoes.json</code> pelo arquivo exportado e faça o commit.<br>
+                        4. Para fotos novas, envie os arquivos para <code>images/posts/</code> e use os caminhos correspondentes no painel.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <p class="admin-footer-note">Painel estático · Não envia dados automaticamente · As alterações só entram no site após o commit no GitHub.</p>
+    </div>
+</section>
+
+<script id="dados-publicacoes-iniciais" type="application/json">{{ dados_publicacoes }}</script>
+<script>
+(() => {
+    "use strict";
+
+    const $ = (id) => document.getElementById(id);
+    const scriptDados = $("dados-publicacoes-iniciais");
+
+    let posts = [];
+    let postSelecionado = null;
+
+    function clonar(valor) {
+        return JSON.parse(JSON.stringify(valor));
+    }
+
+    function textoSeguro(valor) {
+        return String(valor ?? "");
+    }
+
+    function slugify(texto) {
+        return texto.toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    function normalizarPost(post) {
+        return {
+            id: textoSeguro(post.id || slugify(post.titulo || "publicacao")),
+            titulo: textoSeguro(post.titulo),
+            data: textoSeguro(post.data),
+            categoria: textoSeguro(post.categoria),
+            descricao: textoSeguro(post.descricao),
+            imagem: textoSeguro(post.imagem),
+            alt: textoSeguro(post.alt),
+            link: textoSeguro(post.link),
+            imagens: Array.isArray(post.imagens) ? post.imagens.map(img => ({
+                src: textoSeguro(img.src),
+                alt: textoSeguro(img.alt),
+                legenda: textoSeguro(img.legenda)
+            })) : []
+        };
+    }
+
+    function dataLegivel(data) {
+        if (!data) return "Sem data";
+        const partes = data.split("-");
+        if (partes.length !== 3) return data;
+        return new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]))
+            .toLocaleDateString("pt-BR", {day:"2-digit", month:"short", year:"numeric"});
+    }
+
+    function imagemPrincipal(post) {
+        return post.imagens?.[0]?.src || post.imagem || "";
+    }
+
+    function atualizarEstatisticas() {
+        $("stat-total").textContent = posts.length;
+        $("stat-links").textContent = posts.filter(p => p.link).length;
+        $("stat-galerias").textContent = posts.filter(p => p.imagens.length > 1).length;
+    }
+
+    function atualizarCategorias() {
+        const select = $("filtro-categoria");
+        const atual = select.value;
+        const categorias = [...new Set(posts.map(p => p.categoria).filter(Boolean))]
+            .sort((a,b) => a.localeCompare(b, "pt-BR"));
+        select.innerHTML = '<option value="">Todas as categorias</option>';
+        categorias.forEach(cat => {
+            const option = document.createElement("option");
+            option.value = cat;
+            option.textContent = cat;
+            select.appendChild(option);
+        });
+        select.value = categorias.includes(atual) ? atual : "";
+    }
+
+    function renderizarLista() {
+        const lista = $("lista-posts");
+        const busca = $("busca-post").value.trim().toLocaleLowerCase("pt-BR");
+        const categoria = $("filtro-categoria").value;
+        const filtrados = posts
+            .map((post, indice) => ({post, indice}))
+            .filter(({post}) => {
+                const correspondeBusca = !busca ||
+                    `${post.titulo} ${post.categoria} ${post.descricao}`.toLocaleLowerCase("pt-BR").includes(busca);
+                return correspondeBusca && (!categoria || post.categoria === categoria);
+            })
+            .sort((a,b) => b.post.data.localeCompare(a.post.data));
+
+        lista.replaceChildren();
+        if (!filtrados.length) {
+            const vazio = document.createElement("div");
+            vazio.className = "admin-empty";
+            vazio.textContent = posts.length ? "Nenhuma publicação corresponde à busca." : "Nenhuma publicação cadastrada.";
+            lista.appendChild(vazio);
+            return;
+        }
+
+        filtrados.forEach(({post, indice}) => {
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "admin-post-item" + (postSelecionado === indice ? " is-active" : "");
+            const src = imagemPrincipal(post);
+            if (src) {
+                const img = document.createElement("img");
+                img.className = "admin-thumb";
+                img.src = caminhoImagem(src);
+                img.alt = "";
+                img.loading = "lazy";
+                img.onerror = () => { img.replaceWith(criarPlaceholder()); };
+                botao.appendChild(img);
+            } else {
+                botao.appendChild(criarPlaceholder());
+            }
+
+            const info = document.createElement("span");
+            info.className = "admin-post-info";
+            const titulo = document.createElement("strong");
+            titulo.textContent = post.titulo || "Publicação sem título";
+            const meta = document.createElement("span");
+            meta.textContent = `${dataLegivel(post.data)} · ${post.categoria || "Sem categoria"}`;
+            info.append(titulo, meta);
+
+            const seta = document.createElement("span");
+            seta.className = "admin-post-arrow";
+            seta.textContent = "›";
+            botao.append(info, seta);
+            botao.addEventListener("click", () => carregarNoEditor(indice));
+            lista.appendChild(botao);
+        });
+    }
+
+    function criarPlaceholder() {
+        const div = document.createElement("span");
+        div.className = "admin-thumb-placeholder";
+        div.textContent = "▧";
+        return div;
+    }
+
+    function caminhoImagem(caminho) {
+        if (!caminho) return "";
+        if (/^(https?:)?\/\//i.test(caminho) || caminho.startsWith("data:")) return caminho;
+        const base = {{ site.baseurl | jsonify }};
+        return `${base}/${caminho.replace(/^\/+/, "")}`;
+    }
+
+    function limparEditor() {
+        $("form-post").reset();
+        $("campo-id-original").value = "";
+        $("lista-imagens").replaceChildren();
+        postSelecionado = null;
+        $("editor-subtitle").textContent = "Preencha os campos para criar um registro.";
+        $("btn-salvar").textContent = "Salvar publicação";
+        $("btn-excluir").style.display = "none";
+        $("status-editor").textContent = "";
+        atualizarContador();
+        atualizarPreview();
+        renderizarLista();
+    }
+
+    function carregarNoEditor(indice) {
+        const post = posts[indice];
+        if (!post) return;
+        postSelecionado = indice;
+        $("campo-id-original").value = post.id;
+        $("campo-titulo").value = post.titulo;
+        $("campo-data").value = post.data;
+        $("campo-categoria").value = post.categoria;
+        $("campo-descricao").value = post.descricao;
+        $("campo-link").value = post.link;
+        $("campo-imagem").value = post.imagem;
+        $("campo-alt").value = post.alt;
+        $("lista-imagens").replaceChildren();
+        post.imagens.forEach(img => adicionarLinhaImagem(img));
+        $("editor-subtitle").textContent = "Editando publicação selecionada.";
+        $("btn-salvar").textContent = "Salvar alterações";
+        $("btn-excluir").style.display = "inline-flex";
+        $("status-editor").textContent = "";
+        atualizarContador();
+        atualizarPreview();
+        renderizarLista();
+        if (window.matchMedia("(max-width: 900px)").matches) {
+            $("editor-heading").scrollIntoView({behavior:"smooth", block:"start"});
+        }
+    }
+
+    function adicionarLinhaImagem(dados = {}) {
+        const linha = document.createElement("div");
+        linha.className = "admin-image-row";
+
+        const campos = document.createElement("div");
+        campos.className = "admin-image-fields";
+
+        const src = document.createElement("input");
+        src.className = "admin-input";
+        src.placeholder = "images/posts/foto.jpg";
+        src.setAttribute("aria-label", "Caminho da imagem");
+        src.value = dados.src || "";
+
+        const alt = document.createElement("input");
+        alt.className = "admin-input";
+        alt.placeholder = "Texto alternativo";
+        alt.setAttribute("aria-label", "Texto alternativo da imagem");
+        alt.value = dados.alt || "";
+
+        const legenda = document.createElement("input");
+        legenda.className = "admin-input";
+        legenda.placeholder = "Legenda da imagem (opcional)";
+        legenda.setAttribute("aria-label", "Legenda da imagem");
+        legenda.value = dados.legenda || "";
+
+        const preview = document.createElement("img");
+        preview.className = "admin-image-preview";
+        preview.alt = "Prévia da imagem";
+        preview.style.display = src.value ? "block" : "none";
+        if (src.value) preview.src = caminhoImagem(src.value);
+
+        const remover = document.createElement("button");
+        remover.type = "button";
+        remover.className = "admin-icon-btn";
+        remover.textContent = "×";
+        remover.setAttribute("aria-label", "Remover imagem");
+        remover.addEventListener("click", () => {
+            linha.remove();
+            atualizarPreview();
+        });
+
+        src.addEventListener("input", () => {
+            preview.style.display = src.value ? "block" : "none";
+            preview.src = src.value ? caminhoImagem(src.value) : "";
+            atualizarPreview();
+        });
+        [alt, legenda].forEach(campo => campo.addEventListener("input", atualizarPreview));
+        preview.onerror = () => { preview.style.display = "none"; };
+
+        campos.append(src, alt, legenda);
+        linha.append(campos, preview, remover);
+        $("lista-imagens").appendChild(linha);
+    }
+
+    function coletarImagens() {
+        return [...$("lista-imagens").querySelectorAll(".admin-image-row")]
+            .map(linha => {
+                const campos = linha.querySelectorAll("input");
+                return {
+                    src: campos[0].value.trim(),
+                    alt: campos[1].value.trim(),
+                    legenda: campos[2].value.trim()
+                };
+            })
+            .filter(img => img.src);
+    }
+
+    function coletarFormulario() {
+        const imagens = coletarImagens();
+        const capa = $("campo-imagem").value.trim() || (imagens[0]?.src || "");
+        return normalizarPost({
+            id: $("campo-id-original").value || slugify($("campo-titulo").value),
+            titulo: $("campo-titulo").value.trim(),
+            data: $("campo-data").value,
+            categoria: $("campo-categoria").value.trim(),
+            descricao: $("campo-descricao").value.trim(),
+            imagem: capa,
+            alt: $("campo-alt").value.trim() || imagens[0]?.alt || "",
+            link: $("campo-link").value.trim(),
+            imagens
+        });
+    }
+
+    function atualizarContador() {
+        $("contador-descricao").textContent = $("campo-descricao").value.length;
+    }
+
+    function atualizarPreview() {
+        const titulo = $("campo-titulo").value.trim();
+        const descricao = $("campo-descricao").value.trim();
+        const categoria = $("campo-categoria").value.trim() || "CATEGORIA";
+        const data = $("campo-data").value;
+        const imagem = $("campo-imagem").value.trim() || $("lista-imagens").querySelector(".admin-image-row .admin-input")?.value || "";
+
+        $("preview-titulo").textContent = titulo || "Título da publicação";
+        $("preview-descricao").textContent = descricao || "A descrição aparecerá aqui enquanto você preenche o formulário.";
+        $("preview-meta").textContent = `${categoria.toLocaleUpperCase("pt-BR")} · ${dataLegivel(data)}`;
+        const img = $("preview-imagem");
+        if (imagem) {
+            img.src = caminhoImagem(imagem);
+            img.style.display = "block";
+            img.onerror = () => { img.style.display = "none"; };
+        } else {
+            img.removeAttribute("src");
+            img.style.display = "none";
+        }
+    }
+
+    function salvarFormulario(evento) {
+        evento.preventDefault();
+        const novo = coletarFormulario();
+        if (!novo.titulo || !novo.data || !novo.categoria || !novo.descricao) {
+            $("status-editor").textContent = "Preencha os campos obrigatórios.";
+            return;
+        }
+        if (novo.link && !/^https:\/\/(www\.)?linkedin\.com\//i.test(novo.link)) {
+            $("status-editor").textContent = "Confira o link: informe um endereço válido do LinkedIn.";
+            return;
+        }
+
+        const duplicado = posts.findIndex((p, i) => p.id === novo.id && i !== postSelecionado);
+        if (duplicado !== -1) novo.id = `${novo.id}-${Date.now().toString().slice(-5)}`;
+
+        if (postSelecionado === null) {
+            posts.push(novo);
+            postSelecionado = posts.length - 1;
+            $("status-editor").textContent = "Publicação adicionada. Exporte o JSON para aplicar no site.";
+        } else {
+            posts[postSelecionado] = novo;
+            $("status-editor").textContent = "Alterações salvas neste painel. Exporte o JSON para aplicar no site.";
+        }
+        $("campo-id-original").value = novo.id;
+        $("editor-subtitle").textContent = "Registro salvo no painel.";
+        $("btn-salvar").textContent = "Salvar alterações";
+        $("btn-excluir").style.display = "inline-flex";
+        atualizarTudo();
+    }
+
+    function excluirSelecionado() {
+        if (postSelecionado === null) return;
+        const titulo = posts[postSelecionado]?.titulo || "esta publicação";
+        if (!window.confirm(`Excluir "${titulo}"? Esta ação só será aplicada ao site depois de exportar e enviar o JSON atualizado.`)) return;
+        posts.splice(postSelecionado, 1);
+        limparEditor();
+        atualizarTudo();
+        $("status-dados").textContent = "Publicação excluída do painel. Exporte o JSON para aplicar no site.";
+    }
+
+    function atualizarTudo() {
+        atualizarEstatisticas();
+        atualizarCategorias();
+        renderizarLista();
+    }
+
+    function exportarJSON() {
+        const ordenados = [...posts].sort((a,b) => b.data.localeCompare(a.data));
+        const blob = new Blob([JSON.stringify(ordenados, null, 2) + "\n"], {type:"application/json;charset=utf-8"});
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "publicacoes.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        $("status-dados").textContent = "Arquivo publicacoes.json exportado. Agora substitua o arquivo em _data/ no GitHub.";
+    }
+
+    async function importarJSON(arquivo) {
+        if (!arquivo) return;
+        try {
+            const conteudo = await arquivo.text();
+            const dados = JSON.parse(conteudo);
+            if (!Array.isArray(dados)) throw new Error("O JSON precisa conter uma lista de publicações.");
+            if (!dados.every(p => p && typeof p === "object" && p.titulo && p.data)) {
+                throw new Error("Há registros sem título ou data. Confira o arquivo antes de importar.");
+            }
+            if (!window.confirm(`Importar ${dados.length} publicações? Isso substituirá os dados atualmente carregados neste painel.`)) return;
+            posts = dados.map(normalizarPost);
+            limparEditor();
+            atualizarTudo();
+            $("status-dados").textContent = `Importação concluída: ${posts.length} publicações carregadas.`;
+        } catch (erro) {
+            $("status-dados").textContent = `Não foi possível importar: ${erro.message}`;
+        } finally {
+            $("input-importar").value = "";
+        }
+    }
+
+    function ordenarPorData() {
+        posts.sort((a,b) => b.data.localeCompare(a.data));
+        atualizarTudo();
+        $("status-dados").textContent = "Lista ordenada da publicação mais recente para a mais antiga.";
+    }
+
+    // Inicialização: dados incorporados pelo Jekyll a partir de _data/publicacoes.json.
+    try {
+        const dados = JSON.parse(scriptDados.textContent || "[]");
+        posts = Array.isArray(dados) ? dados.map(normalizarPost) : [];
+    } catch (erro) {
+        posts = [];
+        $("status-dados").textContent = "Não foi possível ler os dados iniciais. Verifique _data/publicacoes.json.";
+    }
+
+    $("form-post").addEventListener("submit", salvarFormulario);
+    $("btn-nova").addEventListener("click", limparEditor);
+    $("btn-limpar").addEventListener("click", limparEditor);
+    $("btn-excluir").addEventListener("click", excluirSelecionado);
+    $("btn-add-imagem").addEventListener("click", () => adicionarLinhaImagem());
+    $("btn-exportar").addEventListener("click", exportarJSON);
+    $("btn-ordenar").addEventListener("click", ordenarPorData);
+    $("input-importar").addEventListener("change", evento => importarJSON(evento.target.files[0]));
+    $("busca-post").addEventListener("input", renderizarLista);
+    $("filtro-categoria").addEventListener("change", renderizarLista);
+
+    ["campo-titulo","campo-data","campo-categoria","campo-descricao","campo-imagem"].forEach(id => {
+        $(id).addEventListener("input", () => {
+            if (id === "campo-descricao") atualizarContador();
+            atualizarPreview();
+        });
+    });
+
+    atualizarTudo();
+    atualizarPreview();
+})();
+</script>
