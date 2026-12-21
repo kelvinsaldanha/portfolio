@@ -1,0 +1,131 @@
+/* Cenas SVG da grade de habilidades. Nenhuma animação roda fora da interação. */
+.habilidades-page .habilidade-card { min-width: 0; }
+.habilidades-page .habilidade-card--animated { cursor: default; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+.habilidades-page .habilidade-card--animated:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+.habilidades-page .habilidade-card__tags span {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  padding-inline: .35rem;
+  font-size: .62rem;
+}
+.habilidades-page .skill-motion-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  flex: none;
+  margin-bottom: .35rem;
+}
+.habilidades-page .skill-motion-slot i {
+  grid-area: 1 / 1;
+  margin: 0;
+  transition: opacity .2s ease;
+}
+.habilidades-page .skill-motion {
+  --scene-board: #143848;
+  --scene-secondary: #5dc6d7;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--color-primary);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity .2s ease;
+}
+[data-theme="light"] .habilidades-page .skill-motion { --scene-board: #dceef2; --scene-secondary: #086a89; }
+.habilidades-page .skill-motion text { fill: var(--color-text); stroke: none; font: 600 7px/1 system-ui, sans-serif; }
+.habilidades-page .skill-motion .scene-panel { fill: var(--color-background); stroke: var(--color-border); }
+.habilidades-page .skill-motion .scene-surface { fill: var(--color-surface); stroke: var(--color-border); }
+.habilidades-page .skill-motion .scene-board { fill: var(--scene-board); stroke: var(--scene-secondary); }
+.habilidades-page .skill-motion .scene-chip { fill: var(--color-surface-light); stroke: var(--scene-secondary); }
+.habilidades-page .skill-motion .scene-line,
+.habilidades-page .skill-motion .scene-route,
+.habilidades-page .skill-motion .scene-pin { stroke: var(--color-text-muted); opacity: .7; }
+.habilidades-page .skill-motion .scene-route { stroke: var(--scene-secondary); opacity: .8; }
+.habilidades-page .skill-motion .scene-dot,
+.habilidades-page .skill-motion .scene-via { fill: var(--color-background); stroke: var(--scene-secondary); }
+.habilidades-page .skill-motion .scene-resistor { fill: #334155; stroke: #cbd5e1; }
+.habilidades-page .skill-motion .scene-cap { fill: #d8c5a2; stroke: #d5d8df; }
+.habilidades-page .skill-motion .scene-pad,
+.habilidades-page .skill-motion .scene-joint { fill: #aeb7c3; stroke: #e2e8f0; }
+.habilidades-page .skill-motion .scene-tool-body { fill: #64748b; stroke: #cbd5e1; }
+.habilidades-page .skill-motion .scene-accent,
+.habilidades-page .skill-motion .scene-wave,
+.habilidades-page .skill-motion .scene-check { stroke: var(--color-primary); stroke-width: 2; }
+.habilidades-page .skill-motion .scene-accent-fill { fill: var(--color-primary); stroke: none; }
+.habilidades-page .skill-motion .scene-success { fill: #166534; stroke: #86efac; }
+.habilidades-page .skill-motion .scene-led { fill: #facc15; stroke: #fde68a; }
+.habilidades-page .skill-motion .scene-alert { fill: #b45309; stroke: #fbbf24; }
+.habilidades-page .skill-motion .scene-lens { fill: rgba(91, 192, 235, .1); stroke: #a5e8f0; }
+.habilidades-page .skill-motion .scene-fault { stroke: #f97316; stroke-width: 2.5; }
+.habilidades-page .skill-motion .scene-glint { fill: #facc15; stroke: none; }
+.habilidades-page .skill-motion .scene-smoke { stroke: #cbd5e1; opacity: 0; }
+.habilidades-page .skill-motion .scene-signal {
+  stroke: var(--color-primary);
+  stroke-width: 2.6;
+  stroke-dasharray: 18 260;
+  stroke-dashoffset: 278;
+  opacity: 0;
+}
+.habilidades-page .skill-motion .scene-phase { opacity: 0; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .skill-motion { opacity: 1; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .skill-motion-slot i { opacity: 0; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-phase--one { animation: scene-one 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-phase--two { animation: scene-two 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-phase--three { animation: scene-three 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-phase--four { animation: scene-four 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-signal { animation: scene-trace 3.4s linear infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-signal--late { animation-delay: .55s; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-led { filter: drop-shadow(0 0 3px #facc15); }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-tool { transform-origin: 128px 12px; animation: scene-iron 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-smoke { animation: scene-smoke 3.4s ease-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-magnifier { animation: scene-inspect 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-wave { animation: scene-wave 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-step { animation: scene-step 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-window--excel { animation: scene-excel 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-window--word { animation: scene-word 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-window--ppt { animation: scene-ppt 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-input--a { animation: scene-input-a 3.4s ease-in-out infinite; }
+.habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .scene-input--b { animation: scene-input-b 3.4s ease-in-out infinite; }
+@keyframes scene-one { 0%, 8%, 100% { opacity: 0; } 15%, 90% { opacity: 1; } }
+@keyframes scene-two { 0%, 31%, 100% { opacity: 0; } 38%, 90% { opacity: 1; } }
+@keyframes scene-three { 0%, 55%, 100% { opacity: 0; } 64%, 90% { opacity: 1; } }
+@keyframes scene-four { 0%, 72%, 100% { opacity: 0; } 80%, 94% { opacity: 1; } }
+@keyframes scene-trace { 0%, 20% { opacity: 0; stroke-dashoffset: 278; } 28% { opacity: 1; } 75% { opacity: 1; stroke-dashoffset: -278; } 90%, 100% { opacity: 0; stroke-dashoffset: -278; } }
+@keyframes scene-iron { 0%, 14%, 90%, 100% { transform: translate(10px, -12px) rotate(-7deg); } 36%, 68% { transform: none; } }
+@keyframes scene-smoke { 0%, 38%, 100% { opacity: 0; transform: translateY(4px); } 52% { opacity: .65; } 78% { opacity: 0; transform: translateY(-10px); } }
+@keyframes scene-inspect { 0%, 100% { transform: translate(-30px, -8px); } 55%, 78% { transform: translate(30px, 5px); } }
+@keyframes scene-wave { 0%, 38% { stroke-dasharray: 90; stroke-dashoffset: 90; } 72%, 100% { stroke-dasharray: 90; stroke-dashoffset: 0; } }
+@keyframes scene-step { 0%, 20% { opacity: 0; transform: translateY(-11px); } 35%, 55% { opacity: 1; transform: none; } 70%, 100% { opacity: 1; transform: translateY(23px); } }
+@keyframes scene-excel { 0%, 10% { opacity: 0; transform: translateY(7px); } 20%, 100% { opacity: 1; transform: none; } }
+@keyframes scene-word { 0%, 35% { opacity: 0; transform: translateY(7px); } 45%, 100% { opacity: 1; transform: none; } }
+@keyframes scene-ppt { 0%, 60% { opacity: 0; transform: translateY(7px); } 72%, 100% { opacity: 1; transform: none; } }
+@keyframes scene-input-a { 0%, 12%, 95%, 100% { opacity: 1; } 16%, 90% { opacity: 0; } }
+@keyframes scene-input-b { 0%, 35%, 95%, 100% { opacity: 1; } 39%, 90% { opacity: 0; } }
+@media (max-width: 400px) {
+  .habilidades-page .skill-motion-slot { aspect-ratio: 16 / 10; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) { transform: none; }
+  .habilidades-page .skill-motion-slot i, .habilidades-page .skill-motion { transition: none; }
+  .habilidades-page .habilidade-card--animated:is(:hover, :focus-visible, .is-playing) .skill-motion * { animation: none !important; }
+  .habilidades-page .skill-motion .scene-phase,
+  .habilidades-page .skill-motion .scene-smoke { opacity: 1; }
+  .habilidades-page .skill-motion .scene-input { opacity: 0; }
+  .habilidades-page .skill-motion .scene-signal { opacity: .8; stroke-dasharray: none; stroke-dashoffset: 0; }
+}

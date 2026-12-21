@@ -1,285 +1,65 @@
 ---
 layout: default
-title: "Kelvin Saldanha | Portfólio"
-description: "Portfólio de Kelvin Saldanha — Estudante de Equipamentos Biomédicos no CEFET-MG, desenvolvendo projetos na interseção entre tecnologia, engenharia e saúde."
+title: "Kelvin Saldanha | Equipamentos Biomédicos e Projetos"
+description: "Projetos de Kelvin Saldanha em tecnologia assistiva, instrumentação biomédica e sistemas embarcados, desenvolvidos no CEFET-MG."
 permalink: /
 ---
-<!-- ============================================================
-     HERO
-     ============================================================ -->
-<section class="hero" aria-labelledby="hero-titulo">
+<section class="hero home-hero" aria-labelledby="hero-titulo">
   <div class="container hero__container">
-
     <div class="hero__content">
-      <p class="hero__overline">Portfólio</p>
+      <p class="hero__overline">CEFET-MG · Equipamentos Biomédicos</p>
       <h1 class="hero__title" id="hero-titulo">Kelvin Saldanha</h1>
-      <p class="hero__subtitle">
-        Equipamentos Biomédicos · Tecnologia · Sistemas Embarcados · IA
-      </p>
-      <p class="hero__description">
-        Estudante de Equipamentos Biomédicos no CEFET-MG, desenvolvendo projetos na interseção entre tecnologia, engenharia e saúde.
-      </p>
-
+      <p class="hero__subtitle">Tecnologia assistiva e instrumentação biomédica, da ideia ao protótipo.</p>
+      <p class="hero__description">Desenvolvo projetos que combinam eletrônica, sistemas embarcados e software. Conheça o Mouse Ocular premiado na 35ª META e um monitor construído com PIC24.</p>
       <div class="hero__actions">
-        <a href="{{ '/sobre/' | relative_url }}" class="btn btn--secondary">Sobre mim</a>
-        <a href="https://www.linkedin.com/in/kelvin-saldanha-mateus/" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">LinkedIn</a>
-        <a href="https://github.com/Kelvinsaldanha" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">GitHub</a>
-        <a href="{{ '/images/cv/curriculo-kelvin-saldanha.pdf' | relative_url }}" download class="btn btn--primary btn--download">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          Baixar Currículo
+        <a href="{{ '/eye-tracker/' | relative_url }}" class="btn btn--primary">Conhecer o Mouse Ocular <span class="home-link-arrow" aria-hidden="true">→</span></a>
+        <a href="#projetos-destaque" class="btn btn--secondary">Explorar projetos</a>
+        <a href="{{ '/images/cv/curriculo-kelvin-saldanha.pdf' | relative_url }}" download type="application/pdf" class="home-hero__cv" aria-label="Baixar currículo de Kelvin Saldanha em PDF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Currículo em PDF
         </a>
       </div>
     </div>
-
-    <div class="hero__image-wrapper">
-      <img src="{{ '/images/profile/kelvin-saldanha-mateus.webp' | relative_url }}" alt="Kelvin Saldanha Mateus" class="hero__image" loading="eager" decoding="async">
-    </div>
-
+    <div class="hero__image-wrapper"><img src="{{ '/images/profile/kelvin-saldanha-mateus.webp' | relative_url }}" alt="Foto de perfil de Kelvin Saldanha Mateus" class="hero__image" loading="eager" fetchpriority="high" decoding="async" width="1272" height="1236"></div>
   </div>
 </section>
-
-<!-- ============================================================
-     RESUMO SOBRE
-     ============================================================ -->
-<section class="section" id="resumo-sobre" aria-labelledby="resumo-titulo">
+<section class="home-proof" aria-label="Projetos e reconhecimento em destaque">
+  <div class="container home-proof__grid">
+    <a href="{{ '/eye-tracker/' | relative_url }}" class="home-proof__item"><span class="home-proof__eyebrow">Reconhecimento · 2026</span><strong>1º lugar na 35ª META</strong><span>Categoria 4 · Mouse Ocular <span aria-hidden="true">→</span></span></a>
+    <a href="{{ '/monitor-multiparametrico/' | relative_url }}" class="home-proof__item"><span class="home-proof__eyebrow">Instrumentação</span><strong>Monitor com PIC24</strong><span>Sensores, processamento e interface <span aria-hidden="true">→</span></span></a>
+    <a href="{{ '/guia-respiracao/' | relative_url }}" class="home-proof__item"><span class="home-proof__eyebrow">Eletrônica biomédica</span><strong>Guia de Respiração</strong><span>PPG, circuito analógico e Arduino <span aria-hidden="true">→</span></span></a>
+  </div>
+</section>
+<section class="section home-projects-section" id="projetos-destaque" aria-labelledby="projetos-destaque-titulo">
   <div class="container">
-    <div class="section-header">
-      <h2 id="resumo-titulo">Tecnologia aplicada a problemas reais.</h2>
-      <p class="section-subtitle">
-        Sou estudante de Equipamentos Biomédicos no CEFET-MG, com forte interesse por tecnologia, engenharia e saúde. Meu foco está em desenvolver soluções que unem software, hardware e inteligência artificial para melhorar processos e equipamentos da área da saúde.
-      </p>
-      <a href="{{ '/sobre/' | relative_url }}" class="btn btn--outline" style="margin-top: 1rem;">Saiba mais sobre mim</a>
-    </div>
+    <div class="section-header"><p class="home-section-kicker">Projetos reais</p><h2 id="projetos-destaque-titulo">Do problema à solução</h2><p class="section-subtitle">Protótipos e software desenvolvidos durante a formação em Equipamentos Biomédicos.</p></div>
+    {% assign destaques = site.data.projetos | where: 'featured', true %}
+    {% if destaques.size > 0 %}<div class="home-projetos">{% for projeto in destaques limit: 3 %}{% include projeto-card.html projeto=projeto prioridade=forloop.first nivel=3 %}{% endfor %}</div>
+    {% else %}<p class="home-empty">Os projetos estão disponíveis na página completa.</p>{% endif %}
+    <div class="home-section-action"><a href="{{ '/projetos/' | relative_url }}" class="btn btn--outline">Ver todos os projetos <span class="home-link-arrow" aria-hidden="true">→</span></a></div>
   </div>
 </section>
-
-<!-- ============================================================
-     PUBLICAÇÕES EM DESTAQUE
-     ============================================================ -->
-<section class="section" id="publicacoes-destaque" aria-labelledby="publicacoes-destaque-titulo">
-  <div class="container">
-
-    <div class="section-header">
-      <h2 id="publicacoes-destaque-titulo">Publicações em destaque</h2>
-     <p class="section-subtitle">Aprendizados e experiências que marcaram minha trajetória.</p>
-    </div>
-
-    <div class="home-publicacoes">
-
-      <!-- Publicação 1 - Expo Hospital -->
-      <article class="post-card">
-        <div class="post-card__image-wrapper">
-          <img src="{{ '/images/posts/kelvin-saldanha-mateus-na-expo-hospital-2026.jpg' | relative_url }}" alt="Kelvin Saldanha Mateus na Expo Hospital 2026" class="post-card__image" loading="lazy" decoding="async">
-        </div>
-        <div class="post-card__content">
-          <div class="post-card__meta">
-            <span class="post-card__category">Evento</span>
-            <time datetime="2026-08-12">12 ago. 2026</time>
-          </div>
-          <h3 class="post-card__title">O que eu vi na Expo Hospital 2026</h3>
-          <p class="post-card__summary">
-            Fui à Expo Hospital no Expominas e vi de perto equipamentos como a incubadora Fanem IT-158 TS e o esterilizador da Santalmas. Também fiz uma simulação de RCP e voltei com uma visão mais concreta do mercado.
-          </p>
-          <a href="https://www.linkedin.com/posts/kelvin-saldanha-mateus_nos-dias-12-e-13-de-agosto-tive-a-oportunidade-activity-7495064532336394240-Vpw3" target="_blank" rel="noopener noreferrer" class="post-card__link">Ler publicação completa no LinkedIn →</a>
-        </div>
-      </article>
-
-      <!-- Publicação 2 - Incubadora Fanem -->
-      <article class="post-card">
-        <div class="post-card__image-wrapper">
-          <img src="{{ '/images/posts/kelvin-saldanha-mateus-incubadora-neonatal-fanem.jpg' | relative_url }}" alt="Kelvin Saldanha Mateus estudando a incubadora Fanem Vision 2186" class="post-card__image" loading="lazy" decoding="async">
-        </div>
-        <div class="post-card__content">
-          <div class="post-card__meta">
-            <span class="post-card__category">Aula prática</span>
-            <time datetime="2026-07-15">15 jul. 2026</time>
-          </div>
-          <h3 class="post-card__title">Estudei e testei a incubadora Fanem Vision 2186</h3>
-          <p class="post-card__summary">
-            Na aula prática de Instrumentação Biomédica, estudei a incubadora neonatal Fanem Vision 2186, seus sensores, PID e alarmes. Realizamos ensaios de desempenho e segurança segundo a norma IEC 60601-2-19, o que reforçou o impacto da engenharia biomédica.
-          </p>
-          <a href="https://www.linkedin.com/posts/kelvin-saldanha-mateus_recentemente-durante-uma-aula-pr%C3%A1tica-da-activity-7478443633692733440-Al17" target="_blank" rel="noopener noreferrer" class="post-card__link">Ler publicação completa no LinkedIn →</a>
-        </div>
-      </article>
-
-      <!-- Publicação 3 - Hemodiálise -->
-      <article class="post-card">
-        <div class="post-card__image-wrapper">
-          <img src="{{ '/images/posts/kelvin-saldanha-mateus-treinamento-hemodialise.jpg' | relative_url }}" alt="Kelvin Saldanha Mateus no treinamento de hemodiálise" class="post-card__image" loading="lazy" decoding="async">
-        </div>
-        <div class="post-card__content">
-          <div class="post-card__meta">
-            <span class="post-card__category">Treinamento</span>
-            <time datetime="2026-03-25">25 mar. 2026</time>
-          </div>
-          <h3 class="post-card__title">Treinamento de hemodiálise: do rim artificial à qualidade da água</h3>
-          <p class="post-card__summary">
-            Participei de um treinamento com o engenheiro clínico Alessandro Souza, onde aprendi sobre difusão, ultrafiltração e a importância da água ultrapura. O caso da Tragédia de Caruaru também foi abordado, mostrando a relevância da engenharia clínica.
-          </p>
-          <a href="https://www.linkedin.com/posts/kelvin-saldanha-mateus_na-%C3%BAltima-semana-tive-a-oportunidade-de-participar-activity-7447606689811595264-28Xb" target="_blank" rel="noopener noreferrer" class="post-card__link">Ler publicação completa no LinkedIn →</a>
-        </div>
-      </article>
-
-    </div><!-- .home-publicacoes -->
-
-    <div style="text-align: center; margin-top: 2rem;">
-      <a href="{{ '/publicacoes/' | relative_url }}" class="btn btn--outline">Ver todas as publicações</a>
-    </div>
-
+<section class="section home-about" id="resumo-sobre" aria-labelledby="resumo-titulo">
+  <div class="container home-about__inner"><div><p class="home-section-kicker">Sobre mim</p><h2 id="resumo-titulo">Da bancada ao código</h2></div><div><p>Minha formação em Equipamentos Biomédicos no CEFET-MG conecta programação, eletrônica e instrumentação em projetos como o Mouse Ocular e o Monitor Multiparamétrico. Aqui você encontra o processo, os protótipos e os registros de prática.</p><a href="{{ '/sobre/' | relative_url }}" class="home-text-link">Conhecer minha trajetória <span class="home-link-arrow" aria-hidden="true">→</span></a></div></div>
+</section>
+<section class="section home-skills" id="competencias" aria-labelledby="competencias-titulo">
+  <div class="container"><div class="section-header"><p class="home-section-kicker">Competências com contexto</p><h2 id="competencias-titulo">Onde aplico o que aprendi</h2><p class="section-subtitle">Cada combinação de tecnologias leva a um projeto que mostra sua aplicação.</p></div>
+    <ul class="home-skills__grid">
+      <li><a href="{{ '/eye-tracker/' | relative_url }}" class="home-skill"><span class="home-skill__index">01 / Software</span><h3>Python · OpenCV · MediaPipe</h3><p>Rastreamento do olhar e comandos faciais no Mouse Ocular.</p><span class="home-text-link">Ver projeto <span class="home-link-arrow" aria-hidden="true">→</span></span></a></li>
+      <li><a href="{{ '/monitor-multiparametrico/' | relative_url }}" class="home-skill"><span class="home-skill__index">02 / Sistemas embarcados</span><h3>PIC24 · C · sensores</h3><p>Aquisição e apresentação de sinais no Monitor Multiparamétrico.</p><span class="home-text-link">Ver projeto <span class="home-link-arrow" aria-hidden="true">→</span></span></a></li>
+      <li><a href="{{ '/guia-respiracao/' | relative_url }}" class="home-skill"><span class="home-skill__index">03 / Eletrônica</span><h3>PPG · filtros · Arduino Nano</h3><p>Condicionamento de sinal e orientação visual no Guia de Respiração.</p><span class="home-text-link">Ver projeto <span class="home-link-arrow" aria-hidden="true">→</span></span></a></li>
+    </ul>
   </div>
 </section>
-
-<!-- ============================================================
-     PROJETOS EM DESTAQUE
-     ============================================================ -->
-<section class="section" id="projetos-destaque" aria-labelledby="projetos-destaque-titulo">
-  <div class="container">
-
-    <div class="section-header">
-      <h2 id="projetos-destaque-titulo">Projetos em destaque</h2>
-      <p class="section-subtitle">Soluções que conectam tecnologia, engenharia e saúde.</p>
-    </div>
-
-    <div class="home-projetos">
-
-      <!-- Projeto 1 – Eye Tracker CK² -->
-      <article class="projeto-card">
-        <div class="projeto-card__image-wrapper">
-          <img src="{{ '/images/projects/eye-tracker.png' | relative_url }}" alt="Projeto Eye Tracker CK²" class="projeto-card__image" loading="lazy" decoding="async">
-        </div>
-        <div class="projeto-card__content">
-          <span class="projeto-card__category">Visão Computacional &amp; IA</span>
-          <h3 class="projeto-card__title">Eye Tracker CK²</h3>
-          <p class="projeto-card__description">
-            Sistema de controle do computador por movimentos oculares e gestos faciais, desenvolvido com visão computacional, inteligência artificial e automação. Projeto integrante da META e do Desafio CIIA Saúde 2026.
-          </p>
-          <ul class="projeto-card__tech">
-            <li>Python</li>
-            <li>OpenCV</li>
-            <li>MediaPipe</li>
-            <li>IA</li>
-            <li>PyAutoGUI</li>
-          </ul>
-          <div class="projeto-card__footer">
-            <span class="projeto-card__status">Em desenvolvimento</span>
-            <div>
-              <a href="https://github.com/Kelvinsaldanha/Eye-tracker-CKK" target="_blank" rel="noopener noreferrer" class="projeto-card__link" style="margin-right: 1rem;">Ver no GitHub</a>
-              <a href="{{ '/eye-tracker/' | relative_url }}" class="projeto-card__link">Ler mais →</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <!-- Projeto 2 – Monitor Multiparamétrico -->
-      <article class="projeto-card">
-        <div class="projeto-card__image-wrapper">
-          <img src="{{ '/images/projects/monitor-multiparametrico.jpg' | relative_url }}" alt="Monitor Multiparamétrico Simplificado com PIC24FJ256GB106" class="projeto-card__image" loading="lazy" decoding="async">
-        </div>
-        <div class="projeto-card__content">
-          <span class="projeto-card__category">Instrumentação Biomédica &amp; Sistemas Embarcados</span>
-          <h3 class="projeto-card__title">Monitor Multiparamétrico Simplificado</h3>
-          <p class="projeto-card__description">
-            Monitor de sinais vitais baseado no microcontrolador PIC24FJ256GB106, capaz de medir frequência cardíaca (BPM), saturação de oxigênio (SpO₂) e temperatura corporal, com exibição em display LCD e alarmes visuais/sonoros.
-          </p>
-          <ul class="projeto-card__tech">
-            <li>PIC24FJ256GB106</li>
-            <li>C</li>
-            <li>MPLAB X</li>
-            <li>MAX30102</li>
-            <li>DS18B20</li>
-          </ul>
-          <div class="projeto-card__footer">
-            <span class="projeto-card__status">Em desenvolvimento</span>
-            <a href="{{ '/monitor-multiparametrico/' | relative_url }}" class="projeto-card__link">Ler mais →</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Projeto 3 – Guia de Respiração -->
-      <article class="projeto-card">
-        <div class="projeto-card__image-wrapper">
-          <img src="{{ '/images/projects/guia-respiracao/guia-respiracao.jpg' | relative_url }}" alt="Projeto Guia de Respiração" class="projeto-card__image" loading="lazy" decoding="async">
-        </div>
-        <div class="projeto-card__content">
-          <span class="projeto-card__category">Instrumentação Biomédica</span>
-          <h3 class="projeto-card__title">Guia de Respiração</h3>
-          <p class="projeto-card__description">
-            Dispositivo que capta o sinal pletismográfico do usuário, filtra e condiciona o sinal analogicamente e usa um Arduino Nano para guiar visualmente o ritmo de respiração com base na frequência cardíaca.
-          </p>
-          <ul class="projeto-card__tech">
-            <li>Eletrônica Analógica</li>
-            <li>Arduino</li>
-            <li>Sensores</li>
-            <li>Filtros Ativos</li>
-          </ul>
-          <div class="projeto-card__footer">
-            <span class="projeto-card__status">Concluído — 2025</span>
-            <a href="{{ '/guia-respiracao/' | relative_url }}" class="projeto-card__link">Ler mais →</a>
-          </div>
-        </div>
-      </article>
-
-    </div><!-- .home-projetos -->
-
-    <div style="text-align: center; margin-top: 2rem;">
-      <a href="{{ '/projetos/' | relative_url }}" class="btn btn--outline">Ver todos os projetos</a>
-    </div>
-
+<section class="section home-posts-section" id="publicacoes-destaque" aria-labelledby="publicacoes-destaque-titulo">
+  <div class="container"><div class="section-header"><p class="home-section-kicker">Registros de prática</p><h2 id="publicacoes-destaque-titulo">Publicações em destaque</h2><p class="section-subtitle">Projetos e atividades técnicas documentados ao longo da formação.</p></div>
+    {% assign posts_home = site.data.publicacoes | where: 'home', true | sort: 'data' | reverse %}
+    {% if posts_home.size == 0 %}{% assign posts_home = site.data.publicacoes | sort: 'data' | reverse %}{% endif %}
+    {% if posts_home.size > 0 %}<div class="home-publicacoes">{% for post in posts_home limit: 3 %}{% include home-publicacao.html post=post %}{% endfor %}</div>
+    {% else %}<p class="home-empty">Explore os projetos enquanto os registros são preparados.</p>{% endif %}
+    <div class="home-section-action"><a href="{{ '/publicacoes/' | relative_url }}" class="btn btn--outline">Ver todas as publicações <span class="home-link-arrow" aria-hidden="true">→</span></a></div>
   </div>
 </section>
-
-<!-- ============================================================
-     ÁREAS DE INTERESSE
-     ============================================================ -->
-<section class="section" id="areas" aria-labelledby="areas-titulo">
-  <div class="container">
-
-    <div class="section-header">
-      <h2 id="areas-titulo">Áreas de interesse</h2>
-      <p class="section-subtitle">Foco em tecnologia, engenharia e saúde.</p>
-    </div>
-
-    <div class="home-areas">
-      <div class="area-card">
-        <h3>Tecnologia Biomédica</h3>
-        <p>Equipamentos, instrumentação e sistemas aplicados à saúde.</p>
-      </div>
-      <div class="area-card">
-        <h3>Sistemas Embarcados</h3>
-        <p>Microcontroladores, sensores e integração hardware/software.</p>
-      </div>
-      <div class="area-card">
-        <h3>Programação</h3>
-        <p>Desenvolvimento de soluções utilizando programação e automação.</p>
-      </div>
-      <div class="area-card">
-        <h3>Visão Computacional</h3>
-        <p>Processamento de imagens e interfaces baseadas em visão.</p>
-      </div>
-      <div class="area-card">
-        <h3>Inteligência Artificial</h3>
-        <p>Aplicação de IA em projetos tecnológicos.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- ============================================================
-     CTA CONTATO
-     ============================================================ -->
-<section class="section" id="cta-contato" aria-labelledby="cta-titulo">
-  <div class="container" style="text-align: center;">
-    <h2 id="cta-titulo" style="margin-bottom: 1rem;">Vamos conversar?</h2>
-    <p style="max-width: 600px; margin: 0 auto 2rem; color: var(--color-text-muted);">
-         Quer conversar sobre tecnologia, engenharia ou inovação? Me chame. Estou sempre aberto a boas conversas.
-    <!--   Estou aberto a oportunidades de estágio e colaboração em projetos na área de tecnologia e saúde. Se você tem uma vaga, uma ideia ou quer trocar conhecimento, entre em contato. -->
-         
-    </p>
-    <a href="{{ '/contato/' | relative_url }}" class="btn btn--primary">Entrar em contato</a>
-  </div>
+<section class="section home-cta" id="cta-contato" aria-labelledby="cta-titulo">
+  <div class="container home-cta__inner"><p class="home-section-kicker">Contato</p><h2 id="cta-titulo">Quer conhecer melhor meu trabalho?</h2><p>Veja os projetos em detalhe ou entre em contato para conversar sobre tecnologia e equipamentos biomédicos.</p><div class="home-cta__actions"><a href="{{ '/contato/' | relative_url }}" class="btn btn--primary">Encontrar meus contatos <span class="home-link-arrow" aria-hidden="true">→</span></a><a href="mailto:kelvinsaldanhaa@gmail.com" class="btn btn--outline">Enviar e-mail</a></div></div>
 </section>

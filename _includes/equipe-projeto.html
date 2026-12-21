@@ -1,0 +1,30 @@
+<section class="projeto-secao projeto-equipe" id="equipe" aria-labelledby="equipe-titulo">
+    <h2 class="projeto-secao__titulo" id="equipe-titulo">{{ include.titulo | escape }}</h2>
+    <ul class="projeto-equipe__lista">
+        {% for membro in include.pessoas %}
+        {% assign pessoa = site.data.equipes_projetos.pessoas[membro.pessoa] %}
+        <li>
+            <figure class="projeto-equipe__card">
+            <div class="projeto-equipe__avatar" aria-hidden="true">
+                <span>{{ pessoa.initials | escape }}</span>
+                {% if pessoa.photo %}
+                {% assign team_photo = pessoa.photo %}
+                {% unless pessoa.photo contains '://' %}{% assign team_photo = pessoa.photo | relative_url %}{% endunless %}
+                <img src="{{ team_photo | escape }}" alt="" loading="lazy" decoding="async" width="64" height="64" data-team-photo>
+                {% endif %}
+            </div>
+            <figcaption>
+                <h3>{{ pessoa.name | escape }}</h3>
+                <p class="projeto-equipe__cargo">{{ membro.role | escape }}</p>
+                {% if membro.detail %}<p>{{ membro.detail | escape }}</p>{% endif %}
+                <ul class="projeto-equipe__links" aria-label="Contatos de {{ pessoa.name | escape }}">
+                    {% if pessoa.email %}<li><a href="mailto:{{ pessoa.email | escape }}">E-mail</a></li>{% endif %}
+                    {% if pessoa.linkedin %}<li><a href="{{ pessoa.linkedin | escape }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>{% endif %}
+                    {% if pessoa.github %}<li><a href="{{ pessoa.github | escape }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>{% endif %}
+                </ul>
+            </figcaption>
+            </figure>
+        </li>
+        {% endfor %}
+    </ul>
+</section>

@@ -9,6 +9,27 @@ permalink: /conquistas/
      JSON-LD
      ============================================================ -->
 
+{% assign anos = site.data.conquistas | group_by: 'year' | sort: 'name' | reverse %}
+{% assign niveis = 'diamante,ouro,prata,bronze,honra' | split: ',' %}
+{% assign ordenadas = '' | split: ',' %}
+{% for ano in anos %}
+    {% for nivel in niveis %}
+        {% assign do_nivel = ano.items | where: 'type', nivel %}
+        {% assign ordenadas = ordenadas | concat: do_nivel %}
+    {% endfor %}
+    {% for item in ano.items %}
+        {% unless niveis contains item.type %}
+            {% assign ordenadas = ordenadas | push: item %}
+        {% endunless %}
+    {% endfor %}
+{% endfor %}
+
+{% assign diamantes = site.data.conquistas | where: 'type', 'diamante' | size %}
+{% assign ouros = site.data.conquistas | where: 'type', 'ouro' | size %}
+{% assign pratas = site.data.conquistas | where: 'type', 'prata' | size %}
+{% assign bronzes = site.data.conquistas | where: 'type', 'bronze' | size %}
+{% assign honras = site.data.conquistas | where: 'type', 'honra' | size %}
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,20 +69,12 @@ permalink: /conquistas/
       "@id": "{{ site.url }}{{ site.baseurl }}{{ page.url }}#medalhas",
       "name": "Medalhas e Reconhecimentos",
       "itemListElement": [
-        {% for item in site.data.conquistas %}
+        {% for item in ordenadas %}
         {
           "@type": "ListItem",
           "position": {{ forloop.index }},
-          "item": {
-            "@type": "Achievement",
-            "name": "{{ item.title }}",
-            "description": "{{ item.description }}",
-            "dateReceived": "{{ item.year }}",
-            "recipient": {
-              "@id": "{{ site.url }}{{ site.baseurl }}/#person"
-            },
-            "image": "{{ site.url }}{{ site.baseurl }}/images/conquistas/{{ item.image }}"
-          }
+          "name": {{ item.title | jsonify }},
+          "description": {{ item.description | jsonify }}
         }{% unless forloop.last %},{% endunless %}
         {% endfor %}
       ]
@@ -370,13 +383,79 @@ permalink: /conquistas/
 
     }
 
+    .conquistas-hero {
+        padding-bottom: 0.75rem;
+    }
+
+    .conquistas-hero__summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+        color: var(--color-text-muted);
+        font-size: 0.95rem;
+        font-weight: 600;
+    }
+
+    .conquistas-hero__summary li {
+        padding: 0.25rem 0.65rem;
+        border: 1px solid var(--medal-color);
+        border-radius: 999px;
+        background: var(--color-surface);
+        color: var(--medal-color);
+        transition: box-shadow var(--transition), transform var(--transition);
+    }
+
+    .conquistas-hero__summary li:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 0 1px var(--medal-color), 0 8px 24px var(--medal-glow);
+    }
+
+    .conquistas-hero__summary .summary--diamante {
+        --medal-color: var(--color-diamond);
+        --medal-glow: rgba(139, 92, 246, 0.4);
+    }
+    .conquistas-hero__summary .summary--ouro {
+        --medal-color: var(--color-gold);
+        --medal-glow: rgba(251, 191, 36, 0.35);
+    }
+    .conquistas-hero__summary .summary--prata {
+        --medal-color: var(--color-silver);
+        --medal-glow: rgba(156, 163, 175, 0.3);
+    }
+    .conquistas-hero__summary .summary--bronze {
+        --medal-color: var(--color-bronze);
+        --medal-glow: rgba(180, 83, 9, 0.35);
+        color: #e6a55f;
+    }
+    .conquistas-hero__summary .summary--honra {
+        --medal-color: var(--color-honor);
+        --medal-glow: rgba(59, 130, 246, 0.3);
+    }
+    [data-theme="light"] .conquistas-hero__summary .summary--ouro { color: #854d0e; }
+    [data-theme="light"] .conquistas-hero__summary .summary--prata { color: #4b5563; }
+    [data-theme="light"] .conquistas-hero__summary .summary--bronze { color: #92400e; }
+    [data-theme="light"] .conquistas-hero__summary .summary--honra { color: #1d4ed8; }
+    [data-theme="light"] .conquistas-hero__summary .summary--diamante { color: #6d28d9; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .conquistas-hero__summary li { transition: none; }
+        .conquistas-hero__summary li:hover { transform: none; }
+    }
+
+    .conquistas-medalhas {
+        padding-top: 1.25rem;
+    }
+
 </style>
 
 <!-- ============================================================
      HERO
      ============================================================ -->
 
-<section class="hero" aria-labelledby="conquistas-titulo">
+<section class="hero conquistas-hero" aria-labelledby="conquistas-titulo">
 
 
 <div class="container">
@@ -393,6 +472,14 @@ permalink: /conquistas/
         Minhas principais medalhas, reconhecimentos e certificados.
     </p>
 
+    <ul class="conquistas-hero__summary" aria-label="Resumo das conquistas">
+        {% if diamantes > 0 %}<li class="summary--diamante">{{ diamantes }} {% if diamantes == 1 %}diamante{% else %}diamantes{% endif %}</li>{% endif %}
+        {% if ouros > 0 %}<li class="summary--ouro">{{ ouros }} {% if ouros == 1 %}ouro{% else %}ouros{% endif %}</li>{% endif %}
+        {% if pratas > 0 %}<li class="summary--prata">{{ pratas }} {% if pratas == 1 %}prata{% else %}pratas{% endif %}</li>{% endif %}
+        {% if bronzes > 0 %}<li class="summary--bronze">{{ bronzes }} {% if bronzes == 1 %}bronze{% else %}bronzes{% endif %}</li>{% endif %}
+        {% if honras > 0 %}<li class="summary--honra">{{ honras }} {% if honras == 1 %}menção honrosa{% else %}menções honrosas{% endif %}</li>{% endif %}
+    </ul>
+
 </div>
 
 
@@ -402,7 +489,7 @@ permalink: /conquistas/
      MEDALHAS E RECONHECIMENTOS
      ============================================================ -->
 
-<section class="section" aria-labelledby="medalhas-titulo">
+<section class="section conquistas-medalhas" aria-labelledby="medalhas-titulo">
 
 
 <div class="container">
@@ -413,46 +500,16 @@ permalink: /conquistas/
 
 
     <div class="conquistas-grid">
-
-        {% for item in site.data.conquistas %}
-
-        <article class="conquista-card conquista-card--{{ item.type }}">
-
-            <div class="conquista-card__imagem">
-
-                <img
-                    src="{{ '/images/conquistas/' | append: item.image | relative_url }}"
-                    alt="{{ item.title }} — {{ item.year }}"
-                    loading="lazy"
-                    decoding="async"
-                    onerror="
-                        this.parentElement.classList.add('imagem-inexistente');
-                        this.remove();
-                    "
-                >
-
-            </div>
-
-
-            <h3 class="conquista-card__title">
-                {{ item.title }}
-            </h3>
-
-
-            <p class="conquista-card__ano">
-                {{ item.year }}
-            </p>
-
-
-            <p class="conquista-card__descricao">
-                {{ item.description }}
-            </p>
-
-        </article>
-
-        {% endfor %}
-
-
+            {% for item in ordenadas %}
+            <article class="conquista-card conquista-card--{{ item.type }}" id="{{ item.id }}">
+                <div class="conquista-card__imagem imagem-inexistente" aria-hidden="true"></div>
+                <h3 class="conquista-card__title">{{ item.title | escape }}</h3>
+                <p class="conquista-card__ano">{{ item.year }}</p>
+                <p class="conquista-card__descricao">{{ item.description | escape }}</p>
+                {% assign certificado = site.data.certificados | where: 'conquista', item.id | first %}
+                {% if certificado %}<a href="#certificado-{{ item.id }}">Ver certificado</a>{% endif %}
+            </article>
+            {% endfor %}
     </div>
 
 </div>
@@ -475,43 +532,26 @@ permalink: /conquistas/
         <div class="certificados-grid">
 
             {% for item in site.data.certificados %}
-
-            <article class="certificado-card">
-
-                <div class="certificado-card__imagem">
-                    <a
-                        href="{{ '/images/conquistas/' | append: item.pdf | relative_url }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Abrir {{ item.title }} em PDF"
-                    >
-                        <img
-                            src="{{ '/images/conquistas/' | append: item.image | relative_url }}"
-                            alt="{{ item.title }} — {{ item.year }}"
-                            loading="lazy"
-                            decoding="async"
-                        >
+            {% assign conquista = site.data.conquistas | where: 'id', item.conquista | first %}
+            {% assign imagem_url = '/images/conquistas/' | append: item.image | relative_url %}
+            {% assign pdf_url = '/images/conquistas/' | append: item.pdf | relative_url %}
+            <article class="certificado-card" id="certificado-{{ conquista.id }}">
+                <figure class="certificado-card__figura">
+                    <a class="certificado-card__imagem gallery-trigger" href="{{ imagem_url }}"
+                       data-certificate data-download="{{ pdf_url }}"
+                       data-legenda="Certificado: {{ conquista.title | escape }}"
+                       aria-label="Ampliar certificado: {{ conquista.title | escape }}">
+                        <img src="{{ '/images/conquistas/' | append: item.thumbnail | relative_url }}"
+                             width="{{ item.image_width }}" height="{{ item.image_height }}"
+                             alt="Certificado de {{ conquista.title | escape }}" loading="lazy" decoding="async">
                     </a>
-                </div>
-
+                    <figcaption>{{ conquista.description | escape }}</figcaption>
+                </figure>
                 <div class="certificado-card__content">
-
-                    <h3 class="certificado-card__title">
-                        {{ item.title }}
-                    </h3>
-
-                    <p class="certificado-card__instituicao">
-                        {{ item.description }}
-                    </p>
-
-                    <p class="certificado-card__ano">
-                        {{ item.year }}
-                    </p>
-
+                    <h3 class="certificado-card__title">{{ conquista.title | escape }} — {{ conquista.year }}</h3>
+                    <a href="{{ pdf_url }}" download>Baixar PDF</a>
                 </div>
-
             </article>
-
             {% endfor %}
 
         </div>

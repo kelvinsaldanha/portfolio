@@ -1,53 +1,59 @@
-- title: "OIMSF — Diamante Nacional"
+- id: obe-2026
+  title: "OBE — Bronze"
+  year: 2026
+  type: "bronze"
+  description: "Olimpíada Brasileira de Estatística"
+
+- id: oimsf-diamante-2026
+  title: "OIMSF — Diamante Nacional"
   year: 2026
   type: "diamante"
   description: "Olimpíada Internacional de Matemática Sem Fronteiras"
-  image: "oimsf-diamante-nacional-2026.jpeg"
 
-- title: "OIMSF — Ouro Regional"
+- id: oimsf-ouro-2026
+  title: "OIMSF — Ouro Regional"
   year: 2026
   type: "ouro"
   description: "Olimpíada Internacional de Matemática Sem Fronteiras"
-  image: "oimsf-ouro-regional-2026.jpeg"
 
-- title: "Mandacaru — Ouro"
+- id: mandacaru-2026
+  title: "Mandacaru — Ouro"
   year: 2026
   type: "ouro"
   description: "Olimpíada Mandacaru de Matemática"
-  image: "mandacaru-ouro-2026.jpeg"
 
-- title: "TANGRAM — Ouro"
+- id: tangram-2026
+  title: "TANGRAM — Ouro"
   year: 2026
   type: "ouro"
   description: "Olimpíada TANGRAM de Matemática"
-  image: "tangram-ouro-2026.jpeg"
 
-- title: "OBMF — Prata"
+- id: obmf-2026
+  title: "OBMF — Prata"
   year: 2026
   type: "prata"
   description: "Olimpíada Brasileira de Matemática Financeira"
-  image: "obmf-prata-2026.jpeg"
 
-- title: "OCE — Bronze"
+- id: oce-2026
+  title: "OCE — Bronze"
   year: 2026
   type: "bronze"
   description: "Olimpíada do Conhecimento do Sistema Etapa"
-  image: "oce-bronze-2026.jpeg"
 
-- title: "OBRL — Ouro"
+- id: obrl-2025
+  title: "OBRL — Ouro"
   year: 2025
   type: "ouro"
   description: "Olimpíada Brasileira de Raciocínio Lógico"
-  image: "obrl-ouro-2025.jpeg"
 
-- title: "Mandacaru — Ouro"
+- id: mandacaru-2025
+  title: "Mandacaru — Ouro"
   year: 2025
   type: "ouro"
   description: "Olimpíada Mandacaru de Matemática"
-  image: "mandacaru-ouro-2025.jpeg"
 
-- title: "OBMEP — Menção Honrosa"
+- id: obmep-2023
+  title: "OBMEP — Menção Honrosa"
   year: 2023
   type: "honra"
   description: "Olimpíada Brasileira de Matemática das Escolas Públicas"
-  image: "obmep-mencao-honrosa-2023.jpeg"

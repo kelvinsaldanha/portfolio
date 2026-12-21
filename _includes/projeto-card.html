@@ -1,0 +1,25 @@
+{% assign projeto = include.projeto %}
+<article class="projeto-card projeto-card--clicavel">
+    <figure class="projeto-card__figura">
+        <div class="projeto-card__image-wrapper{% if projeto.id == 'eye-tracker' %} projeto-card__image-wrapper--equipe{% endif %}">
+            {% include imagem-projeto.html midia=projeto prioridade=include.prioridade %}
+        </div>
+        <figcaption class="projeto-card__legenda">{{ projeto.caption | escape }}</figcaption>
+    </figure>
+    <div class="projeto-card__content">
+        <span class="projeto-card__category">{{ projeto.category | escape }}</span>
+        <h{{ include.nivel }} class="projeto-card__title">{{ projeto.name | escape }}</h{{ include.nivel }}>
+        <p class="projeto-card__description">{{ projeto.description | escape }}</p>
+        <ul class="projeto-card__tech" aria-label="Tecnologias">
+            {% for tecnologia in projeto.tech %}<li>{{ tecnologia | escape }}</li>{% endfor %}
+        </ul>
+        <div class="projeto-card__footer">
+            {% if projeto.status %}<span class="projeto-card__status">{{ projeto.status | escape }}</span>{% endif %}
+            <div class="projeto-card__actions">
+                <a href="{{ projeto.id | prepend: '/' | append: '/' | relative_url }}" class="projeto-card__link projeto-card__link--principal"
+                   aria-label="{{ projeto.action | escape }}: {{ projeto.name | escape }}">{{ projeto.action | escape }} <span aria-hidden="true">→</span></a>
+                {% if projeto.github %}<a href="{{ projeto.github }}" class="projeto-card__link" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+            </div>
+        </div>
+    </div>
+</article>

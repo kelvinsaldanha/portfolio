@@ -1,11 +1,13 @@
-- title: "Certificado OBMF"
-  year: 2026
+- conquista: obmf-2026
+  image_width: 1378
+  image_height: 968
+  thumbnail: certificado-obmf-480.webp
   image: "certificado-obmf.png"
   pdf: "kelvin-saldanha-mateus-certificado-obmf.pdf"
-  description: "Certificado da Olimpíada Brasileira de Matemática Financeira."
 
-- title: "Certificado OCE"
-  year: 2026
+- conquista: oce-2026
+  image_width: 1376
+  image_height: 970
+  thumbnail: certificado-oce-480.webp
   image: "certificado-oce.png"
   pdf: "kelvin-saldanha-mateus-certificado-oce.pdf"
-  description: "Certificado da Olimpíada do Conhecimento do Sistema Etapa"

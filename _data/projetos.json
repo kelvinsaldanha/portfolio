@@ -1,0 +1,106 @@
+[
+  {
+    "id": "eye-tracker",
+    "name": "Eye Tracker CK²",
+    "category": "Visão computacional e tecnologia assistiva",
+    "description": "Controle do computador pelo olhar e por gestos faciais com uma webcam. 1º lugar na Categoria 4 da 35ª META do CEFET-MG.",
+    "tech": [
+      "Python",
+      "OpenCV",
+      "MediaPipe",
+      "PyAutoGUI"
+    ],
+    "image": "/images/projects/eye-tracker-equipe.jpg",
+    "alt": "Equipe do Eye Tracker CKK",
+    "caption": "Equipe do Mouse Ocular na 35ª META do CEFET-MG.",
+    "width": 1448,
+    "height": 1086,
+    "focus": "center 45%",
+    "status": "Finalizado — 2026",
+    "action": "Ver demonstração e projeto",
+    "github": "https://github.com/kelvinsaldanha/Eye-tracker-CKK",
+    "featured": true,
+    "responsive": [
+      {
+        "path": "/images/projects/eye-tracker-equipe-480.webp",
+        "width": 480
+      },
+      {
+        "path": "/images/projects/eye-tracker-equipe-800.webp",
+        "width": 800
+      }
+    ]
+  },
+  {
+    "id": "monitor-multiparametrico",
+    "name": "Monitor Multiparamétrico Simplificado",
+    "category": "Instrumentação biomédica",
+    "description": "Protótipo acadêmico com PIC24 para aquisição, processamento e apresentação de estimativas de frequência cardíaca, SpO₂ e temperatura.",
+    "tech": [
+      "PIC24FJ256GB106",
+      "C",
+      "MAX30102",
+      "DS18B20"
+    ],
+    "image": "/images/projects/monitor-multiparametrico.jpg",
+    "alt": "Protótipo do monitor multiparamétrico",
+    "caption": "Protótipo acadêmico do monitor multiparamétrico com PIC24.",
+    "responsive": [
+      {
+        "path": "/images/projects/monitor-multiparametrico-480.webp",
+        "width": 480
+      },
+      {
+        "path": "/images/projects/monitor-multiparametrico-800.webp",
+        "width": 800
+      }
+    ],
+    "status": "Finalizado — 2026",
+    "action": "Explorar o protótipo",
+    "width": 1229,
+    "height": 789,
+    "featured": true
+  },
+  {
+    "id": "guia-respiracao",
+    "name": "Guia de Respiração",
+    "category": "Eletrônica biomédica",
+    "description": "Guia visual que usa a frequência cardíaca como entrada para orientar ciclos respiratórios. Combina condicionamento analógico do sinal e Arduino Nano.",
+    "tech": [
+      "Arduino Nano",
+      "PPG",
+      "Filtros ativos",
+      "Eletrônica analógica"
+    ],
+    "image": "/images/projects/guia-respiracao/guia-respiracao.jpg",
+    "alt": "Protótipo do Guia de Respiração",
+    "caption": "Montagem do Guia de Respiração com Arduino Nano.",
+    "status": "Concluído — 2025",
+    "action": "Ver circuito e código",
+    "width": 1201,
+    "height": 593,
+    "featured": true
+  },
+  {
+    "id": "este-portfolio",
+    "name": "Este Portfólio",
+    "category": "Projeto Pessoal & Desenvolvimento Web",
+    "description": "Site pessoal para apresentar projetos, publicações e trajetória em equipamentos biomédicos, com foco em desempenho, acessibilidade e responsividade.",
+    "tech": [
+      "Jekyll",
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Git",
+      "GitHub Pages"
+    ],
+    "image": "/images/projects/portfolio-site.png",
+    "alt": "Captura da página inicial do portfólio",
+    "caption": "Interface do portfólio de projetos e publicações técnicas.",
+    "action": "Ver como o site foi construído",
+    "github": "https://github.com/kelvinsaldanha/portfolio",
+    "width": 1901,
+    "height": 942,
+    "featured": false
+  }
+]

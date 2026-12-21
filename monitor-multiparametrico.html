@@ -3,6 +3,9 @@ layout: default
 title: "Monitor Multiparamétrico Simplificado | Kelvin Saldanha Mateus"
 description: "Projeto acadêmico de monitor multiparamétrico com PIC24FJ256GB106, aquisição digital por MAX30102 e DS18B20, processamento embarcado e interface LCD."
 permalink: /monitor-multiparametrico/
+image: /images/projects/monitor-multiparametrico.jpg
+nav_section: projetos
+project_styles: true
 ---
 
 <!--
@@ -935,14 +938,12 @@ permalink: /monitor-multiparametrico/
             </div>
 
             <!-- FOTO PRINCIPAL -->
-            <figure class="mp-image-frame is-empty" id="monitor-main-image">
+            <figure class="mp-image-frame" id="monitor-main-image">
                 <img
-                    src="{{ '/images/projects/monitor-multiparametrico.jpg' | relative_url }}"
+                    data-zoom-image src="{{ '/images/projects/monitor-multiparametrico.jpg' | relative_url }}"
                     alt="Fotografia do protótipo físico do Monitor Multiparamétrico Simplificado"
                     loading="eager"
-                    onload="this.closest('.mp-image-frame').classList.remove('is-empty')"
-                    onerror="this.closest('.mp-image-frame').classList.add('is-empty')"
-                >
+                    data-image-frame-fallback width="1229" height="789">
                 <div class="mp-image-placeholder">
                     <div>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -956,12 +957,19 @@ permalink: /monitor-multiparametrico/
                     </div>
                 </div>
                 <figcaption class="mp-image-caption">
-                    Registro do protótipo físico — substitua este espaço pela fotografia final do projeto.
+                    Registro do protótipo físico do Monitor Multiparamétrico Simplificado.
                 </figcaption>
             </figure>
 
             <!-- SOBRE -->
-            <section class="mp-section" id="visao-geral">
+            <nav class="projeto-indice" aria-label="Neste projeto"><ul>
+    <li><a href="#arquitetura">Arquitetura</a></li>
+    <li><a href="#bibliotecas">Drivers</a></li>
+    <li><a href="#testes">Testes de bancada</a></li>
+    <li><a href="#limitacoes">Limitações</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+</ul></nav><p class="projeto-resumo"><strong>Finalizado em 2026.</strong> O PIC24 recebe dados dos sensores, processa as leituras e apresenta as estimativas no LCD e os estados nos LEDs. Kelvin contribuiu com o software e a integração do sistema.</p>
+<section class="mp-section" id="visao-geral">
                 <div class="mp-section-head">
                     <span class="mp-kicker">01 · Visão geral</span>
                     <h2>Da aquisição do sinal à apresentação dos dados</h2>
@@ -1305,6 +1313,11 @@ permalink: /monitor-multiparametrico/
                     </article>
                 </div>
 
+                <div class="mp-callout">
+                    <strong>Condições observadas:</strong> os testes com o MAX30102 incluíram reposicionamento do dedo
+                    e observação do sinal e dos indicadores no LCD. Para temperatura, registrou-se a atualização
+                    da leitura, sem comparação quantitativa com um instrumento de referência.
+                </div>
                 <h3>Resultados observados nos registros</h3>
                 <ul>
                     <li>A leitura de temperatura apresentou atualizações regulares nos testes, sem comparação quantitativa documentada com instrumento de referência.</li>
@@ -1409,38 +1422,7 @@ permalink: /monitor-multiparametrico/
                 </div>
             </section>
 
-            <!-- EQUIPE -->
-            <section class="mp-section" id="equipe">
-                <div class="mp-section-head">
-                    <span class="mp-kicker">10 · Equipe acadêmica</span>
-                    <h2>Desenvolvimento em equipe</h2>
-                    <p>Projeto realizado no curso técnico em Equipamentos Biomédicos do CEFET-MG.</p>
-                </div>
-                <div class="mp-people">
-                    <div class="mp-person">
-                        <strong>Carlos Eduardo Ferreira da Silva</strong>
-                        <span>Integrante e desenvolvedor</span>
-                    </div>
-                    <div class="mp-person">
-                        <strong>Kauan Kerlon Costa de Jesus</strong>
-                        <span>Integrante e desenvolvedor</span>
-                    </div>
-                    <div class="mp-person">
-                        <strong>Kelvin Saldanha Mateus</strong>
-                        <span>Integrante · desenvolvimento de software e integração do sistema</span>
-                    </div>
-                </div>
-                <div class="mp-grid" style="margin-top: .8rem;">
-                    <div class="mp-person">
-                        <strong>Orientador</strong>
-                        <span>Prof. Alexandre Rodrigues Farias</span>
-                    </div>
-                    <div class="mp-person">
-                        <strong>Co-orientadora</strong>
-                        <span>Prof.ª Tálita Saemi Payossim Sono</span>
-                    </div>
-                </div>
-            </section>
+            {% include equipe-projeto.html titulo="Desenvolvimento em equipe" pessoas=site.data.equipes_projetos.projetos.monitor %}
 
             <!-- REFERÊNCIAS -->
             <section class="mp-section" id="referencias">

@@ -1,0 +1,9 @@
+{% assign arquivo = site.data.publicacoes_midia[include.caminho] %}
+{% assign miniatura = arquivo.thumbnail | default: include.caminho | relative_url %}
+<span class="post-media" style="--media-image: url('{{ miniatura }}'); --media-position: {{ include.foco | default: 'center' | escape }};">
+  <img src="{{ miniatura }}" data-full-src="{{ include.caminho | relative_url }}"
+       alt="{{ include.alt | escape }}" data-legenda="{{ include.legenda | default: include.alt | escape }}"
+       class="post-media__image {{ include.classe }}"
+       {% if arquivo.width %}width="{{ arquivo.width }}" height="{{ arquivo.height }}"{% else %}width="720" height="480"{% endif %}
+       loading="{% if include.prioridade %}eager{% else %}lazy{% endif %}" decoding="async">
+</span>

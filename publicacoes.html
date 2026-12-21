@@ -1,113 +1,107 @@
 ---
 layout: default
 title: "Publicações | Kelvin Saldanha Mateus"
-description: "Publicações de Kelvin Saldanha Mateus — Registros, estudos e participações em eventos nas áreas de tecnologia, engenharia e saúde."
+description: "Registros de estudos, atividades técnicas, visitas e eventos de Kelvin Saldanha Mateus."
+permalink: /publicacoes/
 ---
-
-{% assign publicacoes = site.data.publicacoes | sort: "data" | reverse %}
-
-<!-- HERO INTERNO -->
-<section class="hero" aria-labelledby="publicacoes-titulo">
+{% assign publicacoes = site.data.publicacoes | sort: 'data' | reverse %}
+{% assign categorias = publicacoes | group_by: 'categoria' %}
+{% assign antigas = publicacoes | reverse %}
+{% assign primeira_data = antigas.first.data | date: '%m/%Y' %}
+{% assign ultima_data = publicacoes.first.data | date: '%m/%Y' %}
+{% assign destaque_id = '' %}
+{% for post in publicacoes %}{% if post.destaque and destaque_id == '' %}{% assign destaque_id = post.id %}{% endif %}{% endfor %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":{{ page.title | jsonify }},
+ "url":"{{ site.url }}{{ site.baseurl }}{{ page.url }}","inLanguage":"pt-BR",
+ "mainEntity":{"@type":"ItemList","numberOfItems":{{ publicacoes.size }},"itemListElement":[
+ {% for post in publicacoes %}{"@type":"ListItem","position":{{ forloop.index }},"url":"{{ site.url }}{{ site.baseurl }}{{ page.url }}#{{ post.id | slugify }}","name":{{ post.titulo | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+ ]}}
+</script>
+<div class="publicacoes-page" id="publicacoes-page">
+  <section class="hero publicacoes-hero" aria-labelledby="publicacoes-titulo">
     <div class="container">
-        <p class="hero__overline">Publicações</p>
-        <h1 class="hero__title" id="publicacoes-titulo">Publicações</h1>
-        <p class="hero__subtitle">Registros, estudos e participações em eventos.</p>
+      <p class="hero__overline">Diário técnico</p>
+      <h1 class="hero__title" id="publicacoes-titulo">Publicações</h1>
+      <p class="hero__subtitle">Registros de estudos, atividades práticas e experiências com tecnologia e equipamentos biomédicos.</p>
+      <ul class="publicacoes-hero__stats" aria-label="Resumo das publicações">
+        <li><strong>{{ publicacoes.size }}</strong> publicações</li>
+        <li><strong>{{ categorias.size }}</strong> categorias</li>
+        <li><strong>{{ primeira_data }} – {{ ultima_data }}</strong> período dos registros</li>
+      </ul>
     </div>
-</section>
-
-<!-- LISTA DE PUBLICAÇÕES -->
-<section class="section" id="lista-publicacoes" aria-labelledby="lista-publicacoes-titulo">
+  </section>
+  <section class="section publicacoes-section" id="lista-publicacoes" aria-labelledby="publicacoes-lista-titulo">
     <div class="container">
-        <div class="publicacoes-grid" id="publicacoes-grid">
-
-            {% for post in publicacoes %}
-            <article class="post-card">
-
-                <div class="post-card__image-wrapper"{% if post.imagens and post.imagens.size > 1 %} style="position: relative;"{% endif %}>
-                    {% if post.imagens and post.imagens.size > 1 %}
-                    {% assign carrossel_id = post.id | slugify %}
-                    <div class="carrossel-container" id="carrossel-{{ carrossel_id }}">
-                        <div class="carrossel-slides">
-                            {% for imagem in post.imagens %}
-                            <img
-                                src="{{ imagem.src | relative_url }}"
-                                alt="{{ imagem.alt | default: post.titulo | escape }}"
-                                class="carrossel-slide{% if forloop.first %} active{% endif %}"
-                                loading="lazy"
-                                decoding="async"
-                                data-legenda="{{ imagem.legenda | default: imagem.alt | escape }}"
-                            >
-                            {% endfor %}
-                        </div>
-
-                        <span class="carrossel-contador" id="contador-{{ carrossel_id }}">1 / {{ post.imagens.size }}</span>
-
-                        <button
-                            type="button"
-                            class="carrossel-btn carrossel-btn-esquerda"
-                            data-carrossel="{{ carrossel_id }}"
-                            aria-label="Imagem anterior"
-                        >&#10094;</button>
-
-                        <button
-                            type="button"
-                            class="carrossel-btn carrossel-btn-direita"
-                            data-carrossel="{{ carrossel_id }}"
-                            aria-label="Próxima imagem"
-                        >&#10095;</button>
-                    </div>
-                    {% else %}
-                    <img
-                        src="{{ post.imagem | relative_url }}"
-                        alt="{{ post.alt | default: post.titulo | escape }}"
-                        class="post-card__image"
-                        loading="lazy"
-                        decoding="async"
-                    >
-                    {% endif %}
+      <div class="publicacoes-section__header">
+        <div><p class="hero__overline">Experiências e estudos</p><h2 class="section__title" id="publicacoes-lista-titulo">Registros recentes</h2></div>
+        <label class="publicacoes-search"><span class="sr-only">Pesquisar publicações</span><input id="publicacoes-busca" type="search" placeholder="Buscar publicação ou equipamento" autocomplete="off" aria-controls="publicacoes-grid"></label>
+      </div>
+      <div class="publicacoes-filters" role="group" aria-label="Filtrar por categoria">
+        <button type="button" class="publicacoes-filter is-active" data-category="" aria-pressed="true">Todas <span>{{ publicacoes.size }}</span></button>
+        {% for grupo in categorias %}<button type="button" class="publicacoes-filter publicacoes-filter--{{ grupo.name | slugify }}" data-category="{{ grupo.name | escape }}" aria-pressed="false">{{ grupo.name | escape }} <span>{{ grupo.items.size }}</span></button>{% endfor %}
+      </div>
+      <p class="publicacoes-results" id="publicacoes-results" role="status" aria-live="polite"></p>
+      <div class="publicacoes-grid" id="publicacoes-grid">
+        {% for post in publicacoes %}
+        {% assign post_id = post.id | slugify %}
+        {% assign categoria_slug = post.categoria | slugify %}
+        {% assign featured = false %}{% if post.id == destaque_id %}{% assign featured = true %}{% endif %}
+        <article class="post-card post-card--{{ categoria_slug }}{% if featured %} post-card--featured{% endif %}" id="{{ post_id }}" data-category="{{ post.categoria | escape }}" data-search="{{ post.titulo | escape }} {{ post.descricao | escape }} {{ post.categoria | escape }} {% if post.equipamento %}{{ post.equipamento.nome | escape }} {{ post.equipamento.fabricante | escape }} {{ post.equipamento.modelo | escape }}{% endif %}">
+          <div class="post-card__image-wrapper">
+            {% if post.imagens and post.imagens.size > 1 %}
+              {% if featured and post.imagens.size > 4 %}
+              <div class="post-mosaic" aria-label="Galeria de {{ post.titulo | escape }}">
+                {% for imagem in post.imagens limit: 4 %}
+                <a class="post-mosaic__tile" href="{{ imagem.src | relative_url }}" data-gallery="{{ post_id }}" aria-label="Ampliar imagem {{ forloop.index }} de {{ post.imagens.size }}: {{ imagem.alt | default: post.titulo | escape }}">{% include imagem-publicacao.html caminho=imagem.src alt=imagem.alt legenda=imagem.legenda foco=post.foco prioridade=forloop.first %}<span class="post-mosaic__caption">{{ imagem.legenda | default: imagem.alt | escape }}</span></a>
+                {% endfor %}
+              </div>
+              <details class="post-mosaic__more"><summary>Ver todas as {{ post.imagens.size }} imagens</summary>
+                <div class="post-mosaic post-mosaic--extra">
+                  {% for imagem in post.imagens offset: 4 %}
+                  <a class="post-mosaic__tile" href="{{ imagem.src | relative_url }}" data-gallery="{{ post_id }}" aria-label="Ampliar imagem {{ forloop.index | plus: 4 }} de {{ post.imagens.size }}: {{ imagem.alt | default: post.titulo | escape }}">{% include imagem-publicacao.html caminho=imagem.src alt=imagem.alt legenda=imagem.legenda foco=post.foco %}<span class="post-mosaic__caption">{{ imagem.legenda | default: imagem.alt | escape }}</span></a>
+                  {% endfor %}
                 </div>
-
-                <div class="post-card__content">
-                    <div class="post-card__meta">
-                        <span class="post-card__category">{{ post.categoria | escape }}</span>
-                        <time datetime="{{ post.data | escape }}">
-                            {% assign partes_data = post.data | split: "-" %}
-                            {% assign mes_numero = partes_data[1] | plus: 0 %}
-                            {% assign meses = "jan.,fev.,mar.,abr.,mai.,jun.,jul.,ago.,set.,out.,nov.,dez." | split: "," %}
-                            {{ partes_data[2] }} {{ meses[mes_numero | minus: 1] }} {{ partes_data[0] }}
-                        </time>
-                    </div>
-
-                    <h3 class="post-card__title">{{ post.titulo | escape }}</h3>
-
-                    <p class="post-card__summary">{{ post.descricao | escape }}</p>
-
-                    {% if post.link and post.link != "" %}
-                    <a
-                        href="{{ post.link | escape }}"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="post-card__link"
-                    >
-                        Ler publicação completa no LinkedIn →
-                    </a>
-                    {% endif %}
+              </details>
+              {% else %}
+              <div class="carrossel-container" id="carrossel-{{ post_id }}" aria-label="Galeria de {{ post.titulo | escape }}">
+                <div class="carrossel-slides">
+                  {% for imagem in post.imagens %}
+                  <div class="carrossel-slide{% if forloop.first %} active{% endif %}">{% include imagem-publicacao.html caminho=imagem.src alt=imagem.alt legenda=imagem.legenda foco=post.foco prioridade=forloop.first %}<p class="carrossel-legenda">{{ imagem.legenda | default: imagem.alt | escape }}</p></div>
+                  {% endfor %}
                 </div>
-            </article>
-            {% endfor %}
-
-        </div>
-
-        <!-- VER MAIS -->
-        <div class="publicacoes__actions">
-            <button
-                class="btn btn--primary"
-                id="btn-ver-mais"
-                aria-controls="publicacoes-grid"
-                type="button"
-            >
-                Ver mais
-            </button>
-        </div>
+                <span class="carrossel-contador" aria-live="polite">1 / {{ post.imagens.size }}</span>
+                <button type="button" class="carrossel-btn carrossel-btn-esquerda" aria-label="Imagem anterior">&#10094;</button>
+                <button type="button" class="carrossel-btn carrossel-btn-direita" aria-label="Próxima imagem">&#10095;</button>
+              </div>
+              <noscript><ul class="post-gallery-fallback">{% for imagem in post.imagens %}<li><a href="{{ imagem.src | relative_url }}">{{ imagem.legenda | default: imagem.alt | escape }}</a></li>{% endfor %}</ul></noscript>
+              {% endif %}
+            {% else %}
+              {% assign capa = post.imagem %}{% assign capa_alt = post.alt %}
+              {% if post.imagens and post.imagens.size == 1 %}{% assign capa = post.imagens.first.src %}{% assign capa_alt = post.imagens.first.alt %}{% endif %}
+              {% include imagem-publicacao.html caminho=capa alt=capa_alt foco=post.foco prioridade=forloop.first classe='post-card__image' %}
+            {% endif %}
+            <time class="post-card__date-badge" datetime="{{ post.data | escape }}">{{ post.data | date: '%d/%m/%Y' }}</time>
+          </div>
+          <div class="post-card__content">
+            <div class="post-card__meta"><span class="post-card__category">{{ post.categoria | escape }}</span>{% if featured %}<span class="post-card__featured-label">Em destaque</span>{% endif %}</div>
+            <h3 class="post-card__title"><a href="#{{ post_id }}" aria-label="Link direto: {{ post.titulo | escape }}">{{ post.titulo | escape }}</a></h3>
+            {% if post.area or post.equipamento %}
+            <dl class="post-card__details">
+              {% if post.area %}<div><dt>Área</dt><dd>{{ post.area | escape }}</dd></div>{% endif %}
+              {% if post.equipamento.nome %}<div><dt>Equipamento</dt><dd>{{ post.equipamento.nome | escape }}{% if post.equipamento.modelo %} · {{ post.equipamento.modelo | escape }}{% endif %}</dd></div>{% endif %}
+              {% if post.equipamento.fabricante %}<div><dt>Fabricante</dt><dd>{{ post.equipamento.fabricante | escape }}</dd></div>{% endif %}
+              {% if post.equipamento.local %}<div><dt>Local</dt><dd>{{ post.equipamento.local | escape }}</dd></div>{% endif %}
+            </dl>{% endif %}
+            <p class="post-card__summary" id="resumo-{{ post_id }}">{{ post.descricao | escape }}</p>
+            <button type="button" class="post-card__read-more" aria-controls="resumo-{{ post_id }}" aria-expanded="false" hidden>Ler mais</button>
+            {% if post.link and post.link != '' %}<a href="{{ post.link | escape }}" target="_blank" rel="noopener noreferrer" class="post-card__link" aria-label="Ler publicação no LinkedIn: {{ post.titulo | escape }}">Ler no LinkedIn <span aria-hidden="true">↗</span></a>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="publicacoes-empty" id="publicacoes-empty" hidden>Nenhuma publicação encontrada. Tente outra palavra ou categoria.</p>
+      <div class="publicacoes__actions"><button class="btn btn--primary" id="btn-ver-mais" aria-controls="publicacoes-grid" type="button" hidden>Ver mais</button></div>
     </div>
-</section>
+  </section>
+</div>
