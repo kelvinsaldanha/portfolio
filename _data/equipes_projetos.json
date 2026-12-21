@@ -1,0 +1,123 @@
+{
+  "pessoas": {
+    "carlos": {
+      "name": "Carlos Eduardo Ferreira da Silva",
+      "initials": "CF",
+      "photo": "https://kelvinsaldanha.github.io/Eye-tracker-CKK/assets/images/team/carlos.jpg",
+      "email": "carloseduardoferreira3108@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/carlos-eduardo-ferreira-9695983b9/"
+    },
+    "kauan": {
+      "name": "Kauan Kerlon Costa de Jesus",
+      "initials": "KJ",
+      "photo": "https://kelvinsaldanha.github.io/Eye-tracker-CKK/assets/images/team/kauan.jpg",
+      "email": "kauankerloncostadejesus@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/kauan-kerlon-costa-de-jesus-64b0963ba/"
+    },
+    "kelvin": {
+      "name": "Kelvin Saldanha Mateus",
+      "initials": "KM",
+      "photo": "https://kelvinsaldanha.github.io/Eye-tracker-CKK/assets/images/team/kelvin.jpg",
+      "email": "kelvinsaldanhaa@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/kelvin-saldanha-mateus/",
+      "github": "https://github.com/kelvinsaldanha"
+    },
+    "alexandre": {
+      "name": "Prof. Alexandre Rodrigues Farias",
+      "initials": "AF",
+      "photo": "https://kelvinsaldanha.github.io/Eye-tracker-CKK/assets/images/team/alexandre.jpg",
+      "email": "alexandrefarias@cefetmg.br",
+      "linkedin": "https://www.linkedin.com/in/alexandre-rodrigues-farias-861930b5/"
+    },
+    "talita": {
+      "name": "Prof.ª Tálita Saemi Payossim Sono",
+      "initials": "TS",
+      "photo": "https://kelvinsaldanha.github.io/Eye-tracker-CKK/assets/images/team/talita.png",
+      "email": "talitasono@cefetmg.br"
+    },
+    "julia": {
+      "name": "Júlia Lima Gróia Fernandes",
+      "initials": "JF",
+      "photo": "/images/projects/guia-respiracao/julia-lima-groia-fernandes.webp",
+      "email": "juligroia@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/j%C3%BAlia-lima-gr%C3%B3ia-fernandes-1328383b9/"
+    },
+    "laura": {
+      "name": "Laura Battaglia Neves",
+      "initials": "LN",
+      "photo": "/images/projects/guia-respiracao/laura-battaglia-neves.webp",
+      "email": "laura.battaglia.neves@gmail.com",
+      "linkedin": "https://www.linkedin.com/in/laura-battaglia-neves-a977753b9/"
+    }
+  },
+  "projetos": {
+    "eye_tracker": [
+      {
+        "pessoa": "carlos",
+        "role": "Desenvolvedor",
+        "detail": "Testes e documentação"
+      },
+      {
+        "pessoa": "kauan",
+        "role": "Desenvolvedor",
+        "detail": "Pesquisa em IA, testes e documentação"
+      },
+      {
+        "pessoa": "kelvin",
+        "role": "Desenvolvedor de software e do site",
+        "detail": "Pesquisa bibliográfica, IA, arquitetura, documentação, testes e integração"
+      },
+      {
+        "pessoa": "alexandre",
+        "role": "Orientador",
+        "detail": "Doutor em Engenharia Elétrica. Instrumentação biomédica, eletrônica e processamento de sinais."
+      },
+      {
+        "pessoa": "talita",
+        "role": "Coorientadora",
+        "detail": "Doutora em Engenharia Mecânica (Bioengenharia). Sistemas embarcados e tecnologias assistivas."
+      }
+    ],
+    "guia_respiracao": [
+      {
+        "pessoa": "julia",
+        "role": "Integrante"
+      },
+      {
+        "pessoa": "kauan",
+        "role": "Integrante"
+      },
+      {
+        "pessoa": "kelvin",
+        "role": "Integrante"
+      },
+      {
+        "pessoa": "laura",
+        "role": "Integrante"
+      }
+    ],
+    "monitor": [
+      {
+        "pessoa": "carlos",
+        "role": "Integrante e desenvolvedor"
+      },
+      {
+        "pessoa": "kauan",
+        "role": "Integrante e desenvolvedor"
+      },
+      {
+        "pessoa": "kelvin",
+        "role": "Integrante",
+        "detail": "Desenvolvimento de software e integração do sistema"
+      },
+      {
+        "pessoa": "alexandre",
+        "role": "Orientador"
+      },
+      {
+        "pessoa": "talita",
+        "role": "Coorientadora"
+      }
+    ]
+  }
+}

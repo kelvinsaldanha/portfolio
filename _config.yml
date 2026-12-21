@@ -1,13 +1,7 @@
-# ================================================================
-# IDENTIDADE DO SITE
-# ================================================================
-
 title: "Kelvin Saldanha | Portfólio"
-
 description: >-
-  Portfólio de Kelvin Saldanha, estudante de Equipamentos Biomédicos no
-  CEFET-MG, com projetos em tecnologia, engenharia, instrumentação biomédica,
-  eletrônica e programação.
+  Portfólio de Kelvin Saldanha, com projetos em equipamentos biomédicos,
+  instrumentação, eletrônica e software no CEFET-MG.
 
 author:
   name: "Kelvin Saldanha"
@@ -15,103 +9,27 @@ author:
   github: "kelvinsaldanha"
   linkedin: "kelvin-saldanha-mateus"
 
-lang: "pt-BR"
-
-
-# ================================================================
-# URL DO SITE
-# ================================================================
-
+lang: pt-BR
 url: "https://kelvinsaldanha.github.io"
 baseurl: "/portfolio"
-
-
-# ================================================================
-# MARKDOWN / JEKYLL
-# ================================================================
-
 markdown: kramdown
-
-
-# ================================================================
-# PLUGINS
-# ================================================================
-
-plugins:
-  - jekyll-seo-tag
-  - jekyll-feed
-  - jekyll-sitemap
-
-
-# ================================================================
-# PERMALINKS
-# ================================================================
-
 permalink: /:title/
 
-
-# ================================================================
-# VALORES PADRÃO DAS PÁGINAS
-# ================================================================
+plugins:
+  - jekyll-sitemap
 
 defaults:
   - scope:
       path: ""
     values:
-      layout: "default"
-      author: "Kelvin Saldanha"
-      lang: "pt-BR"
-
-
-# ================================================================
-# FEED
-# ================================================================
-
-feed:
-  path: "feed.xml"
-  limit: 10
-  categories: false
-  tags: false
-
-
-# ================================================================
-# SASS / CSS
-# ================================================================
-
-sass:
-  style: compressed
-
-
-# ================================================================
-# ARQUIVOS EXCLUÍDOS DA BUILD
-# ================================================================
+      layout: default
 
 exclude:
-  - .git/
-  - .github/
-  - .jekyll-cache/
-  - .vscode/
+  - tools
   - Gemfile
   - Gemfile.lock
-  - node_modules/
   - README.md
   - LICENSE
-  - CNAME
+  - vendor
+  - node_modules
   - "*.log"
-  - "*.sh"
-  - "*.bat"
-
-
-# ================================================================
-# ARQUIVOS QUE DEVEM SER PRESERVADOS
-# ================================================================
-
-keep_files:
-  - robots.txt
-
-
-# ================================================================
-# AMBIENTE
-# ================================================================
-
-production: true

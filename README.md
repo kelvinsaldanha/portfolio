@@ -41,121 +41,51 @@ Bem-vindo ao repositório do meu portfólio pessoal! Este site foi desenvolvido 
 
 ---
 
-## 📁 Estrutura do Projeto
+## Estrutura
 
-A organização dos arquivos foi pensada para ser **modular**, **fácil de navegar** e **escalável**:
+- **Páginas HTML** na raiz, com endereços gerados pelo Jekyll.
+- **`_layouts/` e `_includes/`** guardam o layout, a navegação e o rodapé.
+- **`_data/`** contém publicações, conquistas e certificados.
+- **`images/`** contém fotos, ilustrações, currículo e certificados já disponíveis.
+- **`style.css`, `project.css` e `script.js`** guardam a apresentação e as interações compartilhadas.
+- **`tools/`** guarda o editor de publicações e as verificações locais. A pasta é excluída da saída publicada.
 
-```text
-/
-├── _data/                 # Dados estruturados (ex: conquistas.yml)
-│   └── conquistas.yml     # Lista de medalhas e reconhecimentos
-├── _includes/             # Partials reutilizáveis (Jekyll)
-│   ├── footer.html        # Rodapé do site
-│   └── navbar.html        # Navegação principal
-├── _layouts/              # Layouts base (Jekyll)
-│   └── default.html       # Layout padrão com head, header e footer
-├── images/                # Ativos visuais organizados por categoria
-│   ├── profile/           # Fotos de perfil
-│   ├── projects/          # Imagens dos projetos
-│   ├── posts/             # Imagens das publicações
-│   └── conquistas/        # Imagens das medalhas/certificados
-├── index.html             # Página inicial (Home)
-├── sobre.html             # Sobre o autor (formação, experiências, interesses)
-├── projetos.html          # Galeria de projetos
-├── habilidades.html       # Habilidades técnicas
-├── publicacoes.html       # Artigos e posts
-├── conquistas.html        # Prêmios e reconhecimentos
-├── contato.html           # Canais de comunicação
-├── 404.html               # Página de erro personalizada
-├── este-portfolio.html    # Detalhes sobre o desenvolvimento deste site
-├── eye-tracker.html       # Projeto Eye Tracker CK²
-├── monitor-multiparametrico.html  # Projeto Monitor Multiparamétrico
-├── guia-respiracao.html   # Projeto Guia de Respiração
-├── style.css              # Estilização global e responsividade
-├── script.js              # Lógica, animações e configurações
-├── sitemap.xml            # Mapa do site para SEO
-├── robots.txt             # Instruções para rastreadores
-├── _config.yml            # Configuração do Jekyll
-├── Gemfile                # Dependências Ruby
-├── Gemfile.lock           # Versões travadas das dependências
-└── README.md              # Documentação do projeto
+## Prévia local
+
+Use Ruby 3.2 ou mais recente e Bundler 4.0.19, conforme o lockfile. A prévia deste projeto foi testada com Ruby 4. No Windows, use RubyInstaller com Devkit. Se houver mais de uma instalação de Ruby, confirme com `ruby --version` e `bundle --version` antes de instalar as dependências. Caso o PowerShell selecione Ruby 3.1, invoque o Ruby compatível e o script `bundle` da mesma instalação por seus caminhos completos.
+
+```sh
+bundle install
+bundle exec jekyll build --strict_front_matter
+bundle exec jekyll serve --host 127.0.0.1 --port 4000
 ```
 
-🛠️ Como Customizar
-O projeto foi construído para que alterações de dados básicos não exijam conhecimento profundo de código. Siga os passos abaixo:
+Abra [a prévia local](http://127.0.0.1:4000/portfolio/). O caminho `/portfolio/` vem de `baseurl` no `_config.yml`. O GitHub Pages usa o build gerenciado e suas próprias versões de dependências. O lockfile local foi resolvido para Windows. Se for desenvolver no Linux, rode `bundle lock --add-platform x86_64-linux` com acesso ao RubyGems antes do build. Mantenha os templates compatíveis com Jekyll 3.x e Liquid 4.
 
-1. Configurações Globais
-No início do arquivo script.js, existe um objeto SITE_CONFIG. Altere-o para atualizar seu nome, links sociais e ano atual em todo o site automaticamente.
+## Verificações
 
-javascript
-const SITE_CONFIG = {
-    name: "Kelvin Saldanha Mateus",
-    github: "https://github.com/Kelvinsaldanha",
-    linkedin: "https://www.linkedin.com/in/kelvin-saldanha-mateus/",
-    email: "kelvinsaldanhaa@gmail.com",
-    currentYear: 2026
-};
-2. Cores e Identidade Visual
-As cores do site (ambos os temas) podem ser alteradas no topo do arquivo style.css, dentro da seção :root e [data-theme="light"].
+```sh
+python tools/verify_site.py _site
+node --check script.js
+```
 
-css
-:root {
-    --color-background: #0a0e1a;  /* Fundo escuro */
-    --color-surface: #111827;     /* Superfícies (cards) */
-    --color-text: #f1f5f9;        /* Texto principal */
-    /* ... */
-}
-3. Conteúdo (Textos e Imagens)
-Textos: Devem ser editados diretamente nos arquivos .html correspondentes.
+Para a suíte de navegador, disponibilize Playwright no ambiente Node e mantenha a prévia em execução. O teste usa Chromium e aceita `PORTFOLIO_URL` e `CHROMIUM_PATH` para apontar a outro endereço local ou a uma instalação existente do navegador. Em ambientes que bloqueiam loopback, defina `PORTFOLIO_BUILD_DIR` como o caminho de `_site` para testar a mesma saída no Chromium com interceptação local de recursos.
 
-Fotos: Para trocar a foto de perfil, basta substituir o arquivo em images/profile/ ou alterar o caminho no HTML.
+```sh
+node tools/browser-checks.cjs
+```
 
-Novos Projetos/Publicações: Basta copiar um bloco existente de <article> (ex: projeto-card ou post-card), colar abaixo e atualizar as informações de imagem e texto.
+## Editar conteúdo
 
-4. Dados Estruturados (Conquistas)
-As medalhas e conquistas são gerenciadas no arquivo _data/conquistas.yml. Para adicionar uma nova:
+- Cadastre os cards em `_data/projetos.json`. A Home mostra os registros com `featured: true`. Use `status` apenas quando houver um estado a exibir. Atualize a capa e a legenda no mesmo registro.
+- Use `_data/conquistas.yml` para medalhas. Preserve identificadores únicos e uma das classes `diamante`, `ouro`, `prata`, `bronze` ou `honra`. O site ordena os anos e classificações. Em empates, mantém a ordem de cadastro.
+- Use `_data/certificados.yml` para associar miniatura, imagem de leitura e PDF ao ID da conquista. O visualizador abre a imagem e oferece um comando de download separado.
+- Edite pessoas e vínculos em `_data/equipes_projetos.json`. Nome, retrato e canais de contato ficam no cadastro da pessoa. Função e contribuição ficam na participação. Inclua somente retratos e contatos cuja divulgação tenha sido autorizada.
+- Atualize `_data/publicacoes.json` para editar a lista de Publicações. A Home exibe uma seleção editorial própria de publicações. Quando houver uma miniatura otimizada, registre-a em `_data/publicacoes_midia.json` usando o caminho da foto original como chave. A ampliação usa o original. Sem miniatura cadastrada, o card usa a foto original.
 
-yaml
-- title: "OIMSF — Diamante Nacional"
-  year: 2026
-  type: "diamante"    # opções: ouro, prata, bronze, diamante, honra
-  description: "Olimpíada Internacional de Matemática Sem Fronteiras"
-  image: "oimsf-diamante-nacional-2026.jpeg"
-📦 Implantação (Deployment)
-O site é 100% estático e pode ser hospedado gratuitamente no GitHub Pages:
+Para usar o editor de publicações, inclua temporariamente `tools/admin-publicacoes.html` no build local e abra `/portfolio/admin-publicacoes/`. Exporte o JSON e revise as alterações em `_data/publicacoes.json`. Restaure a exclusão antes de publicar.
 
-Opção A: Repositório seu-usuario.github.io
-Crie um repositório chamado seu-usuario.github.io.
+### Mídia pendente
 
-Suba todos os arquivos da pasta raiz para o repositório.
-
-O site estará disponível automaticamente no endereço https://seu-usuario.github.io.
-
-Opção B: Repositório com subpasta (ex: /portfolio)
-Crie um repositório chamado portfolio.
-
-Suba os arquivos para o repositório.
-
-No GitHub, vá em Settings > Pages e selecione a branch main e a pasta raiz.
-
-O site ficará disponível em https://seu-usuario.github.io/portfolio.
-
-Dica: Se você usar Jekyll localmente, execute bundle install e bundle exec jekyll serve para testar antes de publicar.
-
-🤝 Contribuição
-Contribuições são bem-vindas! Se você encontrar um bug, tiver uma sugestão de melhoria ou quiser adicionar uma nova funcionalidade, sinta-se à vontade para abrir uma issue ou enviar um pull request.
-
-Antes de contribuir, verifique se:
-
-O código segue o estilo existente (indentação, comentários, etc.).
-
-As mudanças não quebram a funcionalidade existente.
-
-A documentação foi atualizada quando necessário.
-
-📄 Licença
-Este projeto está sob a licença MIT. Veja o arquivo LICENSE para mais detalhes.
-
-Autor: Kelvin Saldanha Mateus
-Status do Projeto: Ativo/Atualizado
-Última atualização: 2026
+- Eye Tracker CKK: a página incorpora o vídeo hospedado no site oficial do projeto. A foto da apresentação e a captura do site ainda aguardam os arquivos originais.
+- Conquistas: as fotos das medalhas aguardam os originais. Os cartões de texto e os PDFs de certificados permanecem disponíveis.

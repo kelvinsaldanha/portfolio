@@ -1,6 +1,71 @@
 [
   {
+    "id": "pratica-bisturi-eletrocirurgico-deltronix",
+    "home": true,
+    "titulo": "Bisturi eletrocirúrgico: modos de operação e formas de onda",
+    "data": "2026-12-19",
+    "categoria": "Aula prática",
+    "area": "Instrumentação Biomédica",
+    "equipamento": {
+      "nome": "Bisturi eletrocirúrgico",
+      "fabricante": "Deltronix",
+      "local": "CEFET-MG"
+    },
+    "descricao": "Na disciplina de Instrumentação Biomédica, operei um bisturi eletrocirúrgico Deltronix em testes com língua bovina. Comparei Corte Puro, Coagulação e Blend 1, 2 e 3, diferentes eletrodos ativos e os efeitos observados no tecido. Também analisei as formas de onda no osciloscópio e a função da placa de retorno no uso monopolar. Um registro da prática e da importância dos testes de desempenho e segurança elétrica.",
+    "imagem": "/images/posts/pratica-bisturi-deltronix-2026.jpg",
+    "alt": "Kelvin operando o bisturi eletrocirúrgico durante prática com tecido de teste no CEFET-MG",
+    "link": "https://lnkd.in/p/dnBqNCDj"
+  },
+  {
+    "id": "mouse-ocular-meta-2026",
+    "home": true,
+    "titulo": "Mouse Ocular conquista o 1º lugar na 35ª META do CEFET-MG",
+    "data": "2026-11-04",
+    "categoria": "Projeto",
+    "area": "Tecnologia assistiva",
+    "descricao": "Com Kauan Kerlon Costa de Jesus e Carlos Eduardo Ferreira da Silva, desenvolvi o Mouse Ocular para controlar o computador com o olhar e gestos faciais usando uma webcam comum. O software em Python usa OpenCV e MediaPipe para estimar a direção do olhar e oferece comandos por piscadas, sobrancelhas e sorriso, além de ajustes de cursor e webcam. O projeto recebeu o 1º lugar na Categoria 4 — Ciências Humanas, Sociais, Biológicas e da Saúde — da 35ª META do CEFET-MG, em 2026.",
+    "imagem": "/images/posts/mouse-ocular-meta-2026-equipe.webp",
+    "alt": "Equipe do Mouse Ocular diante do pôster e da demonstração do projeto na 35ª META",
+    "link": "https://lnkd.in/p/d-J8eaQc",
+    "imagens": [
+      {
+        "src": "/images/posts/mouse-ocular-meta-2026-equipe.webp",
+        "alt": "Três integrantes do Mouse Ocular diante do pôster e de um monitor de demonstração na 35ª META",
+        "legenda": "Equipe e demonstração do Mouse Ocular na 35ª META do CEFET-MG."
+      },
+      {
+        "src": "/images/posts/mouse-ocular-meta-2026-premiacao.webp",
+        "alt": "Três integrantes da equipe do Mouse Ocular exibindo as medalhas de primeiro lugar",
+        "legenda": "Equipe com as medalhas de 1º lugar na Categoria 4."
+      },
+      {
+        "src": "/images/posts/mouse-ocular-site.webp",
+        "alt": "Captura da página inicial do site Mouse Ocular com ilustração de um olho",
+        "legenda": "Página do projeto com a demonstração e informações do Mouse Ocular."
+      }
+    ]
+  },
+  {
+    "id": "criacao-portfolio-digital",
+    "titulo": "Criando meu portfólio digital com Jekyll e GitHub Pages",
+    "data": "2026-09-22",
+    "categoria": "Projeto",
+    "area": "Desenvolvimento Web",
+    "descricao": "Reuni projetos, experiências, habilidades, publicações e conquistas em um portfólio digital. A construção do site também foi uma oportunidade de aprender HTML5, CSS3, JavaScript, Jekyll e GitHub Pages. O projeto segue em aperfeiçoamento para acompanhar minha evolução e melhorar a experiência em dispositivos móveis.",
+    "imagem": "/images/posts/portfolio-digital-2026.webp",
+    "alt": "Captura da página inicial do portfólio de Kelvin Saldanha, com apresentação, foto e links",
+    "link": "https://lnkd.in/p/d-btbcJ9"
+  },
+  {
     "id": "ventilador-pulmonar-vi-c19",
+    "home": true,
+    "area": "Suporte à Vida",
+    "equipamento": {
+      "nome": "Ventilador pulmonar",
+      "fabricante": "Inspirar Health Tech",
+      "modelo": "VI-C19",
+      "local": "Laboratório de Instrumentação Biomédica do CEFET-MG"
+    },
     "titulo": "Ventilador pulmonar VI-C19: da teoria à prática com equipamento hospitalar",
     "data": "2026-09-04",
     "categoria": "Aula prática",
@@ -11,6 +76,12 @@
   },
   {
     "id": "ultrassonografia-claris-1200",
+    "area": "Diagnóstico por Imagem",
+    "equipamento": {
+      "nome": "Ultrassom",
+      "fabricante": "Alfamed",
+      "modelo": "Claris 1200"
+    },
     "titulo": "Estudei ultrassonografia com o Claris 1200, da Alfamed",
     "data": "2026-08-28",
     "categoria": "Aula prática",
@@ -21,6 +92,7 @@
   },
   {
     "id": "visita-tecnica-hospital-risoleta-neves",
+    "destaque": true,
     "titulo": "Visita técnica ao Hospital Risoleta Tolentino Neves: equipamentos, setores e atuação profissional",
     "data": "2026-08-27",
     "categoria": "Visita técnica",
@@ -32,7 +104,7 @@
       {
         "src": "/images/posts/Risoleta_Neves/kelvin-saldanha-mateus-na-visita-ao-hospital-risoleta-neves.jpg",
         "alt": "Kelvin Saldanha na entrada do Hospital Risoleta Tolentino Neves",
-        "legenda": "Eu e minhas e colegas durante a visita ao Hospital Risoleta Neves"
+        "legenda": "Kelvin na entrada do Hospital Risoleta Tolentino Neves"
       },
       {
         "src": "/images/posts/Risoleta_Neves/sala-com-equipamentos.jpg",

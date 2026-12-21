@@ -1,8 +1,11 @@
 ---
 layout: default
 title: "Mouse Ocular · Eye Tracker CK² | Kelvin Saldanha Mateus"
-description: "Mouse Ocular (Eye Tracker CK²) — 1º lugar na 35ª META do CEFET-MG. Tecnologia assistiva que controla o computador com o olhar e gestos faciais, usando apenas uma webcam, visão computacional e Python."
+description: "Mouse Ocular (Eye Tracker CK²) — 1º lugar na Categoria 4 da 35ª META do CEFET-MG. Tecnologia assistiva que controla o computador com o olhar e gestos faciais, usando apenas uma webcam, visão computacional e Python."
 permalink: /eye-tracker/
+image: /images/projects/eye-tracker-equipe.jpg
+nav_section: projetos
+project_styles: true
 ---
 
 <!-- ============================================================
@@ -55,49 +58,6 @@ permalink: /eye-tracker/
    PÁGINA DE PROJETO DETALHADO
    ============================================================ */
 
-.projeto-detalhe {
-    max-width: 860px;
-    margin: 0 auto;
-}
-
-.projeto-detalhe__voltar {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    transition: color var(--transition);
-}
-
-.projeto-detalhe__voltar:hover {
-    color: var(--color-primary);
-}
-
-.projeto-detalhe__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
-}
-
-.projeto-detalhe__badge {
-    display: inline-block;
-    padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    border: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    background: var(--color-surface);
-}
-
-.projeto-detalhe__badge--status {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-}
 
 .projeto-detalhe__badge--premio {
     border-color: var(--color-primary);
@@ -112,36 +72,11 @@ permalink: /eye-tracker/
     line-height: 1.7;
 }
 
-.projeto-detalhe__integrantes strong {
-    color: var(--color-text);
-}
 
 .projeto-secao {
     margin-bottom: 3rem;
 }
 
-.projeto-secao__titulo {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--color-text);
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--color-border);
-}
-
-.projeto-secao__subtitulo {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin: 1.75rem 0 0.75rem;
-}
-
-.projeto-secao p {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: var(--color-text-muted);
-    margin-bottom: 1rem;
-}
 
 .projeto-secao ul {
     margin: 0 0 1rem 1.25rem;
@@ -212,9 +147,6 @@ permalink: /eye-tracker/
     color: var(--color-text-muted);
 }
 
-.nota-box strong {
-    color: var(--color-text);
-}
 
 /* ---------- Espaços de mídia (fotos, print e vídeo) ---------- */
 
@@ -340,34 +272,6 @@ permalink: /eye-tracker/
     padding: 0;
 }
 
-.referencias-lista li {
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--color-border);
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-    line-height: 1.6;
-}
-
-.referencias-lista li:last-child {
-    border-bottom: none;
-}
-
-.referencias-lista a {
-    color: var(--color-primary);
-    text-decoration: none;
-    word-break: break-word;
-}
-
-.referencias-lista a:hover {
-    text-decoration: underline;
-}
-
-.projeto-detalhe__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1rem;
-}
 
 </style>
 
@@ -388,7 +292,7 @@ permalink: /eye-tracker/
     </h1>
 
     <p class="hero__subtitle">
-        Controle do computador com o olhar e gestos faciais, usando apenas uma webcam comum. Projeto vencedor do 1º lugar na 35ª META do CEFET-MG.
+        Controle do computador com o olhar e gestos faciais, usando apenas uma webcam comum. Projeto premiado com o 1º lugar na Categoria 4 da 35ª META do CEFET-MG.
     </p>
 
 </div>
@@ -410,7 +314,7 @@ permalink: /eye-tracker/
 <div class="projeto-detalhe__meta">
 
     <span class="projeto-detalhe__badge projeto-detalhe__badge--premio">
-        🥇 1º lugar — 35ª META CEFET-MG
+        🥇 1º lugar na Categoria 4 — 35ª META do CEFET-MG
     </span>
 
     <span class="projeto-detalhe__badge projeto-detalhe__badge--status">
@@ -444,22 +348,17 @@ permalink: /eye-tracker/
 
     <div class="midia__slot">
 
-        <div class="midia__placeholder">
-            <strong>Foto do trio com a medalha</strong>
-            Carlos, Kauan e Kelvin com a medalha do 1º lugar, com a logo do CEFET-MG ao fundo.
-        </div>
+
 
         <img
-            src="{{ '/images/projects/eye-tracker-trio-medalha.jpg' | relative_url }}"
+            data-zoom-image src="{{ '/images/projects/eye-tracker-equipe.jpg' | relative_url }}"
             alt="Carlos Eduardo, Kauan Kerlon e Kelvin Saldanha com a medalha de 1º lugar na 35ª META, com a logo do CEFET-MG ao fundo"
-            loading="eager"
-            onerror="this.style.display='none'"
-        >
+            loading="eager" width="1448" height="1086">
 
     </div>
 
     <figcaption>
-        A equipe CK² (Carlos, Kauan e Kelvin) com a medalha de 1º lugar na 35ª META do CEFET-MG, em 2026.
+        A equipe CK² (Carlos, Kauan e Kelvin) com a medalha de 1º lugar na Categoria 4 da 35ª META do CEFET-MG, em 2026.
     </figcaption>
 
 </figure>
@@ -494,6 +393,12 @@ permalink: /eye-tracker/
      INTRODUÇÃO
      ======================================================== -->
 
+<p class="projeto-resumo">O Mouse Ocular usa uma webcam para converter o olhar e gestos faciais em comandos. Kelvin participou do desenvolvimento do software e do site. O projeto foi finalizado em 2026.</p><nav class="projeto-indice" aria-label="Neste projeto"><ul>
+    <li><a href="#demonstracao">Demonstração</a></li>
+    <li><a href="#aplicativo-ckk">Aplicativo e gestos</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+</ul></nav>
 <div class="projeto-secao">
 
     <h2 class="projeto-secao__titulo">
@@ -525,7 +430,7 @@ permalink: /eye-tracker/
 <div class="projeto-secao">
 
     <h2 class="projeto-secao__titulo">
-        🥇 Reconhecimento: 1º lugar na 35ª META
+        Reconhecimento na 35ª META do CEFET-MG
     </h2>
 
     <p>
@@ -533,29 +438,7 @@ permalink: /eye-tracker/
     </p>
 
     <!-- FOTO 2: dia da apresentação -->
-    <figure class="midia">
 
-        <div class="midia__slot">
-
-            <div class="midia__placeholder">
-                <strong>Foto do dia da apresentação</strong>
-                Equipe apresentando o Mouse Ocular na 35ª META.
-            </div>
-
-            <img
-                src="{{ '/images/projects/eye-tracker-apresentacao-meta.jpg' | relative_url }}"
-                alt="Equipe apresentando o Mouse Ocular na 35ª META do CEFET-MG"
-                loading="lazy"
-                onerror="this.style.display='none'"
-            >
-
-        </div>
-
-        <figcaption>
-            Apresentação do Mouse Ocular na 35ª META do CEFET-MG.
-        </figcaption>
-
-    </figure>
 
 </div>
 
@@ -565,7 +448,7 @@ permalink: /eye-tracker/
 
 <div class="projeto-secao">
 
-    <h2 class="projeto-secao__titulo">
+    <h2 class="projeto-secao__titulo" id="demonstracao">
         Demonstração em vídeo
     </h2>
 
@@ -573,39 +456,52 @@ permalink: /eye-tracker/
         Veja o Mouse Ocular em uso: a webcam capta o rosto, o programa estima a direção do olhar para mover o cursor, e as piscadas e expressões viram cliques, arrasto, rolagem e menu.
     </p>
 
-    <!-- VÍDEO DEMONSTRATIVO -->
-    <figure class="midia">
-
-        <div class="midia__slot">
-
-            <div class="midia__placeholder">
-                <strong>Vídeo demonstrativo</strong>
-                Demonstração do Mouse Ocular em funcionamento.
-            </div>
-
-            <video
-                controls
-                preload="metadata"
-                playsinline
-                poster="{{ '/images/projects/eye-tracker-video-poster.jpg' | relative_url }}"
-            >
-                <source
-                    src="{{ '/videos/eye-tracker-demo.mp4' | relative_url }}"
-                    type="video/mp4"
-                    onerror="this.parentElement.style.display='none'"
-                >
-                Seu navegador não suporta a reprodução de vídeo.
-            </video>
-
-        </div>
-
-        <figcaption>
-            Demonstração do Mouse Ocular controlando o computador com o olhar e gestos faciais.
-        </figcaption>
-
+    <figure class="projeto-video">
+        <video controls playsinline preload="none" poster="{{ '/images/projects/eye-tracker-equipe-800.webp' | relative_url }}" aria-label="Demonstração do Mouse Ocular" aria-describedby="demo-descricao">
+            <source src="https://kelvinsaldanha.github.io/Eye-tracker-CKK/assets/videos/demonstracao.mp4" type="video/mp4">
+        </video>
+        <figcaption id="demo-descricao">Demonstração do aplicativo de controle do computador pelo olhar e por gestos faciais. A capa mostra a equipe na META. <a href="https://kelvinsaldanha.github.io/Eye-tracker-CKK/assets/videos/demonstracao.mp4">Abrir o MP4 diretamente</a> · <a href="https://kelvinsaldanha.github.io/Eye-tracker-CKK/#video">Ver no site do projeto</a></figcaption>
     </figure>
 
+
 </div>
+
+<section class="projeto-secao" id="aplicativo-ckk" aria-labelledby="aplicativo-ckk-titulo">
+    <h2 class="projeto-secao__titulo" id="aplicativo-ckk-titulo">O que mudou no aplicativo</h2>
+    <p>Projeto acadêmico finalizado em 2026. A versão 0.1.2 para Windows documenta os recursos abaixo.</p>
+    <dl class="projeto-recursos">
+        <div><dt>Início pelo hub</dt><dd>A webcam só é acionada depois que a pessoa pressiona o botão de início.</dd></div>
+        <div><dt>Menu flutuante</dt><dd>Páginas e submenus concentram os comandos enquanto o menu está aberto.</dd></div>
+        <div><dt>Perfis pessoais</dt><dd>Cada pessoa pode criar e salvar ajustes. O perfil Pré-determinado fica protegido.</dd></div>
+        <div><dt>Exclusão com confirmação</dt><dd>A exclusão de um perfil pessoal pede confirmação e gera uma cópia de segurança.</dd></div>
+        <div><dt>Recentralização</dt><dd>O centro do cursor pode ser reajustado pelo menu olhando para a posição desejada.</dd></div>
+        <div><dt>Calibração da sobrancelha</dt><dd>O aplicativo permite ajustar a detecção do gesto pelo menu.</dd></div>
+        <div><dt>Métricas no aplicativo</dt><dd>É possível exibir FPS, tempo por quadro e estado dos gestos.</dd></div>
+        <div><dt>Instalação em Windows de 64 bits</dt><dd>A equipe empacotou o MediaPipe no instalador da versão 0.1.2.</dd></div>
+    </dl>
+    <p><a class="btn btn--secondary" href="https://kelvinsaldanha.github.io/Eye-tracker-CKK/#download">Ver versão e instalação</a></p>
+    <details class="projeto-gestos">
+        <summary>Consultar os 12 gestos e controles</summary>
+        {% assign contextos = site.data.eye_tracker_gestos | group_by: 'contexto' %}
+        {% for grupo in contextos %}
+        <table>
+            <caption>{{ grupo.name | escape }}</caption>
+            <thead><tr><th scope="col">Gesto</th><th scope="col">Ação</th></tr></thead>
+            <tbody>
+                {% for item in grupo.items %}
+                <tr><th scope="row">{{ item.gesto | escape }}</th><td>{{ item.acao | escape }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endfor %}
+    </details>
+    <details class="projeto-gestos">
+        <summary>Limitações e evoluções possíveis</summary>
+        <p>As verificações de software estão na seção <a href="#resultados">Resultados</a>. A precisão do olhar e a usabilidade exigem avaliações próprias.</p>
+        <p>Iluminação, câmera e posição do rosto influenciam o rastreamento. A equipe planeja otimizar a abertura da webcam, traduzir o instalador e ampliar os testes de usabilidade.</p>
+    </details>
+    <p><a href="https://kelvinsaldanha.github.io/Eye-tracker-CKK/">Site oficial do projeto</a> · <a href="https://github.com/kelvinsaldanha/Eye-tracker-CKK">Repositório e documentação</a></p>
+</section>
 
 <!-- ========================================================
      TRAJETÓRIA
@@ -834,31 +730,11 @@ permalink: /eye-tracker/
     </p>
 
     <!-- PRINT DO SITE -->
-    <figure class="midia">
 
-        <div class="midia__slot">
 
-            <div class="midia__placeholder">
-                <strong>Print do site do projeto</strong>
-                Captura de tela de kelvinsaldanha.github.io/Eye-tracker-CKK
-            </div>
+    {% include equipe-projeto.html titulo="Equipe e orientação" pessoas=site.data.equipes_projetos.projetos.eye_tracker %}
 
-            <img
-                src="{{ '/images/projects/eye-tracker-site-print.png' | relative_url }}"
-                alt="Captura de tela do site oficial do Mouse Ocular, Eye Tracker CKK"
-                loading="lazy"
-                onerror="this.style.display='none'"
-            >
-
-        </div>
-
-        <figcaption>
-            Site oficial do Mouse Ocular — Eye Tracker CKK.
-        </figcaption>
-
-    </figure>
-
-    <div class="projeto-detalhe__cta">
+<div class="projeto-detalhe__cta">
 
         <a href="https://kelvinsaldanha.github.io/Eye-tracker-CKK/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
             Acessar o site do projeto
@@ -874,7 +750,7 @@ permalink: /eye-tracker/
 
 <div class="projeto-secao">
 
-    <h2 class="projeto-secao__titulo">
+    <h2 class="projeto-secao__titulo" id="resultados">
         Resultados
     </h2>
 
@@ -920,7 +796,7 @@ permalink: /eye-tracker/
     </h2>
 
     <p>
-        O Mouse Ocular mostra que é possível oferecer uma alternativa de interação com o computador para pessoas com limitações motoras usando hardware acessível e software bem projetado. O projeto integra visão computacional, processamento de sinais e reconhecimento de gestos em um aplicativo gratuito, e foi reconhecido com o 1º lugar na 35ª META do CEFET-MG.
+        O Mouse Ocular mostra que é possível oferecer uma alternativa de interação com o computador para pessoas com limitações motoras usando hardware acessível e software bem projetado. O projeto integra visão computacional, processamento de sinais e reconhecimento de gestos em um aplicativo gratuito, e foi reconhecido com o 1º lugar na Categoria 4 da 35ª META do CEFET-MG.
     </p>
 
     <p>
@@ -1061,65 +937,7 @@ permalink: /eye-tracker/
 
 </div>
 
+
+
+
 </section>
-
-<!-- ============================================================
-     GUIA: ONDE INSERIR AS FOTOS E O VÍDEO
-     (este comentário pode ser apagado depois)
-
-     Todos os caminhos abaixo são a partir da RAIZ do repositório do
-     seu site (kelvinsaldanha.github.io).
-
-     FOTOS E PRINT  ->  pasta: /images/projects/
-     (a mesma pasta onde já está eye-tracker.jpg)
-
-       1) Foto do trio com a medalha e a logo do CEFET-MG ao fundo
-          arquivo: images/projects/eye-tracker-trio-medalha.jpg
-          aparece no topo da página (formato 16:9, horizontal)
-
-       2) Foto do dia da apresentação
-          arquivo: images/projects/eye-tracker-apresentacao-meta.jpg
-          aparece na seção "Reconhecimento: 1º lugar na 35ª META"
-          (formato 16:9, horizontal)
-
-       3) Print do site (kelvinsaldanha.github.io/Eye-tracker-CKK)
-          arquivo: images/projects/eye-tracker-site-print.png
-          aparece na seção "Site oficial do projeto"
-          (formato 16:9, horizontal)
-
-     VÍDEO DEMONSTRATIVO  ->  pasta: /videos/  (crie a pasta, se não existir)
-
-       4) arquivo: videos/eye-tracker-demo.mp4
-          (formato MP4, codec H.264; use um vídeo curto, de preferência
-          até 50 segundos e abaixo de 25 MB. O GitHub Pages aceita
-          arquivos de até 100 MB, mas vídeos pesados carregam devagar)
-
-       5) Capa do vídeo (opcional)
-          arquivo: images/projects/eye-tracker-video-poster.jpg
-
-     COMO FUNCIONA
-       - Enquanto o arquivo não existir, a página mostra uma caixa
-         tracejada com a descrição do que deve entrar ali. Quando você
-         subir o arquivo com o nome exato acima, a imagem ou o vídeo
-         aparece sozinho, sem mexer no código.
-       - Para trocar o nome ou a extensão de um arquivo (por exemplo,
-         .png em vez de .jpg), altere o caminho no atributo src da
-         imagem correspondente nesta página.
-       - Dica: comprima as fotos (de preferência abaixo de 500 KB cada)
-         para a página carregar rápido.
-
-     ALTERNATIVA PARA O VÍDEO (YouTube)
-       Se preferir não hospedar o MP4 no repositório, publique o vídeo
-       no YouTube (como "Não listado" ou "Público") e, na seção
-       "Demonstração em vídeo", troque o bloco <video> ... </video> por:
-
-       <iframe
-           src="https://www.youtube.com/embed/ID_DO_VIDEO"
-           title="Demonstração do Mouse Ocular"
-           style="position:absolute; inset:0; width:100%; height:100%; border:0;"
-           allow="accelerometer; encrypted-media; picture-in-picture"
-           allowfullscreen>
-       </iframe>
-
-       (ID_DO_VIDEO é o trecho depois de v= no link do YouTube)
-     ============================================================ -->

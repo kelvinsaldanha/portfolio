@@ -3,6 +3,9 @@ layout: default
 title: "Guia de Respiração | Kelvin Saldanha Mateus"
 description: "Guia de Respiração — dispositivo biomédico que capta o sinal pletismográfico do usuário e guia visualmente sua respiração com base na frequência cardíaca, usando eletrônica analógica, filtros ativos, Schmitt trigger e Arduino Nano."
 permalink: /guia-respiracao/
+image: /images/projects/guia-respiracao/guia-respiracao.jpg
+nav_section: projetos
+project_styles: true
 ---
 
 <!-- ============================================================
@@ -53,49 +56,6 @@ permalink: /guia-respiracao/
    PÁGINA DE PROJETO DETALHADO
    ============================================================ */
 
-.projeto-detalhe {
-    max-width: 860px;
-    margin: 0 auto;
-}
-
-.projeto-detalhe__voltar {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    transition: color var(--transition);
-}
-
-.projeto-detalhe__voltar:hover {
-    color: var(--color-primary);
-}
-
-.projeto-detalhe__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-bottom: 1rem;
-}
-
-.projeto-detalhe__badge {
-    display: inline-block;
-    padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    border: 1px solid var(--color-border);
-    color: var(--color-text-muted);
-    background: var(--color-surface);
-}
-
-.projeto-detalhe__badge--status {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
-}
 
 .projeto-detalhe__hero-imagem {
     width: 100%;
@@ -120,36 +80,11 @@ permalink: /guia-respiracao/
     line-height: 1.7;
 }
 
-.projeto-detalhe__integrantes strong {
-    color: var(--color-text);
-}
 
 .projeto-secao {
     margin-bottom: 3rem;
 }
 
-.projeto-secao__titulo {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--color-text);
-    margin-bottom: 1.25rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid var(--color-border);
-}
-
-.projeto-secao__subtitulo {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--color-text);
-    margin: 1.75rem 0 0.75rem;
-}
-
-.projeto-secao p {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: var(--color-text-muted);
-    margin-bottom: 1rem;
-}
 
 .projeto-secao ul {
     margin: 0 0 1rem 1.25rem;
@@ -185,9 +120,6 @@ permalink: /guia-respiracao/
     color: var(--color-text-muted);
 }
 
-.nota-box strong {
-    color: var(--color-text);
-}
 
 .materiais-grid {
     display: grid;
@@ -291,35 +223,6 @@ permalink: /guia-respiracao/
     list-style: none;
     margin: 0;
     padding: 0;
-}
-
-.referencias-lista li {
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--color-border);
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-    line-height: 1.6;
-}
-
-.referencias-lista li:last-child {
-    border-bottom: none;
-}
-
-.referencias-lista a {
-    color: var(--color-primary);
-    text-decoration: none;
-    word-break: break-word;
-}
-
-.referencias-lista a:hover {
-    text-decoration: underline;
-}
-
-.projeto-detalhe__cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1rem;
 }
 
 
@@ -429,15 +332,20 @@ permalink: /guia-respiracao/
 
 <div class="projeto-detalhe__hero-imagem">
 
-    <img
+    <figure class="projeto-figura"><img data-zoom-image
         src="{{ '/images/projects/guia-respiracao/guia-respiracao.jpg' | relative_url }}"
         alt="Guia de Respiração — protótipo do circuito"
-        onerror="this.parentElement.style.display='none'"
-    >
+        data-zoom-image data-hide-on-media-error width="1201" height="593"><figcaption>Montagem do protótipo do Guia de Respiração.</figcaption></figure>
 
 </div>
 
 
+<nav class="projeto-indice" aria-label="Neste projeto"><ul>
+    <li><a href="#codigo">Código</a></li>
+    <li><a href="#galeria-figuras">Circuitos e gráficos</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+</ul></nav>
 <p class="projeto-detalhe__integrantes">
 
     <strong>Projeto Final</strong> —
@@ -683,14 +591,14 @@ permalink: /guia-respiracao/
 
 <div class="projeto-secao">
 
-    <h2 class="projeto-secao__titulo">
+    <h2 class="projeto-secao__titulo" id="codigo">
         Código Final
     </h2>
 
     <div class="codigo-box">
 
 
-<pre>int sensor = 8;         // Entrada digital do comparador
+<details class="projeto-codigo"><summary>Ver código Arduino</summary><pre tabindex="0"><code>int sensor = 8;         // Entrada digital do comparador
 int ledInspira = 7;
 int ledExpira  = 6;
 int ledOk = 5;
@@ -788,7 +696,7 @@ void loop() {
     digitalWrite(ledExpira, LOW);
     digitalWrite(ledOk, LOW);
   }
-}</pre>
+}</code></pre></details>
 
 
     </div>
@@ -809,104 +717,99 @@ void loop() {
     <div class="galeria-figuras" id="galeria-figuras">
 
 
-        <div class="figura-card" data-index="0">
+        <figure class="figura-card" data-index="0">
 
             <div class="figura-card__imagem">
 
                 <img
                     src="{{ '/images/projects/guia-respiracao/figura-1.jpg' | relative_url }}"
                     alt="Sinal pletismográfico filtrado e sinal do Schmitt trigger"
-                    loading="lazy"
-                >
+                    loading="lazy" width="685" height="517">
 
             </div>
 
-            <div class="figura-card__legenda">
+            <figcaption class="figura-card__legenda">
                 <strong>Figura 1</strong> —
                 Sinal pletismográfico filtrado e sinal do Schmitt trigger
-            </div>
+            </figcaption>
 
-        </div>
+        </figure>
 
 
-        <div class="figura-card" data-index="1">
+        <figure class="figura-card" data-index="1">
 
             <div class="figura-card__imagem">
 
                 <img
                     src="{{ '/images/projects/guia-respiracao/figura-2.jpg' | relative_url }}"
                     alt="Sinal pletismográfico gerado pelo Schmitt trigger"
-                    loading="lazy"
-                >
+                    loading="lazy" width="689" height="525">
 
             </div>
 
-            <div class="figura-card__legenda">
+            <figcaption class="figura-card__legenda">
                 <strong>Figura 2</strong> —
                 Sinal pletismográfico gerado pelo Schmitt trigger
-            </div>
+            </figcaption>
 
-        </div>
+        </figure>
 
 
-        <div class="figura-card" data-index="2">
+        <figure class="figura-card" data-index="2">
 
             <div class="figura-card__imagem">
 
                 <img
                     src="{{ '/images/projects/guia-respiracao/figura-3.jpg' | relative_url }}"
                     alt="Esquemático do circuito"
-                    loading="lazy"
-                >
+                    loading="lazy" width="1207" height="655">
 
             </div>
 
-            <div class="figura-card__legenda">
+            <figcaption class="figura-card__legenda">
                 <strong>Figura 3</strong> —
                 Esquemático do circuito
-            </div>
+            </figcaption>
 
-        </div>
+        </figure>
 
 
-        <div class="figura-card" data-index="3">
+        <figure class="figura-card" data-index="3">
 
             <div class="figura-card__imagem">
 
                 <img
                     src="{{ '/images/projects/guia-respiracao/figura-4.jpg' | relative_url }}"
                     alt="Circuito final montado no TinkerCad"
-                    loading="lazy"
-                >
+                    loading="lazy" width="1201" height="593">
 
             </div>
 
-            <div class="figura-card__legenda">
+            <figcaption class="figura-card__legenda">
                 <strong>Figura 4</strong> —
                 Circuito final no TinkerCad
-            </div>
+            </figcaption>
 
-        </div>
+        </figure>
 
 
-        <div class="figura-card" data-index="4">
+        <figure class="figura-card" data-index="4">
 
             <div class="figura-card__imagem">
 
                 <img
                     src="{{ '/images/projects/guia-respiracao/figura-7.jpg' | relative_url }}"
                     alt="Circuito de teste no TinkerCad para validar o código"
-                    loading="lazy"
-                >
+                    loading="lazy" width="1220" height="555">
 
             </div>
 
-            <div class="figura-card__legenda">
+            <figcaption class="figura-card__legenda">
                 <strong>Figura 5</strong> —
                 Circuito de teste no TinkerCad para validar o código
-            </div>
+            </figcaption>
 
-        </div>
+        </figure>
 
     </div>
 
@@ -919,7 +822,7 @@ void loop() {
 
 <div class="projeto-secao">
 
-    <h2 class="projeto-secao__titulo">
+    <h2 class="projeto-secao__titulo" id="resultados">
         Resultados
     </h2>
 
@@ -1044,6 +947,8 @@ void loop() {
 </div>
 
 
+{% include equipe-projeto.html titulo="Equipe do Guia de Respiração" pessoas=site.data.equipes_projetos.projetos.guia_respiracao %}
+
 <div class="projeto-detalhe__cta">
 
    <a href="{{ '/projetos/' | relative_url }}" 
@@ -1054,5 +959,6 @@ void loop() {
 
 
 </div>
+
 
 </section>

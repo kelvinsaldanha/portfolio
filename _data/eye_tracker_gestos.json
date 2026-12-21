@@ -1,0 +1,62 @@
+[
+  {
+    "gesto": "Piscada do olho direito",
+    "acao": "Clique esquerdo",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Piscada do olho esquerdo",
+    "acao": "Clique direito",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Duas piscadas do olho direito",
+    "acao": "Duplo clique",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Elevar as duas sobrancelhas",
+    "acao": "Arrastar",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Boca aberta",
+    "acao": "Rolagem",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Sorriso por 1,5 segundo",
+    "acao": "Abrir o menu",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Manter o sorriso",
+    "acao": "Avançar a seleção",
+    "contexto": "Dentro do menu"
+  },
+  {
+    "gesto": "Sorriso + sobrancelhas",
+    "acao": "Congelar o cursor",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Fechar os dois olhos",
+    "acao": "Pausar o rastreamento",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Sobrancelhas + olho direito",
+    "acao": "Copiar · Ctrl+C",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Sobrancelhas + olho esquerdo",
+    "acao": "Colar · Ctrl+V",
+    "contexto": "Fora do menu"
+  },
+  {
+    "gesto": "Setas do teclado",
+    "acao": "Navegar pelo menu",
+    "contexto": "Dentro do menu"
+  }
+]

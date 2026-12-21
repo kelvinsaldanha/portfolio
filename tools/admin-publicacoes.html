@@ -1,13 +1,11 @@
----
-layout: default
-title: "Painel de publicações | Kelvin Saldanha"
-description: "Painel local para gerenciar as publicações do portfólio."
-permalink: /admin-publicacoes/
----
-
-{% assign dados_publicacoes = site.data.publicacoes | jsonify %}
-
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel local de publicações | Kelvin Saldanha</title>
 <style>
+html, body { margin:0; min-height:100%; background:#0b1020; color:#e8eef8; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
 /* =========================================================
    PAINEL DE PUBLICAÇÕES — estilos isolados da página
    ========================================================= */
@@ -195,13 +193,14 @@ permalink: /admin-publicacoes/
     .admin-toolbar { flex-direction:column; }
 }
 </style>
-
+</head>
+<body>
 <section class="admin-page">
     <div class="admin-shell">
 
         <div class="admin-topline">
             <span class="admin-kicker">Ferramenta de administração</span>
-            <a class="admin-btn admin-btn-quiet" href="{{ '/publicacoes/' | relative_url }}">← Voltar ao portfólio</a>
+            <a class="admin-btn admin-btn-quiet" href="../publicacoes/">← Voltar ao portfólio</a>
         </div>
 
         <header class="admin-hero">
@@ -242,7 +241,7 @@ permalink: /admin-publicacoes/
                     <div class="admin-list" id="lista-posts"></div>
                     <div class="admin-notice">
                         <span aria-hidden="true">ⓘ</span>
-                        <div><strong>Importante:</strong> as alterações ficam neste navegador até você exportar o JSON. Depois, substitua o arquivo <code>_data/publicacoes.json</code> no GitHub.</div>
+                        <div><strong>Importante:</strong> importe <code>_data/publicacoes.json</code> antes de editar. As alterações ficam neste navegador até você exportar o JSON.</div>
                     </div>
                 </div>
             </section>
@@ -296,6 +295,21 @@ permalink: /admin-publicacoes/
                                 <label class="admin-label" for="campo-alt">Texto alternativo da capa</label>
                                 <input class="admin-input" id="campo-alt" placeholder="Descrição objetiva do que aparece na imagem">
                             </div>
+                            <div class="admin-field">
+                                <label class="admin-label" for="campo-area">Área técnica (opcional)</label>
+                                <input class="admin-input" id="campo-area" placeholder="Ex.: Diagnóstico por Imagem">
+                            </div>
+                            <div class="admin-field">
+                                <label class="admin-label" for="campo-foco">Ponto focal da capa</label>
+                                <input class="admin-input" id="campo-foco" list="focos-sugeridos" placeholder="center ou 50% 30%">
+                                <datalist id="focos-sugeridos"><option value="center"><option value="top"><option value="bottom"><option value="left"><option value="right"></datalist>
+                            </div>
+                            <div class="admin-field"><label class="admin-label" for="campo-equipamento-nome">Equipamento</label><input class="admin-input" id="campo-equipamento-nome"></div>
+                            <div class="admin-field"><label class="admin-label" for="campo-equipamento-modelo">Modelo</label><input class="admin-input" id="campo-equipamento-modelo"></div>
+                            <div class="admin-field"><label class="admin-label" for="campo-equipamento-fabricante">Fabricante</label><input class="admin-input" id="campo-equipamento-fabricante"></div>
+                            <div class="admin-field"><label class="admin-label" for="campo-equipamento-local">Local da atividade</label><input class="admin-input" id="campo-equipamento-local"></div>
+                            <div class="admin-field admin-span-2"><label class="admin-label" for="campo-destaque"><input type="checkbox" id="campo-destaque"> Exibir como destaque (apenas uma publicação)</label></div>
+                            <div class="admin-field admin-span-2"><label class="admin-label" for="campo-home"><input type="checkbox" id="campo-home"> Exibir na Home (até três publicações, ordenadas por data)</label></div>
                         </div>
 
                         <div class="admin-section-label">
@@ -331,7 +345,7 @@ permalink: /admin-publicacoes/
         <section class="admin-panel" style="margin-top:18px">
             <div class="admin-panel-head">
                 <div>
-                    <h2>Dados e publicação no GitHub</h2>
+                    <h2>Dados locais</h2>
                     <p>Importe uma cópia ou exporte a versão atualizada.</p>
                 </div>
             </div>
@@ -348,21 +362,21 @@ permalink: /admin-publicacoes/
                 <div class="admin-notice">
                     <span aria-hidden="true">↗</span>
                     <div>
-                        <strong>Fluxo para atualizar o site:</strong><br>
-                        1. Salve as alterações no painel.<br>
-                        2. Clique em <strong>Exportar publicacoes.json</strong>.<br>
-                        3. No GitHub, substitua <code>_data/publicacoes.json</code> pelo arquivo exportado e faça o commit.<br>
-                        4. Para fotos novas, envie os arquivos para <code>images/posts/</code> e use os caminhos correspondentes no painel.
+                        <strong>Fluxo local:</strong><br>
+                        1. Importe o arquivo <code>_data/publicacoes.json</code>.<br>
+                        2. Salve as edições e exporte o novo <code>publicacoes.json</code>.<br>
+                        3. Substitua o arquivo em <code>_data/</code> depois de revisar os dados.<br>
+                        4. Coloque fotos novas em <code>images/posts/</code> e use os caminhos correspondentes.
                     </div>
                 </div>
             </div>
         </section>
 
-        <p class="admin-footer-note">Painel estático · Não envia dados automaticamente · As alterações só entram no site após o commit no GitHub.</p>
+        <p class="admin-footer-note">Ferramenta local · Não envia dados automaticamente · Revise o JSON exportado antes de substituir o arquivo do projeto.</p>
     </div>
 </section>
 
-<script id="dados-publicacoes-iniciais" type="application/json">{{ dados_publicacoes }}</script>
+<script id="dados-publicacoes-iniciais" type="application/json">[]</script>
 <script>
 (() => {
     "use strict";
@@ -387,7 +401,15 @@ permalink: /admin-publicacoes/
     }
 
     function normalizarPost(post) {
+        const equipamento = post.equipamento && typeof post.equipamento === "object"
+            ? {...post.equipamento,
+                nome: textoSeguro(post.equipamento.nome),
+                fabricante: textoSeguro(post.equipamento.fabricante),
+                modelo: textoSeguro(post.equipamento.modelo),
+                local: textoSeguro(post.equipamento.local)}
+            : null;
         return {
+            ...post,
             id: textoSeguro(post.id || slugify(post.titulo || "publicacao")),
             titulo: textoSeguro(post.titulo),
             data: textoSeguro(post.data),
@@ -396,7 +418,13 @@ permalink: /admin-publicacoes/
             imagem: textoSeguro(post.imagem),
             alt: textoSeguro(post.alt),
             link: textoSeguro(post.link),
+            destaque: Boolean(post.destaque),
+            home: Boolean(post.home),
+            area: textoSeguro(post.area),
+            foco: textoSeguro(post.foco),
+            ...(equipamento && Object.values(equipamento).some(Boolean) ? {equipamento} : {equipamento: null}),
             imagens: Array.isArray(post.imagens) ? post.imagens.map(img => ({
+                ...img,
                 src: textoSeguro(img.src),
                 alt: textoSeguro(img.alt),
                 legenda: textoSeguro(img.legenda)
@@ -503,8 +531,7 @@ permalink: /admin-publicacoes/
     function caminhoImagem(caminho) {
         if (!caminho) return "";
         if (/^(https?:)?\/\//i.test(caminho) || caminho.startsWith("data:")) return caminho;
-        const base = {{ site.baseurl | jsonify }};
-        return `${base}/${caminho.replace(/^\/+/, "")}`;
+        return `../${caminho.replace(/^\/+/, "")}`;
     }
 
     function limparEditor() {
@@ -533,6 +560,13 @@ permalink: /admin-publicacoes/
         $("campo-link").value = post.link;
         $("campo-imagem").value = post.imagem;
         $("campo-alt").value = post.alt;
+        $("campo-area").value = post.area || "";
+        $("campo-foco").value = post.foco || "";
+        $("campo-destaque").checked = Boolean(post.destaque);
+        $("campo-home").checked = Boolean(post.home);
+        ["nome","modelo","fabricante","local"].forEach(chave => {
+            $("campo-equipamento-" + chave).value = post.equipamento?.[chave] || "";
+        });
         $("lista-imagens").replaceChildren();
         post.imagens.forEach(img => adicionarLinhaImagem(img));
         $("editor-subtitle").textContent = "Editando publicação selecionada.";
@@ -550,6 +584,7 @@ permalink: /admin-publicacoes/
     function adicionarLinhaImagem(dados = {}) {
         const linha = document.createElement("div");
         linha.className = "admin-image-row";
+        linha.__dadosOriginais = dados;
 
         const campos = document.createElement("div");
         campos.className = "admin-image-fields";
@@ -606,6 +641,7 @@ permalink: /admin-publicacoes/
             .map(linha => {
                 const campos = linha.querySelectorAll("input");
                 return {
+                    ...linha.__dadosOriginais,
                     src: campos[0].value.trim(),
                     alt: campos[1].value.trim(),
                     legenda: campos[2].value.trim()
@@ -617,7 +653,13 @@ permalink: /admin-publicacoes/
     function coletarFormulario() {
         const imagens = coletarImagens();
         const capa = $("campo-imagem").value.trim() || (imagens[0]?.src || "");
+        const anterior = postSelecionado === null ? {} : posts[postSelecionado];
+        const equipamento = {...(anterior.equipamento || {})};
+        ["nome","modelo","fabricante","local"].forEach(chave => {
+            equipamento[chave] = $("campo-equipamento-" + chave).value.trim();
+        });
         return normalizarPost({
+            ...anterior,
             id: $("campo-id-original").value || slugify($("campo-titulo").value),
             titulo: $("campo-titulo").value.trim(),
             data: $("campo-data").value,
@@ -626,6 +668,11 @@ permalink: /admin-publicacoes/
             imagem: capa,
             alt: $("campo-alt").value.trim() || imagens[0]?.alt || "",
             link: $("campo-link").value.trim(),
+            destaque: $("campo-destaque").checked,
+            home: $("campo-home").checked,
+            area: $("campo-area").value.trim(),
+            foco: $("campo-foco").value,
+            equipamento,
             imagens
         });
     }
@@ -662,8 +709,12 @@ permalink: /admin-publicacoes/
             $("status-editor").textContent = "Preencha os campos obrigatórios.";
             return;
         }
-        if (novo.link && !/^https:\/\/(www\.)?linkedin\.com\//i.test(novo.link)) {
+        if (novo.link && !/^https:\/\/(?:(?:www\.)?linkedin\.com|lnkd\.in)\//i.test(novo.link)) {
             $("status-editor").textContent = "Confira o link: informe um endereço válido do LinkedIn.";
+            return;
+        }
+        if (novo.foco && !/^(center|top|bottom|left|right|(?:100|[0-9]{1,2})%\s+(?:100|[0-9]{1,2})%)$/i.test(novo.foco)) {
+            $("status-editor").textContent = "Ponto focal inválido. Use center, top, bottom, left, right ou duas porcentagens (ex.: 50% 30%).";
             return;
         }
 
@@ -678,6 +729,9 @@ permalink: /admin-publicacoes/
             posts[postSelecionado] = novo;
             $("status-editor").textContent = "Alterações salvas neste painel. Exporte o JSON para aplicar no site.";
         }
+        if (novo.destaque) posts.forEach((post, indice) => {
+            if (indice !== postSelecionado) post.destaque = false;
+        });
         $("campo-id-original").value = novo.id;
         $("editor-subtitle").textContent = "Registro salvo no painel.";
         $("btn-salvar").textContent = "Salvar alterações";
@@ -712,7 +766,7 @@ permalink: /admin-publicacoes/
         link.click();
         link.remove();
         URL.revokeObjectURL(url);
-        $("status-dados").textContent = "Arquivo publicacoes.json exportado. Agora substitua o arquivo em _data/ no GitHub.";
+        $("status-dados").textContent = "Arquivo publicacoes.json exportado. Revise-o antes de substituir o arquivo em _data/.";
     }
 
     async function importarJSON(arquivo) {
@@ -726,6 +780,12 @@ permalink: /admin-publicacoes/
             }
             if (!window.confirm(`Importar ${dados.length} publicações? Isso substituirá os dados atualmente carregados neste painel.`)) return;
             posts = dados.map(normalizarPost);
+            let encontrouDestaque = false;
+            posts.forEach(post => {
+                if (!post.destaque) return;
+                if (encontrouDestaque) post.destaque = false;
+                encontrouDestaque = true;
+            });
             limparEditor();
             atualizarTudo();
             $("status-dados").textContent = `Importação concluída: ${posts.length} publicações carregadas.`;
@@ -742,7 +802,7 @@ permalink: /admin-publicacoes/
         $("status-dados").textContent = "Lista ordenada da publicação mais recente para a mais antiga.";
     }
 
-    // Inicialização: dados incorporados pelo Jekyll a partir de _data/publicacoes.json.
+    // Ferramenta local independente: os dados são carregados por importação explícita.
     try {
         const dados = JSON.parse(scriptDados.textContent || "[]");
         posts = Array.isArray(dados) ? dados.map(normalizarPost) : [];
@@ -750,6 +810,7 @@ permalink: /admin-publicacoes/
         posts = [];
         $("status-dados").textContent = "Não foi possível ler os dados iniciais. Verifique _data/publicacoes.json.";
     }
+    $("status-dados").textContent = "Importe _data/publicacoes.json para editar as publicações existentes.";
 
     $("form-post").addEventListener("submit", salvarFormulario);
     $("btn-nova").addEventListener("click", limparEditor);
@@ -773,3 +834,5 @@ permalink: /admin-publicacoes/
     atualizarPreview();
 })();
 </script>
+</body>
+</html>

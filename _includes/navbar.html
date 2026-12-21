@@ -32,6 +32,7 @@
           <a
             href="{{ '/' | relative_url }}"
             class="nav__link {% if page.url == '/' %}active{% endif %}"
+            {% if page.url == '/' %}aria-current="page"{% endif %}
           >
             Home
           </a>
@@ -42,6 +43,7 @@
           <a
             href="{{ '/sobre/' | relative_url }}"
             class="nav__link {% if page.url == '/sobre/' or page.url == '/experiencias/' or page.url == '/formacao/' %}active{% endif %}"
+            {% if page.url == '/sobre/' %}aria-current="page"{% endif %}
           >
             Sobre
           </a>
@@ -52,29 +54,18 @@
           <a
             href="{{ '/habilidades/' | relative_url }}"
             class="nav__link {% if page.url == '/habilidades/' %}active{% endif %}"
+            {% if page.url == '/habilidades/' %}aria-current="page"{% endif %}
           >
             Habilidades
           </a>
         </li>
 
        <!-- PROJETOS (ativo também nas páginas individuais) -->
-{% comment %}
-  Lista de URLs que devem marcar o item "Projetos" como ativo.
-  Mantenha esta lista atualizada quando adicionar novos projetos.
-{% endcomment %}
-{% assign projetos_urls = "/projetos/,/eye-tracker/,/monitor-multiparametrico/,/guia-respiracao/,/este-portfolio/" | split: "," %}
-{% assign is_projetos = false %}
-{% for url in projetos_urls %}
-  {% if page.url == url %}
-    {% assign is_projetos = true %}
-    {% break %}
-  {% endif %}
-{% endfor %}
-
 <li class="nav__item">
   <a
     href="{{ '/projetos/' | relative_url }}"
-    class="nav__link {% if is_projetos %}active{% endif %}"
+    class="nav__link {% if page.url == '/projetos/' or page.nav_section == 'projetos' %}active{% endif %}"
+            {% if page.url == '/projetos/' %}aria-current="page"{% endif %}
   >
     Projetos
   </a>
@@ -85,6 +76,7 @@
           <a
             href="{{ '/publicacoes/' | relative_url }}"
             class="nav__link {% if page.url == '/publicacoes/' %}active{% endif %}"
+            {% if page.url == '/publicacoes/' %}aria-current="page"{% endif %}
           >
             Publicações
           </a>
@@ -95,6 +87,7 @@
           <a
             href="{{ '/conquistas/' | relative_url }}"
             class="nav__link {% if page.url == '/conquistas/' %}active{% endif %}"
+            {% if page.url == '/conquistas/' %}aria-current="page"{% endif %}
           >
             Conquistas
           </a>
@@ -105,6 +98,7 @@
           <a
             href="{{ '/contato/' | relative_url }}"
             class="nav__link {% if page.url == '/contato/' %}active{% endif %}"
+            {% if page.url == '/contato/' %}aria-current="page"{% endif %}
           >
             Contato
           </a>

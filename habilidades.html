@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Habilidades Técnicas | Kelvin Saldanha Mateus"
-description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação (C/C++), Eletrônica, Simulação (Proteus, Quartus Prime), Embarcados (Arduino, MPLABX), Gestão (Arkmeds), Pacote Office, Git, GitHub e Troubleshooting."
+description: "Habilidades técnicas de Kelvin Saldanha Mateus - Programação (C/C++), Eletrônica, Simulação (Proteus, Quartus Prime), Embarcados (Arduino, MPLAB X), Gestão (Arkmeds), Pacote Office, Git, GitHub e Troubleshooting."
 ---
 
 <!-- ============================================================
@@ -81,7 +81,7 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
 
   @media (max-width: 600px) {
     .habilidades-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
     }
     .habilidade-card i {
@@ -97,7 +97,7 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
 
   @media (max-width: 400px) {
     .habilidades-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.8rem;
     }
     .habilidade-card {
@@ -125,7 +125,7 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
 <!-- ============================================================
      GRID DE HABILIDADES
      ============================================================ -->
-<section class="section" aria-labelledby="habilidades-grid-titulo">
+<section class="section habilidades-page" aria-label="Habilidades técnicas">
   <div class="container">
 
     <div class="habilidades-grid">
@@ -133,11 +133,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       <!-- ========== 1. LINGUAGENS & PROGRAMACÃO ========== -->
 
       <!-- C -->
-      <div class="habilidade-card">
-        <i class="devicon-c-plain colored" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="c" tabindex="0">
+        <span class="skill-motion-slot"><i class="devicon-c-plain colored" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="c" %}</span>
         <span class="habilidade-card__titulo">C</span>
         <p class="habilidade-card__descricao">
-          Programação de sistemas embarcados e firmware.
+          Firmware em C para microcontroladores e periféricos.
         </p>
         <div class="habilidade-card__tags">
           <span>Microcontroladores</span>
@@ -146,11 +146,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       </div>
 
       <!-- C++ -->
-      <div class="habilidade-card">
-        <i class="devicon-cplusplus-plain colored" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="cpp" tabindex="0">
+        <span class="skill-motion-slot"><i class="devicon-cplusplus-plain colored" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="cpp" %}</span>
         <span class="habilidade-card__titulo">C++</span>
         <p class="habilidade-card__descricao">
-          Lógica de programação e aplicações orientadas a objetos.
+          Lógica e organização de código orientado a objetos.
         </p>
         <div class="habilidade-card__tags">
           <span>POO</span>
@@ -161,11 +161,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       <!-- ========== 2. ELETRÔNICA & HARDWARE ========== -->
 
       <!-- Eletrônica Básica -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="eletronica" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-microchip" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="eletronica" %}</span>
         <span class="habilidade-card__titulo">Eletrônica Básica</span>
         <p class="habilidade-card__descricao">
-          Componentes, circuitos analógicos/digitais e instrumentação.
+          Leitura e montagem de circuitos analógicos e digitais.
         </p>
         <div class="habilidade-card__tags">
           <span>Circuitos</span>
@@ -174,11 +174,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       </div>
 
       <!-- Soldagem -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="soldagem" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="soldagem" %}</span>
         <span class="habilidade-card__titulo">Soldagem de Componentes</span>
         <p class="habilidade-card__descricao">
-          Montagem, reparo e prototipagem de placas eletrônicas.
+          Montagem e reparo de placas com componentes THT e SMD.
         </p>
         <div class="habilidade-card__tags">
           <span>THT</span>
@@ -187,11 +187,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       </div>
 
       <!-- Troubleshooting -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="troubleshooting" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="troubleshooting" %}</span>
         <span class="habilidade-card__titulo">Troubleshooting</span>
         <p class="habilidade-card__descricao">
-          Diagnóstico e resolução de falhas em hardware e software.
+          Identificação de falhas em circuitos e software.
         </p>
         <div class="habilidade-card__tags">
           <span>Diagnóstico</span>
@@ -202,11 +202,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       <!-- ========== 3. SIMULAÇÃO & EDA ========== -->
 
       <!-- Proteus -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="proteus" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="proteus" %}</span>
         <span class="habilidade-card__titulo">Proteus</span>
         <p class="habilidade-card__descricao">
-          Simulação de circuitos eletrônicos e design de PCB.
+          Simulação de esquemas eletrônicos e desenho de PCB.
         </p>
         <div class="habilidade-card__tags">
           <span>Simulação</span>
@@ -215,11 +215,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       </div>
 
       <!-- Quartus Prime -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="quartus" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-cubes" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="quartus" %}</span>
         <span class="habilidade-card__titulo">Quartus Prime</span>
         <p class="habilidade-card__descricao">
-          Projetos de lógica digital e síntese para FPGAs.
+          Descrição e síntese de lógica digital para FPGA.
         </p>
         <div class="habilidade-card__tags">
           <span>VHDL</span>
@@ -230,11 +230,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       <!-- ========== 4. IDEs & PLATAFORMAS ========== -->
 
       <!-- Arduino IDE -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-robot" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="arduino" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-robot" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="arduino" %}</span>
         <span class="habilidade-card__titulo">Arduino IDE</span>
         <p class="habilidade-card__descricao">
-          Prototipagem rápida de sistemas embarcados.
+          Edição e envio de código para protótipos Arduino.
         </p>
         <div class="habilidade-card__tags">
           <span>Prototipagem</span>
@@ -242,12 +242,12 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
         </div>
       </div>
 
-      <!-- MPLABX -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-code" aria-hidden="true"></i>
-        <span class="habilidade-card__titulo">MPLABX</span>
+      <!-- MPLAB X -->
+      <div class="habilidade-card habilidade-card--animated" data-skill="mplab" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-code" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="mplab" %}</span>
+        <span class="habilidade-card__titulo">MPLAB X</span>
         <p class="habilidade-card__descricao">
-          Desenvolvimento e depuração para microcontroladores PIC.
+          Desenvolvimento e depuração de firmware para PIC.
         </p>
         <div class="habilidade-card__tags">
           <span>PIC</span>
@@ -258,11 +258,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       <!-- ========== 5. GESTÃO & FERRAMENTAS ========== -->
 
       <!-- Arkmeds -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-notes-medical" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="arkmeds" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-notes-medical" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="arkmeds" %}</span>
         <span class="habilidade-card__titulo">Arkmeds</span>
         <p class="habilidade-card__descricao">
-          Gestão de equipamentos e ordens de serviço em saúde.
+          Cadastro de equipamentos e acompanhamento de manutenção.
         </p>
         <div class="habilidade-card__tags">
           <span>Gestão</span>
@@ -271,11 +271,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       </div>
 
       <!-- Ordens de Serviço -->
-      <div class="habilidade-card">
-        <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="ordens" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="ordens" %}</span>
         <span class="habilidade-card__titulo">Ordens de Serviço</span>
         <p class="habilidade-card__descricao">
-          Criação, planejamento e documentação de manutenções.
+          Registro, planejamento e documentação de serviços técnicos.
         </p>
         <div class="habilidade-card__tags">
           <span>Manutenção</span>
@@ -284,11 +284,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       </div>
 
       <!-- Pacote Office -->
-      <div class="habilidade-card">
-        <i class="fa-regular fa-file-lines" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="office" tabindex="0">
+        <span class="skill-motion-slot"><i class="fa-regular fa-file-lines" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="office" %}</span>
         <span class="habilidade-card__titulo">Pacote Office</span>
         <p class="habilidade-card__descricao">
-          Excel (planilhas), Word (relatórios) e PowerPoint (apresentações).
+          Planilhas, relatórios e apresentações técnicas.
         </p>
         <div class="habilidade-card__tags">
           <span>Excel</span>
@@ -300,11 +300,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       <!-- ========== 6. CONTROLE DE VERSÃO & COLABORAÇÃO ========== -->
 
       <!-- Git -->
-      <div class="habilidade-card">
-        <i class="devicon-git-plain colored" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="git" tabindex="0">
+        <span class="skill-motion-slot"><i class="devicon-git-plain colored" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="git" %}</span>
         <span class="habilidade-card__titulo">Git</span>
         <p class="habilidade-card__descricao">
-          Controle de versão distribuído e gerenciamento de repositórios.
+          Histórico de versões, branches e integração de alterações.
         </p>
         <div class="habilidade-card__tags">
           <span>Versionamento</span>
@@ -313,11 +313,11 @@ description: "Habilidades técnicas de Kelvin Saldanha Mateus — Programação 
       </div>
 
       <!-- GitHub -->
-      <div class="habilidade-card">
-        <i class="devicon-github-original colored" aria-hidden="true"></i>
+      <div class="habilidade-card habilidade-card--animated" data-skill="github" tabindex="0">
+        <span class="skill-motion-slot"><i class="devicon-github-original colored" aria-hidden="true"></i>{% include animacao-habilidade.html tipo="github" %}</span>
         <span class="habilidade-card__titulo">GitHub</span>
         <p class="habilidade-card__descricao">
-          Hospedagem, colaboração e integração contínua de projetos.
+          Repositórios remotos, colaboração e integração contínua.
         </p>
         <div class="habilidade-card__tags">
           <span>Repositórios</span>
